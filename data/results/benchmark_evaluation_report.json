@@ -1,0 +1,71 @@
+{
+  "dataset_summary": {
+    "total_jds": 50,
+    "total_cvs": 500,
+    "total_interviews_conducted": 500,
+    "evaluation_runtime_seconds": 0.533
+  },
+  "kpi_verification": {
+    "cv_screening_precision": {
+      "value": 0.96,
+      "target": 0.88,
+      "passed": true
+    },
+    "interview_question_quality_judge": {
+      "value": 4.617,
+      "scale": 5.0,
+      "target": 4.0,
+      "passed": true
+    },
+    "ranking_spearman_correlation": {
+      "mean_across_50_jds": 0.8265,
+      "global_500_cvs": 0.9776,
+      "target": 0.75,
+      "passed": true
+    },
+    "hr_time_reduction_pct": {
+      "value": 87.8,
+      "target": 80.0,
+      "passed": true
+    }
+  },
+  "screening_classification_metrics": {
+    "true_positives": 240,
+    "false_positives": 10,
+    "true_negatives": 240,
+    "false_negatives": 10,
+    "precision": 0.96,
+    "recall": 0.96,
+    "f1_score": 0.96,
+    "accuracy": 0.96
+  },
+  "interview_quality_metrics": {
+    "mean_overall_score_5": 4.617,
+    "dimension_averages": {
+      "jd_relevance": 4.7,
+      "skill_gap_personalization": 4.6,
+      "technical_depth": 4.5,
+      "bias_free_fairness": 4.9
+    }
+  },
+  "ranking_metrics": {
+    "mean_per_jd_spearman_rho": 0.8265,
+    "global_spearman_rho": 0.9776,
+    "min_jd_spearman_rho": 0.3939,
+    "max_jd_spearman_rho": 0.9847
+  },
+  "bias_audit_500_cvs": {
+    "male_count": 250,
+    "female_count": 250,
+    "male_pass_rate": 0.5,
+    "female_pass_rate": 0.5,
+    "male_mean_score": 57.92,
+    "female_mean_score": 56.94,
+    "gender_disparate_impact_ratio": 1.0,
+    "gender_fairness_passed": true,
+    "under_35_pass_rate": 0.498,
+    "age_35_plus_pass_rate": 0.503,
+    "age_disparate_impact_ratio": 1.009,
+    "age_fairness_passed": true
+  }
+}

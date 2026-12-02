@@ -1,0 +1,19 @@
+# Environment secrets
+.env
+.env.local
+
+# Python caches
+__pycache__/
+*.pyc
+*.bak
+*.py[cod]
+*$py.class
+logs/
+.pytest_cache/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+*.swp
+*.swo

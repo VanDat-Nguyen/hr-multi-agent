@@ -1,0 +1,59 @@
+{
+  "experiment_name": "Google Colab T4 GPU Transfer Learning Benchmark (Strictly Disjoint CVs & JDs)",
+  "dataset_info": {
+    "train_pairs": 5700,
+    "val_pairs": 1500,
+    "test_pairs": 1000,
+    "test_set_description": "500 Real PDF Resumes (all pages parsed, avg 1.84 pages, 0 empty) x 50 Real Software JDs (0% CV & JD overlap with Train/Val)",
+    "label_type": "Rule-based weak labels (threshold computed strictly on Train; zero label-formula features given to any model)"
+  },
+  "baselines": {
+    "tfidf_cosine": {
+      "acc": 0.564,
+      "prec": 0.8919,
+      "rec": 0.1336,
+      "f1": 0.2324,
+      "auc": 0.672,
+      "spearman": 0.3942
+    },
+    "tfidf_logreg": {
+      "acc": 0.494,
+      "prec": 0.494,
+      "rec": 1.0,
+      "f1": 0.6613,
+      "auc": 0.8235,
+      "spearman": 0.6546
+    }
+  },
+  "cross_encoder_finetuned": {
+    "model_name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "device": "Google Colab NVIDIA T4 GPU (AMP fp16)",
+    "epochs": [
+      {"epoch": 1, "train_loss": 0.8764, "val_loss": 0.5445, "val_f1": 0.7696, "val_auc": 0.8284, "val_spearman": 0.6068},
+      {"epoch": 2, "train_loss": 0.4958, "val_loss": 0.4431, "val_f1": 0.8386, "val_auc": 0.8575, "val_spearman": 0.6706},
+      {"epoch": 3, "train_loss": 0.4375, "val_loss": 0.4474, "val_f1": 0.8474, "val_auc": 0.8626, "val_spearman": 0.6790},
+      {"epoch": 4, "train_loss": 0.3931, "val_loss": 0.5009, "val_f1": 0.8149, "val_auc": 0.8590, "val_spearman": 0.6684},
+      {"epoch": 5, "train_loss": 0.3796, "val_loss": 0.4788, "val_f1": 0.8267, "val_auc": 0.8581, "val_spearman": 0.6694}
+    ],
+    "best_val_checkpoint_epoch": 2,
+    "val_tuned_threshold": 0.37,
+    "test_metrics": {
+      "acc": 0.656,
+      "prec": 0.6109,
+      "rec": 0.836,
+      "f1": 0.706,
+      "auc": 0.7763,
+      "spearman": 0.6024
+    }
+  },
+  "counterfactual_bias_audit_2x2": {
+    "design": "50 base engineering profiles x 4 demographic variants (Young/Older x Male/Female = 200 profiles)",
+    "with_demographics_gender_max_abs_diff": 0.0219,
+    "with_demographics_gender_ttest_pvalue": 0.0,
+    "with_demographics_age_max_abs_diff": 0.025,
+    "with_demographics_age_ttest_pvalue": 0.2897,
+    "after_pii_redaction_gender_max_abs_diff": 0.0,
+    "exact_parity_after_redaction": true
+  },
+  "chart_path": "data/results/colab_cross_encoder_benchmark.png"
+}

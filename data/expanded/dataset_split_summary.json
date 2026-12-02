@@ -1,0 +1,21 @@
+{
+  "train_pairs": 4800,
+  "val_pairs": 1200,
+  "test_pairs": 1000,
+  "train_only_weak_label_threshold": 0.1167,
+  "positive_rates": {
+    "train": 0.3881,
+    "val": 0.3867,
+    "test": 0.677
+  },
+  "pdf_diagnostics": {
+    "total_pdfs": 500,
+    "avg_pages_per_pdf": 1.84,
+    "min_pages": 1,
+    "max_pages": 8,
+    "empty_or_unreadable_pdfs": 0,
+    "total_clean_skill_mentions": 3048,
+    "skills_appearing_only_after_token_150": 2039,
+    "pct_skills_missed_by_150_token_truncation": 66.9
+  }
+}

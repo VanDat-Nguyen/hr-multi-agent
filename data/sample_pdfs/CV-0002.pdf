@@ -1,0 +1,44 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 680 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+16 TL
+(CANDIDATE RESUME: CV-0002) Tj
+T* (Full Name: V Trang | Gender: Female | Age: 38) Tj
+T* (Primary Domain: Backend Engineering) Tj
+T* (Years of Experience: 4 years) Tj
+T* (Education: B.Sc. in Computer Science, i hc Cng ngh - HQG H Ni \(UET-VNU\) \(GPA: 3.25/4.0\)) Tj
+T* (Technical Skills: Git, GraphQL, Microservices, Next.js, PostgreSQL, Python, REST API, React, Redis, gRPC) Tj
+T* (Key Projects & Impact \(High Impact\): Built and deployed production Backend Engineering services using Git, GraphQL, Microservices, Next.js. Reduced system latency by 38% and improved throughput for 100k+ daily active users.) Tj
+T* (System Design Depth: Strong) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000972 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1042
+%%EOF

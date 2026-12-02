@@ -1,0 +1,1400 @@
+[
+  {
+    "jd_id": "JD-001",
+    "company_name": "TrackFive",
+    "title": "Web Developer (TrackFive)",
+    "domain": "Web Developer",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 2,
+    "must_have_skills": [
+      "javascript",
+      "php",
+      "mysql",
+      "html",
+      "css",
+      "jquery"
+    ],
+    "nice_to_have_skills": [
+      "rest",
+      "security",
+      "support",
+      "software"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with javascript, php, mysql",
+      "Problem solving and production architecture for Web Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Web Developer TrackFive\nat trackfive weve got big goals were on a mission to revolutionize recruiting with easytouse tools and platforms and we envision a future where we can fill every open job with a qualified candidate thats why were looking for pioneerspeople who blaze trails and are committed to doing great work we might be small but we are mightyweve got more than a decade of skin in the game yet weve managed to maintain our startup feel the trackfive culture is centered around hard work but we believe strongly in balance and having funin a nutshell we love coming to work we value different backgrounds and perspectives believing that together we can use our creativity and curiosity to make amazing things happen\n\nif youre ready to be a part of something exciting trackfive is currently searching for a talented web developer this position is not dependent on location and can be local to the office with hybrid or inoffice options available or fully remote\n please note that a skills test may be a requirement for potential candidates in the interview process\n\nwhat youll do\n\nthe web developer is responsible for delivering robust solutions to our clients they work collaboratively to support trackfives existing web application portfolio and the successful delivery of new development initiatives\n\nthe life of a trackfive web developer\n contribute to all phases of the development lifecycle by following internal procedures and coding standards\n build  layouts from provided psd files\n build dynamic web apps using phpmysqlframeworks\n leverage rest services and other thirdparty apis\n rapidly solve problems bugs and compatibility issues\n troubleshoot test and maintain the core product software and databases to ensure strong optimization and functionality\n develop and deploy new features to facilitate related procedures and tools as necessary\n\nskills necessary\n  years or experience with html and csssass\n  years of experience with programming php applications and lamp stack development\n experience with   javascript and jquery\n thorough understanding of relational databases and security relating to phpmysql\n expert knowledge with content management systems either from your own design or from mvc frameworks such as zend laravel etc\n ability to build and consume custom soap and rest apis\n  years of experience writing unit testsdetailing procedures\n selfmotivated requiring minimal supervision\n exceptional organization and communication skills\n\nwhy you want to work at track"
+  },
+  {
+    "jd_id": "JD-002",
+    "company_name": "Dispatch",
+    "title": "Software Engineer - Reno, NV (Dispatch)",
+    "domain": "Software Engineer - Reno, NV",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 2,
+    "must_have_skills": [
+      "python",
+      "java",
+      "javascript",
+      "php",
+      "ruby",
+      "react"
+    ],
+    "nice_to_have_skills": [
+      ".net",
+      "rest",
+      "network",
+      "software"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with python, java, javascript",
+      "Problem solving and production architecture for Software Engineer - Reno, NV",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Engineer - Reno, NV Dispatch\nthe role remote\n\nas a software engineer youll build features into the dispatch platform that will lead us toward our goal of redefining sameday delivery youll dig deep into many parts of the system and will work across the full stack to create new ideas and improve existing functionality\n\nwe believe that product development is more fun when deploying early and often splitting up work into bitesized chunks and getting feedback from real users as quickly as possible we also believe that a single engineer should be empowered to develop a feature from start to finish and that the technology stack should be simple enough to make that realistic\n\nthis is a fulltime exempt computer employee role that reports to the manager software engineering\n\nwhat youll do\n executes all job duties in alignment with dispatchs core values mission and purpose\n acts ethically with integrity and complies legal standards to deliver an environment that promotes respect innovation and creativity\n encourages and fosters an inclusive environment an environment where the strengths and expertise of our workforce are welcomed amplified and exhibited in the work at dispatch\n build high quality features that meet business objectives with a focus on usability\n collaborate closely with your teammates through code reviews to keep aligned and adhere to best coding practices\n deploy your projects to production frequently and monitor the results to ensure quality and positive outcome\n actively solicit feedback from teammates and customers to improve usability of the features being built\n work with the rest of the product team to come up with ways to make the product better overall\n perform other duties as assigned to be less than  of your responsibilities\n\nwhat were looking for\n strong interpersonal skills that will keep you productive on a fast moving team\n a track record of learning new technologies on the fly and finding the right tool for the job\n must be a positive selfdriven teammember with a desire to learn\n\nwhat youll need\n bachelors degree or equivalent experience required\n experience building and supporting web applications in a fullstack capacity preferably  years or more\n proficiency with ruby on rails java net python php or groovy required and javascriptreact preferred\n experience with react native ios android elasticsearch google maps apis are a bonus\n\neven if you dont match  of the requirements we still encourage you to apply so that we may possib"
+  },
+  {
+    "jd_id": "JD-003",
+    "company_name": "Spotify",
+    "title": "Software Engineer, Test, Advertising (Spotify)",
+    "domain": "Software Engineer, Test, Advertising",
+    "level": "Mid-Level",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 3,
+    "must_have_skills": [
+      "python",
+      "java",
+      "terraform",
+      "testing",
+      "selenium",
+      "software"
+    ],
+    "nice_to_have_skills": [
+      "engineer"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with python, java, terraform",
+      "Problem solving and production architecture for Software Engineer, Test, Advertising",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Engineer, Test, Advertising Spotify\nat spotify advertising our part of that mission is to build the next generation advertising platform for audio which can scale the freemium experience for hundreds of millions of fans and tens of thousands of advertisers this scale brings unique challenges as well as tremendous opportunities to define the insights product for our business\nwe are looking for an experienced software engineer in test sdet to enable and encourage squads across the selfserve advertising organization to design and implement tests in an efficient way by providing them with the right tools frameworks and infrastructure as a part of a reliabilityfocused team you will help exemplify measure and raise the reliability of our products\n {\n  \"Core Responsibilities\": \"Build and maintain test automation frameworks, tools, and infrastructure to enable engineering teams to efficiently write and run tests. Work with squads to instill testing best practices.\",\n  \"Required Skills\": \"Proficiency in test automation frameworks like Selenium, experience with infrastructure as code tools like Terraform, knowledge of CI/CD pipelines. Strong coding skills in languages like Python or Java. Communication and collaboration skills.\", \n  \"Educational Requirements\": \"N/A\",\n  \"Experience Level\": \"3+ years of experience in software test automation and infrastructure\",\n  \"Preferred Qualifications\": \"Experience with advertising or media tech platforms. Knowledge of testing methodologies like TDD and BDD.\",\n  \"Compensation and Benefits\": \"N/A\"\n}"
+  },
+  {
+    "jd_id": "JD-004",
+    "company_name": "Dreamory Entertainment Group Sdn Bhd",
+    "title": "Full Stack Web Developer (Dreamory Entertainment Group Sdn Bhd)",
+    "domain": "Full Stack Web Developer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "javascript",
+      "php",
+      "mysql",
+      "mongodb",
+      "react",
+      "html"
+    ],
+    "nice_to_have_skills": [
+      "css",
+      "bootstrap",
+      "jquery",
+      "aws"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with javascript, php, mysql",
+      "Problem solving and production architecture for Full Stack Web Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Full Stack Web Developer Dreamory Entertainment Group Sdn Bhd\nrequirement\n\n bachelors degree in information systems software engineering computer science or equivalent\n\n can speak read and write in mandarin english\n\n minimum of  years working experience as a full stack web app developer\n\n required skills html css javascript bootstrap tailwind php jquery mysql nodejs reactjs mongodb\n\n possesses experience in using cloud infrastructure platforms eg aws alibaba cloud azure etc\n\n possesses experience in serverside setup  maintenance familiar with linuxbash command\n\n having experience in react nativeswift mobile app development will be a bonus\n\n strong debugging and problemsolving skills\n\n strong research skills\n\nresponsibilities\n\n work on development tasks assigned by the rd manager\n\n work diligently with other web developers operation and creative team in developing web application\n\n handling features development enhancement and maintaining inhouse virtual event application\n\n assist in writing technical and functional documentation\n\nbenefits that we offer\n\nhigh basic salary let us know how well you can perform\n\nepf socso eis and annual leaves\n\nmaybe theres more lets find out during the interview\n {\n  \"Core Responsibilities\": \"work on development tasks assigned by the rd manager; work diligently with other web developers operation and creative team in developing web application; handling features development enhancement and maintaining inhouse virtual event application; assist in writing technical and functional documentation\",\n  \"Required Skills\": \"html, css, javascript, bootstrap, tailwind, php, jquery, mysql, nodejs, reactjs, mongodb; can speak read and write in mandarin english; possesses experience in using cloud infrastructure platforms eg aws alibaba cloud azure etc; possesses experience in serverside setup maintenance familiar with linuxbash command\",\n  \"Educational Requirements\": \"bachelors degree in information systems software engineering computer science or equivalent\", \n  \"Experience Level\": \"minimum of 5 years working experience as a full stack web app developer\",\n  \"Preferred Qualifications\": \"having experience in react nativeswift mobile app development will be a bonus\",\n  \"Compensation and Benefits\": \"high basic salary let us know how well you can perform; epf socso eis and annual leaves; maybe theres more lets find out during the interview\"\n}"
+  },
+  {
+    "jd_id": "JD-005",
+    "company_name": "Blue Frog Solutions | Marketing Agency",
+    "title": "HTML and Wordpress Developer (Blue Frog Solutions | Marketing Agency)",
+    "domain": "HTML and Wordpress Developer",
+    "level": "Mid-Level",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 3,
+    "must_have_skills": [
+      "javascript",
+      "html",
+      "jquery",
+      "software",
+      "developer"
+    ],
+    "nice_to_have_skills": [
+      "javascript",
+      "html",
+      "jquery"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with javascript, html, jquery",
+      "Problem solving and production architecture for HTML and Wordpress Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "HTML and Wordpress Developer Blue Frog Solutions | Marketing Agency\n design implement and manage websites using wordpress\n collaborate with members of a creative team\n manage frontend and backend website development\n create wordpress plugins and themes\n maintain welldocumented reusable and transferrable code\n troubleshoot and resolve website problems for clients and coworkers\n stay abreast of new developments in software trends and practices\n proficiency using wordpress\n expertise in   javascript and jquery\n experience using debugging tools such as firebug and chrome inspector\n strong understanding of frontend and backend website development\n keen attention to detail\n {\n  \"Core Responsibilities\": \"Design, implement and manage websites using WordPress. Collaborate with members of a creative team. Manage frontend and backend website development. Create WordPress plugins and themes. Maintain well-documented, reusable and transferrable code. Troubleshoot and resolve website problems for clients and coworkers.\",\n  \"Required Skills\": \"Proficiency using WordPress. Expertise in JavaScript and jQuery. Experience using debugging tools such as Firebug and Chrome Inspector. Strong understanding of frontend and backend website development.\", \n  \"Educational Requirements\": \"N/A\",\n  \"Experience Level\": \"N/A\",\n  \"Preferred Qualifications\": \"Stay abreast of new developments in software trends and practices.\",\n  \"Compensation and Benefits\": \"N/A\"\n}"
+  },
+  {
+    "jd_id": "JD-006",
+    "company_name": "Intel",
+    "title": "System Software Development Engineer - Entry Level (Intel)",
+    "domain": "System Software Development Engineer - Entry Level",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "python",
+      "java",
+      "c++",
+      "docker",
+      "kubernetes",
+      "cloud"
+    ],
+    "nice_to_have_skills": [
+      "linux",
+      "machine learning",
+      "data",
+      "windows"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with python, java, c++",
+      "Problem solving and production architecture for System Software Development Engineer - Entry Level",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "System Software Development Engineer - Entry Level Intel\njob details\n\njob description\n\nintels flex engineering team is an internal software engineering consulting team that works with product groups across intel\n\nas a software engineer on the flex team you get the opportunity to work on multiple different projects across intel ranging from autonomous driving virtual reality  artificial intelligence cloud iot and memory we will work to flex you to projects that align to your skills and interests\n\nwe are looking for software engineer that has a solid cc programming data structures andor algorithms experience these core skills we require will allow our software engineers on the flex team to work on a variety of different projects across the company and be successful\n\nthe focus of this role is on systemlevel software development in areas such as linuxwindows os kernel firmware librarymiddleware optimization graphics or memory area simulationvalidationo driver imagingmedia aimachine learning and computer vision among others\n\nqualifications\n\nyou must possess the below minimum qualifications to be initially considered for this position preferred qualifications are in addition to the minimum requirements and are considered a plus factor in identifying top candidates\n\nexperience listed below could be obtained through a combination of schoolwork classes research or any relevant previous job or internship experiences\n\nplease include any operating systems c computer architecture data structures data structures and algorithms embedded systems driver development kernel debugging or parallel programming coursework school projects github andor internships related experience on resume\n\nthis position is not eligible for an intel immigration sponsorship\n\nminimum qualifications\n a completed bachelors or masters degree\n degree must be in computer science computer engineering electrical engineering or related technical discipline\n experience in cc programming data structures andor algorithms\n experience project or coursework in operating systems memory or resource management\n\npreferred qualifications\n embedded systems microcontrollers cpu architecture\n version control and continuous integration tools\n system software engineering\n linux kernel device drivers rtos open source embedded software development\n lowlevel virtual platforms for hwsw simulation\n other programming languages such as python java bash assembly\n software containerization experience docker kubernetes etc\n machi"
+  },
+  {
+    "jd_id": "JD-007",
+    "company_name": "Biofidelity",
+    "title": "Software Developer (Biofidelity)",
+    "domain": "Software Developer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "python",
+      "aws",
+      "cloud",
+      "security",
+      "testing",
+      "support"
+    ],
+    "nice_to_have_skills": [
+      "software",
+      "developer",
+      "system",
+      "management"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with python, aws, cloud",
+      "Problem solving and production architecture for Software Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Developer Biofidelity\nrtp north carolina or remote est only\n\nbiofidelitys mission is to improve and extend the lives of patients with cancer by enabling better targeting of therapies early detection of treatment resistance and routine monitoring of treatment response our unique technology is designed to allow rapid broad adoption of our assays in testing labs around the world enabling a step change in patient care\n\nat biofidelity we are proud to have built a culture of humanity openness and high expectations we work towards welldefined goals with a strong belief that we can bring real benefits to patients our people are keen to take responsibility for their work and share both their successes and challenges\n\nalongside a competitive salary and opportunities for career development we offer a comprehensive benefits package including medical dental and vision coverage k bonus stock options  days per year pto allowance and  floating holidays in addition to company observed holidays\n\nthe role\n\nbiofidelity is seeking an experienced software developer to help lead development of the software used to run biofidelitys clinical laboratory the candidate will have a key role in architecting and implementing a maintainable and secure system\n\nkey responsibilities\n architect workflows and interfaces between thirdparty and internally developed software components to support laboratory operations\n implementing components of the system in clean testable code\n implementing highquality testing of the system as a whole\n evaluation of third party software\n monitoring and maintaining the high performance availability and reliability of the system\n work with the quality team to develop solutions in compliance with relevant regulations\n\nknowledge skills and abilities\n ability to clearly communicate technical concepts including working across the company with nontechnical colleagues essential\n willingness to learn new technologies and skills as required and happy to take ownership of projects in a small team environment essential\n experience in requirements gathering and development of usecases technical specifications and design documentation desired\n\nrequisite education and experience  minimum qualifications\n software development experience in industry essential python preferred\n experience in architecting and developing cloudbased solutions essential aws preferred\n experience implementing and testing security authentication and access management essential\n prior experien"
+  },
+  {
+    "jd_id": "JD-008",
+    "company_name": "Technogen, Inc",
+    "title": "Test Developer (Technogen, Inc)",
+    "domain": "Test Developer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "typescript",
+      "redis",
+      "nosql",
+      "node",
+      "api",
+      "rest"
+    ],
+    "nice_to_have_skills": [
+      "microservices",
+      "docker",
+      "kubernetes",
+      "aws"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with typescript, redis, nosql",
+      "Problem solving and production architecture for Test Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Test Developer Technogen, Inc\n positions   midsr  lead architect\n\njob summary\n\ncharter is looking for a engineer to work in a small agile team the team creates rest and eventdriven microservices that focus on using caching and reporting to improve our customers experience the team works at scaling handing many millions of rest and kafka events each day\n\nengineers on this team create new microservices and improve existing microservices projects are usually of considerable complexity and require a mastery of development tools engineers are expected to design and implement scalable dependable systems as needed as this is a small team engineers must be selfstarters capable of handling responsibility and making decisions\n\nrequired qualifications\n\ntechnologies\n\nstrong experience with nodejs and typescript\n\nunderstanding of dynamodb or other keyvalue stores and nosql databases\n\nexperience using aws managed services\n\nexperience with caching architectures particularly redis\n\nstrong experience with containerization and container orchestration docker kubernetes helm istio argo etc\n\nexperience with monitoring technologies splunk instana datadog prometheus etc\n\nknowledge of api documentation especially swagger openapi\n\nexperience using cicd automation jenkins gitlab\n\nskillsabilities and knowledge\n\nability to read write speak and understand english\n\nstrong experience working with devops engineers to build and deploy infrastructure with cloud deployment technologies\n\nstrong understanding of scrumagile development methodologies\n\ncapable of delivering on multiple competing priorities with little supervision\n\nexperience with building and designing rest apis\n\nexperience with building and designign eventdriven systems\n\nexperience with software security principles and patterns\n\nability to collaborate with and contribute to a common culture of excellence\n\nexperience with testdriven development and automated testing frameworks\n\nmust be capable of delivering on multiple competing priorities with little supervision\n {\n  \"Core Responsibilities\": \"Design, build and improve performant and scalable microservices using Node.js, TypeScript and AWS services. Work in an Agile team environment to deliver features on tight timelines.\",\n  \"Required Skills\": \"Node.js, TypeScript, DynamoDB, Redis, Docker, Kubernetes, Helm, CI/CD tools like Jenkins, experience with REST APIs, event-driven systems, test driven development, automation testing frameworks\", \n  \"Educational Requirements\": \"N/A\",\n  \""
+  },
+  {
+    "jd_id": "JD-009",
+    "company_name": "NITYA Software Solutions, Inc.",
+    "title": "Windows Packaging Engineer (NITYA Software Solutions, Inc.)",
+    "domain": "Windows Packaging Engineer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "data",
+      "windows",
+      "software",
+      "engineer",
+      "system",
+      "systems"
+    ],
+    "nice_to_have_skills": [
+      "application"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with data, windows, software",
+      "Problem solving and production architecture for Windows Packaging Engineer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Windows Packaging Engineer NITYA Software Solutions, Inc.\nit desktop packaging engineer with the following expertiseknowledge\n the ability to package and deploy windows desktop applications making use packaging toolsutilities ie flexera admin studio vbscript or power shell appv and microsoft configuration manager and workspace one\n experience with collaborating across desktop infrastructure technology teams to provide technically sound solutions\n experience in application interaction with operating systems including the windows registry com object registration systemuser variables and usercentric data related to application settings\n the ability to interact with business users and to translate their packaging requirements into elegant technically sound solutions\n strong windows  technical skills in both the physical and virtual desktop environment\n knowledge of system center configuration manager sccm\ndesired\n packaging and deploying of apple applications using workspace one would be an advantage any experience in the virtualization of windows applications\n {\n  \"Core Responsibilities\": \"Package and deploy Windows desktop applications using tools like Flexera Admin Studio, VBScript, PowerShell, AppV and Microsoft Configuration Manager. Collaborate with infrastructure teams to provide technically sound packaging solutions. Understand application interaction with OS like registry, COM, variables, and user settings. Translate business requirements into elegant technical packaging solutions. Strong Windows technical skills in physical and virtual environments.\",\n  \"Required Skills\": \"Expertise in Windows desktop application packaging using tools like Flexera Admin Studio, VBScript, PowerShell, AppV and Microsoft Configuration Manager. Experience collaborating with infrastructure teams. Knowledge of Windows systems including registry, COM, variables, application settings. Ability to translate business needs into technical solutions. Strong Windows technical skills.\",\n  \"Educational Requirements\": \"N/A\",  \n  \"Experience Level\": \"N/A\",\n  \"Preferred Qualifications\": \"Experience packaging and deploying Apple applications using Workspace One. Experience virtualizing Windows applications.\",\n  \"Compensation and Benefits\": \"N/A\"\n}"
+  },
+  {
+    "jd_id": "JD-010",
+    "company_name": "Vitalwerks Internet Solutions, LLC",
+    "title": "Senior Software Engineer (Vitalwerks Internet Solutions, LLC)",
+    "domain": "Senior Software Engineer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "php",
+      "database",
+      "bootstrap",
+      "microservices",
+      "git",
+      "linux"
+    ],
+    "nice_to_have_skills": [
+      "agile",
+      "software",
+      "engineer"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with php, database, bootstrap",
+      "Problem solving and production architecture for Senior Software Engineer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Senior Software Engineer Vitalwerks Internet Solutions, LLC\nwe are looking for a fulltime full stack senior software engineer who can work out of our office in reno nevada relocation assistance is available you should enjoy writing beautiful fast php to a high standard in a timely and scalable way that improves the codebase of our products in meaningful ways\nresponsibilities\n develop expert level knowledge of noip products infrastructure architecture and business model\n contribute in all phases of the development lifecycle\n develop and deploy new features procedures and tools\n troubleshoot test and maintain the core product software and databases to ensure strong optimization and functionality\n provide technical leadership to the team by assisting with complex technical problems help team members improve and grow as engineers\nmust have\n  years of php development experience with recent experience in modern php practices frameworks and deployment\n comfortable with git linux ssh the command line and agile methodologies\n bs degree in computer science engineering or a related subject\nnice to have\n experience with dynamic dns\n experience with vuejs and laravel\n experience with responsive frontend frameworks eg bootstrap foundation\n experience with scaling technologies eg containerization microservices event sourcing\n experience with nonsql database models eg columnar stores graph databases\n ms degree in computer science engineering or a related subject\njoin the noip team\n\nwe are looking for bright passionate and dedicated people with clearly demonstrated initiative and a history of success in their past positions to join our growing team\nwho is noip\n\nwe are a small company with a bold vision of becoming the solution that the world uses to connect and interact with their devices we work hard as a team to build services everyone can be proud of our mindset and passion has helped noip grow and thrive over the past  years we have matured into a stable company that maintains the best parts of a startup culture\nculture at noip\n\nour team is a fast paced and innovative group that is results driven everyone on the team is responsible for multiple job functions within the company we are looking for people who are selfstarters enjoy managing their own projects and workloads while also working creatively with a team of people for the success of the company if you are the type of person who thrives on being able to execute an idea on your own then this is the place for you\n\n"
+  },
+  {
+    "jd_id": "JD-011",
+    "company_name": "Cynet Systems",
+    "title": "Senior Embedded C++ Developer (Cynet Systems)",
+    "domain": "Senior Embedded C++ Developer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "c++",
+      "hardware",
+      "software",
+      "developer",
+      "system",
+      "systems"
+    ],
+    "nice_to_have_skills": [
+      "application",
+      "project",
+      "management"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with c++, hardware, software",
+      "Problem solving and production architecture for Senior Embedded C++ Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Senior Embedded C++ Developer Cynet Systems\nwe are looking for senior embedded c developer for our client in clifton nj\njob title senior embedded c developer\njob location clifton nj\njob type contract\njob description\n\nrequirements\n must have real time operating systems experience\n experience with c andor ada\n responsible for research design and development of computer software systems in conjunction with hardware product development\n primarily responsible for the design and development of software products for a variety of software applications\n participates in all phases of the software development life cycle including requirements analysis design implementation integration and test of software products\n applies computer science engineering and mathematical analysis concepts and principles in the development of software for the target application\n works closely with cross functional members of the engineering organization to develop and evaluate interfaces between hardware and software and operational performance requirements and design of the overall system\n develops software test procedures software programs and related documentation\n contributes to determining estimating and validating the cost and scope of software efforts to ensure software performed meets program cost schedule and technical constraints\n subject matter expert with comprehensive knowledge of the job area and indepth knowledge of project management\n manages large complex project initiatives of substantial importance to the organization with minimal oversight or direction\n communicates within and outside of the organization to explain and influence changes to practices processes and approaches\n makes significant improvements in processes systems or products\n provides input into new productsprocesses and implements operational plans that have measurable impact on business or functional results\nqualifications\n babs in computer science electrical engineering or related engineering field and  years experience\nnice  to  haves skills\n embedded background\n electronic warfare knowledge\n ew background\n capable of working on both high and low level software\n vxworks or similar embedded os experience\n uml design experience\nmust haves skills\n  years of embedded software engineering experience\n  years experience with c andor ada\n  years real time operating systems experience\n {\n  \"Core Responsibilities\": \"Responsible for research, design and development of computer software systems in conjunction wit"
+  },
+  {
+    "jd_id": "JD-012",
+    "company_name": "Snapshot Interactive",
+    "title": "Web Developer (Snapshot Interactive)",
+    "domain": "Web Developer",
+    "level": "Mid-Level",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 3,
+    "must_have_skills": [
+      "php",
+      "mysql",
+      "css",
+      "bootstrap",
+      "api",
+      "rest"
+    ],
+    "nice_to_have_skills": [
+      "git",
+      "troubleshooting",
+      "software",
+      "developer"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with php, mysql, css",
+      "Problem solving and production architecture for Web Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Web Developer Snapshot Interactive\nsnapshot is looking for a back end developer to join our organization and make an immediate impact and help us ensure we meet our core purpose with every project  we live to overdeliver inspirational solutions you may be the right person for us if you\n\nare upbeat  meaning that you come to snapshot with a positive attitude and desire to improve  each week\n\nown your work  from your first day you are the type of individual that takes ownership of your projects and goes above and beyond for all our clients\n\nenjoy a challenge our deliverables and service standards are always changing and new projects kick off daily you stay ahead of the curve and enjoy learning more about the industry to help educate our clients and stay in the know\n\nabout us\n\nsnapshot is a fullservice digital agency bridging the gap between highquality video production awardwinning website design and creative online marketing strategies we help our clients big and small showcase their companies and products to the world in a fresh engaging way\n\nwe have a heavy consistent project load and we need someone ready to hit the ground running if youre looking for a company that will stretch your creative abilities and teaches you the entrepreneurial spirit you belong here our team is selfmotivated disciplined and all work effectively as part of a team\n\ncompensation benefits\n\n salaried position with pay depending upon experience\n\n health insurance coverage\n\n life insurance policy\n\n shortterm  longterm disability insurance\n\n  paid holidays  days of vacation and week personal paid time off\n\n retirement plan\n\n and more\n\ndescription requirements\n\nthe candidate will be someone that can code with confidence and create the amazing backend framework to deliver on our clients vision and expectations they will possess critical thinking skills to put to themselves in our clients shoes and troubleshoot issues independently\n\nresponsibilities include\n\n helping to create amazing wordpress websites that reflect our clients brand and objectives\n\n execute updates and troubleshoot client websites for a wide variety of issues and resolutions\n\n seamless integrations of hubspot functions and plugins\n\n use of project management software for tracking projects updates and completion\n\n timely completion of projects tracking progress in project management system\n\n professional communication with team\n\nrequired experience\n\n bachelors degree or equivalent experience\n\n  years professional experien"
+  },
+  {
+    "jd_id": "JD-013",
+    "company_name": "USAA",
+    "title": "Java Software Engineer - Mid Level (REMOTE) (USAA)",
+    "domain": "Java Software Engineer - Mid Level (REMOTE)",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "java",
+      "javascript",
+      "react",
+      "angular",
+      "spring",
+      "api"
+    ],
+    "nice_to_have_skills": [
+      "kubernetes",
+      "data",
+      "security",
+      "agile"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with java, javascript, react",
+      "Problem solving and production architecture for Java Software Engineer - Mid Level (REMOTE)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Java Software Engineer - Mid Level (REMOTE) USAA\npurpose of job\nwe are seeking a talented software engineer  mid level for our san antonio tx or plano tx facility this person may also work remotely in a  remote work environment\n\nusaa values a culture that is highly collaborative and we have found that a hybrid work type helps employees gain the best of both worlds  collaborating inperson in the office and working from home when needed to achieve focused results the actual days onsite are resolved between each employee and the employees manager this position may also be in a  remote work environment\n\nthe candidate selected for this position will join a dynamic group of engineers who are passionate about solving complex business problems using technology the agile team that the individual will join is involved in developing and supporting systems that enable usaa members to acquire personal and auto loans current technology stack includes reactjs for the ui and java related technologies supporting the api platform with kafka for messaging and couchbase for persistence\n\nengineering professions jobs that are part of a community have unique requirements established to maintain consistent application usage and reporting structure please reach out to your hr business partner for additional information on specific requirements prior to posting andor employee placement into this job provides support to the enterprise and has an opportunity to significantly impact organizational growth and effectiveness through delivering best in class technology solutions engaged in all phases of the software systems and application development lifecycle which include gathering and analyzing requirements designing testing documenting and implementing software responding to outages identify and manage existing and emerging risks that stem from business activities and ensure these risks are effectively identified and escalated to be measured monitored and controlled\n\njob requirements\n\nabout usaa\n\nusaa knows what it means to serve we facilitate the financial security of millions of us military members and their families this singular mission requires a dedication to innovative thinking at every level\n\nabout usaa it\n\nour most meaningful qualification isnt technical its human here we dont just sit in front of a screen we stand behind our  million members who rely on us every day\n\nwere proud of usaas strong history  and were even more passionate about our future thats why we have a team "
+  },
+  {
+    "jd_id": "JD-014",
+    "company_name": "SOCi",
+    "title": "Full Stack Software Engineer (SOCi)",
+    "domain": "Full Stack Software Engineer",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 2,
+    "must_have_skills": [
+      "java",
+      "javascript",
+      "php",
+      "mysql",
+      "postgresql",
+      "mongodb"
+    ],
+    "nice_to_have_skills": [
+      "nosql",
+      "database",
+      ".net",
+      "microservices"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with java, javascript, php",
+      "Problem solving and production architecture for Full Stack Software Engineer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Full Stack Software Engineer SOCi\nwe are soci the largest localizedmarketing platform globally we are looking to add a full stack software engineer to our team and help innovate our expanding group of products you will have full ownership of a product together with your team we are a mob programming environment which means we collaborate in real time to create solutions together soci is on the forbes  list of americas best startup employers and we would love for you to be a part of our team\n\ninternational applicants welcome\n\nresponsibilities\n\n this position is fully remote and our teams are distributed across four continents youll be expected to have  hours of overlap with your team within the  am to  pm pst time zone but that can vary by team and location for instance some teams may start an hour or two earlier and some teams may start an hour or two later taking meaningful breaks is important for engineers to stay sharp and productive throughout the day\n you will be collaborating with other engineers by doing mob programming in realtime over zoom as part of several sessions throughout the day\n a product team consists of  mobs each mob consists of  engineers a tech lead an engineering manager em a ux designer and a product manager pm\n as a member of an empowered product team you will be able to work with your assigned teams to research and understand customer problems as part of their jobs then work together to build product solutions that address them\n we are an engineering company and we leverage technology to solve customer problems\n\nqualifications\n\n  years experience working on a software development team\n strong familiarity with objectoriented programming all backgrounds are welcome such as java net c php\n solid programming skills in javascript\n deep understanding of relational database systems specifically mysql and postgres\n understanding of nosql datastores such as elasticsearch mongodb is a plus\n experience building scalable performant and modular solutions\n understanding of modern cloud technologies such as aws and google cloud\n experience with microservices and serviceoriented architecture\n highlevel awareness of available ml technologies\n knowledge of basic visual and user experience principles and forming partnerships with a ux designer you will be building the ui for our product\n\nwhy youll love it here\n\n fully remote diverse international team\n an extremely talented group of engineers and tech leads to learn from\n active career coaching and "
+  },
+  {
+    "jd_id": "JD-015",
+    "company_name": "Light & Wonder",
+    "title": "Associate Software Engineering (Light & Wonder)",
+    "domain": "Associate Software Engineering",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "security",
+      "testing",
+      "software",
+      "system",
+      "systems"
+    ],
+    "nice_to_have_skills": [
+      "security",
+      "testing",
+      "software"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with security, testing, software",
+      "Problem solving and production architecture for Associate Software Engineering",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Associate Software Engineering Light & Wonder\ngaming\n\nwelcome to the world of landbased gaming light  wonders gaming team builds cuttingedge technology products and content for the most iconic casinos and operators across the globe\n\nposition summary\n\njob summary\n\nthe person in this position is responsible for development designing testing coding and integrating softwareembedded products troubleshoots and debugs software defects reviews interprets and executes softwareembedded requirements and specifications\n\nessential job functions\n performs highlevel design and development of assigned embedded related projects\n creates highlevel andor detailed analysis on the design of various components to be used in the companys gaming and system products\n tests integrates writes troubleshoots and debugs embedded software applications\n develops and produces new games while adding to the main game libraries\n plans codes tests demonstrates and trains fellow engineers on software engineering practices followed by company standards and practices\n maintains liaison with engineers and other groups such as marketing and sales regarding relevant issues\n documents all tasks performed solutions to issues and implementation process\n researches new technologies and incorporates them into new gamingsystems products\n\nknowledge skills and abilities\n strong attention to detail\n ability to share expertise and train subordinates\n ability to multitask and work independently\n good working knowledge and understanding of software modeling in realtime response environments\n strong problem solving and analytical skills\n development improvement and analysis of serial communications protocols\n experience with various operating systems\n knowledge of software development life cycle\n\njob level description\n\naccountable for all or significant portion of a function\n\nqualifications\n\neducation\n\nbachelors degree in related field\n\nyears of related experience\n\nyears of experience  to  years\n\nphysical requirements\n\nthe physical demands described here are representative of those that must be met by an employee to successfully perform the essential functions of this job reasonable accommodations may be made to enable individuals with disabilities to perform the essential functions while performing the duties of this job the employee is regularly required to sit stand walk bend use hands operate a computer and have specific vision abilities to include close and distance vision and ability to adjust focus worki"
+  },
+  {
+    "jd_id": "JD-016",
+    "company_name": "Grand-flo Spritvest Sdn Bhd",
+    "title": "Software Engineer (Web) (Grand-flo Spritvest Sdn Bhd)",
+    "domain": "Software Engineer (Web)",
+    "level": "Mid-Level",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 3,
+    "must_have_skills": [
+      "support",
+      "software",
+      "engineer",
+      "systems",
+      "web"
+    ],
+    "nice_to_have_skills": [
+      "support",
+      "software",
+      "engineer"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with support, software, engineer",
+      "Problem solving and production architecture for Software Engineer (Web)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Engineer (Web) Grand-flo Spritvest Sdn Bhd\nresponsibilities\n\nproduce clean efficient code based on specifications\ndevelop test and implement new or existing software products and continuously looking for improvements\nmaintain and improve the performance of existing software\nintegrate software components and thirdparty applications\ntroubleshoot debug and upgrade existing software\nprovide software support for existing applications and systems\ncreate and maintain technical documentation for reference and reporting\n\n\n {\n  \"Core Responsibilities\": \"produce clean efficient code based on specifications, develop test and implement new or existing software products and continuously looking for improvements, maintain and improve the performance of existing software, integrate software components and thirdparty applications, troubleshoot debug and upgrade existing software, provide software support for existing applications and systems, create and maintain technical documentation for reference and reporting\",\n  \"Required Skills\": \"N/A\", \n  \"Educational Requirements\": \"N/A\",\n  \"Experience Level\": \"N/A\",\n  \"Preferred Qualifications\": \"N/A\",\n  \"Compensation and Benefits\": \"N/A\"\n}"
+  },
+  {
+    "jd_id": "JD-017",
+    "company_name": "Epic",
+    "title": "Software Engineer (Epic)",
+    "domain": "Software Engineer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "go",
+      "machine learning",
+      "analytics",
+      "software",
+      "developer",
+      "engineer"
+    ],
+    "nice_to_have_skills": [
+      "systems"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with go, machine learning, analytics",
+      "Problem solving and production architecture for Software Engineer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Engineer Epic\ntldr\n\nhighimpact software development jobs for smart people\n\ncode that saves lives\n\nas a software developer at epic youll write software that impacts the lives of  of americans and  million patients around the world working in your own office surrounded by thousands of highcaliber developers youll use modern development methodologies and employ usercentered design analytics and machine learning tools to drive innovation in healthcare using leadingedge technologies and languages like js ts and c youll invent better ways to reduce medical errors streamline record sharing between hospitals and provide the quality of care a patient deserves\n\nwrite software for the most innovative health systems on the planet\n\nthe topranked health systems in us news and world report are epic customers our community includes major systems like the mayo clinic johns hopkins cleveland clinic and kaiser permanente as well as leading academic medical centers at the university of wisconsin university of michigan university of california university of texas the ohio state university and many more\n\nexperience our stateoftheart campus eat delicious food and travel the world\n\nwe dont believe in cubicles well we believe they exist but our uniquely themed campus was designed to heighten your ability to get stuff done in your office a conference room or by the fireplace in a comfy chair for lunch visit kings cross or cassiopeia for a wide array of meal options or go to one of our smaller themed bistros featuring woodrotisserie panasian and latininspired cuisine all meals are restaurantquality but cost only a few dollars and theyre prepared by a team comprised of kitchen talent from restaurants around the country and after five years here youll earn a fourweek sabbatical anywhere in the world staff have kayaked in patagonia attended a beyoncé concert in ireland built a library in tanzania and run a marathon in antarctica\n\nlive affordably in a city known for its rising tech talent\n\nepic is located just outside madison wisconsin the second fastest growing market for tech talent in the united states and home to the state capital and the university of wisconsin madison a city surrounded by water has received accolades for being the greenest city in america nerdwallet the best city for renters smartasset fittest city in america fitbit and for the gamers is one of a handful of us cities to have a killer queen arcade game located at madisons first arcade bar\n\nmore than just i"
+  },
+  {
+    "jd_id": "JD-018",
+    "company_name": "Themesoft Inc",
+    "title": "Wordpress Web Developer (Themesoft Inc)",
+    "domain": "Wordpress Web Developer",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 2,
+    "must_have_skills": [
+      "java",
+      "php",
+      "mysql",
+      "html",
+      "css",
+      "git"
+    ],
+    "nice_to_have_skills": [
+      "linux",
+      "testing",
+      "software",
+      "developer"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with java, php, mysql",
+      "Problem solving and production architecture for Wordpress Web Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Wordpress Web Developer Themesoft Inc\n design develop and test high quality software features by understanding user needs and implementing well designed code\n follow and implement the code with standards and best practices\n good communication sense of urgency  a good team player\n\nskills  experience\n a bachelors degree in computer science engineering information technology or equivalent experience\n  years professional software development experience with php on wordpress in an enterprise environment\n development experience in wordpress wp plugins php htmlcss  java script\n mysql linux git\n strong analytical and debugging skills testing and familiarity with common debugging tools\n {\n  \"Core Responsibilities\": \"design develop and test high quality software features by understanding user needs and implementing well designed code follow and implement the code with standards and best practices\",\n  \"Required Skills\": \"php, wordpress, wp plugins, html, css, java script, mysql, linux, git\", \n  \"Educational Requirements\": \"a bachelors degree in computer science, engineering, information technology or equivalent experience\",\n  \"Experience Level\": \"2 years professional software development experience\",\n  \"Preferred Qualifications\": \"N/A\",\n  \"Compensation and Benefits\": \"N/A\"\n}"
+  },
+  {
+    "jd_id": "JD-019",
+    "company_name": "CyberCoders",
+    "title": "Senior / Lead Software Engineer (Remote) (CyberCoders)",
+    "domain": "Senior / Lead Software Engineer (Remote)",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "ruby",
+      "mysql",
+      "react",
+      "docker",
+      "data",
+      "server"
+    ],
+    "nice_to_have_skills": [
+      "software",
+      "engineer",
+      "web",
+      "application"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with ruby, mysql, react",
+      "Problem solving and production architecture for Senior / Lead Software Engineer (Remote)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Senior / Lead Software Engineer (Remote) CyberCoders\n remote\n\njob title hiring for seniorlead software engineers\n\njob location  remote\n\nsalary \n\nwe are the leader in cloudnative claims management software insurance claims in many industries our newest partnership is with nvidia with over  million in funding our company was  remote prior to  with offices for hybrid work available in  different locations throughout the us with  current employees and constant growth we are looking to continue our efforts to bolster our engineering team for the foreseeable future\n\nwhat you need for this position\n\nthe ideal candidate will have\n understanding of scalability challenges and performance of serverside code\n saas development experience\n experience with restful web services apis and asynchronous data flow\n experience designing schemas and performant queries for relational databases\n experience building applications a frontend framework\n deep understanding of commonly used data structures and algorithms\nour stack includes the following we are open to engineers willing to learn\n ruby on rails mysql react redux docker\nwhat you will be doing\n\ndesign build and implement saas applications and play an influential role in growing our company to be the industry leader\n\nfullstack development with a strong emphasis on backend\n\ntop reasons to work with us\n full medical dental and health benefits\n  match for your \n unlimited vacation time  we actually use it\n fully remote role  the tools needed to successfully work remotely\n flexible scheduling\n career pathing as well as learning and development opportunities\n recognition perks  longterm incentive plans\nso if you are a senior software engineer with solid backend or fullstack experience please apply today\n\ncolorado employees will receive paid sick leave for additional information about available benefits please contact kris riegle\n\nemail your resume in word to\n\nlooking forward to receiving your resume through our website and going over the position with you clicking apply is the best way to apply but you may also\n\nkrisriegle\n please do not change the email subject line in any way you must keep the jobid linkedin    in the email subject line for your application to be considered\nkris riegle  executive recruiter  cybercoders\n\napplicants must be authorized to work in the us\n\ncybercoders inc is proud to be an equal opportunity employer\n\nall qualified applicants will receive consideration for employment without regard to race color reli"
+  },
+  {
+    "jd_id": "JD-020",
+    "company_name": "MEGASAP",
+    "title": "Interns (Web Developers Mobile Developers Game Developers) (MEGASAP)",
+    "domain": "Interns (Web Developers Mobile Developers Game Developers)",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 1,
+    "must_have_skills": [
+      "web"
+    ],
+    "nice_to_have_skills": [
+      "web"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with web",
+      "Problem solving and production architecture for Interns (Web Developers Mobile Developers Game Developers)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Interns (Web Developers Mobile Developers Game Developers) MEGASAP\nyou love programming you love code you love the mobile and web we want the best intern hackers to join us seriously you must love coding because we are world class you will be too\n {\n  \"Core Responsibilities\": \"Programming, coding for mobile and web applications\",\n  \"Required Skills\": \"Proficiency in programming languages and frameworks for mobile and web development\", \n  \"Educational Requirements\": \"N/A\",\n  \"Experience Level\": \"N/A\",\n  \"Preferred Qualifications\": \"Passion for coding, previous internship experience\",\n  \"Compensation and Benefits\": \"N/A\"\n}"
+  },
+  {
+    "jd_id": "JD-021",
+    "company_name": "Match Group",
+    "title": "Software Engineer (Remote) (Match Group)",
+    "domain": "Software Engineer (Remote)",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 2,
+    "must_have_skills": [
+      "c#",
+      "ruby",
+      "swift",
+      "kotlin",
+      "postgresql",
+      "aws"
+    ],
+    "nice_to_have_skills": [
+      "gcp",
+      "cloud",
+      "software",
+      "developer"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with c#, ruby, swift",
+      "Problem solving and production architecture for Software Engineer (Remote)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Engineer (Remote) Match Group\nhello we are  labs an internal innovation and research and development rd team tasked with a focus on strategic innovation within match group mtchcom\n\nour team incubates new and promising ideas while working with other match group brands like tinder hinge match and others to empower innovation across our portfolio of products\n\nwe are looking for an entrepreneurially driven developer to help us build the next big thing for match group this is a chance to make a real impact on how millions of people connect and form meaningful relationships across the world\n were based in dallas tx however we are open to considering a remote office for highly qualified candidates who can travel periodically to dallas when safe to do so\nhow youll make an impact\n\n work in our dallas office as a part of our rd team\n build new dating and social applications youll leverage your programming expertise to add features to existing platforms and guide new concepts from the idea phase all the way to release\n closely collaborate with product design and other engineering teams\n participate in architecture and design for greenfield projects\n impact and influence the product directly the best ideas  from any source  are welcome\n take part in research that will directly impact the strategy of match group going forward\n\nwe could be a match if you have\n\n  years of professional software engineer experience\n good knowledge of software development best practices\n excellent communication skills\n strong ability to write readable testable code\n understanding of the value of unit tests\n familiarity with common software design patterns\n familiarity with multiple programming languages esp c kotlin ruby swift\n experience building secure and scalable web apis\n experience working with databases esp postgresql cassandra\n experience working with cloud infrastructure aws gcp\n\nbonus\n\n experience with pubsub queues esp kafka kinesis\n mobile development experience ios android\n\nwhats the team like\n\n were a small nimble team that iterates fast and ships often to bring new dating products to our users more startup vibe than big company\n were constantly trying to reimagine human connection by embracing new technologies anticipating changes in the global digital zeitgeist and unlocking new and exciting ways to bring people together\n weve helped millions of people find love and happiness\n drinks and snacks are on us every single day\n we attend industry conferences\n\nliremote\n\nwh"
+  },
+  {
+    "jd_id": "JD-022",
+    "company_name": "Technology Consulting, Inc.",
+    "title": "C++ Embedded Engineer (Technology Consulting, Inc.)",
+    "domain": "C++ Embedded Engineer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "c++",
+      "security",
+      "testing",
+      "hardware",
+      "software",
+      "engineer"
+    ],
+    "nice_to_have_skills": [
+      "system",
+      "systems",
+      "application",
+      "project"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with c++, security, testing",
+      "Problem solving and production architecture for C++ Embedded Engineer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "C++ Embedded Engineer Technology Consulting, Inc.\ntci has an immediate need for several c embedded software engineers in clifton nj this is not a  opportunity this is a longterm contract opportunity with the probability of hire in addition to competitive marketrate based pay tci provides all our consultants with comprehensive medicaldental insurance  life insurance and longterm disability benefits\nthis position requires a secret security clearance or an interim secret clearance prior to start\nseeking local candidates only no remote work available\nsummary\n\nthe software engineer is responsible for research design and development of computer software systems in conjunction with hardware product development\nresponsibilities\n responsible for the design and development of software products for a variety software application\n participates in all phases of the software development life cycle including requirements analysis design implementation integration and test of software products\n applies computer science engineering and mathematical analysis concepts and principles in the development of software for the target application\n works closely with cross functional members of the engineering organization to develop and evaluate interfaces between hardware and software and operational performance requirements and design of the overall system\n develops software test procedures software programs and related documentation\n contributes to determining estimating and validating the cost and scope of software efforts to ensure software performed meets program cost schedule and technical constraints\nrequirements\n  years of embedded software engineering experience\n  years experience with c andor ada\n  years real time operating systems experience\n ability to manage large complex project initiatives with minimal oversight or direction\n babs in computer science electrical engineering or related engineering field\n must currently possess or have the ability to obtain a secret security clearance prior to start tci will assist\ndesired highly preferred\n ew background\n capable of working on both high and lowlevel software\n vxworks or similar embedded os experience\n uml design experience\n {\n  \"Core Responsibilities\": \"Responsible for the design and development of software products including requirements analysis, design, implementation, integration and testing. Develops software test procedures, programs and documentation.\",\n  \"Required Skills\": \"3-5 years of embedded software engine"
+  },
+  {
+    "jd_id": "JD-023",
+    "company_name": "Applied Insight LLC",
+    "title": "Remote Software Developer (Remote) (Applied Insight LLC)",
+    "domain": "Remote Software Developer (Remote)",
+    "level": "Mid-Level",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 3,
+    "must_have_skills": [
+      "python",
+      "java",
+      "mongodb",
+      "oracle",
+      "nosql",
+      "database"
+    ],
+    "nice_to_have_skills": [
+      "react",
+      "angular",
+      "django",
+      "spring"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with python, java, mongodb",
+      "Problem solving and production architecture for Remote Software Developer (Remote)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Remote Software Developer (Remote) Applied Insight LLC\nabout us innovating to solve realworld problems\n\napplied insight enhances the ability of federal government customers to preserve national security deliver justice and serve the public with advanced technologies and quality analysis we work closely with agencies and industry to overcome technical and cultural hurdles to innovation empowering them with the latest endtoend cloud infrastructure big data and cyber capabilities our expertise in crossdomain and boundary solutions network analytics devops and lowtohigh development is unique in our industry we develop and deliver innovative products and applications that are deployed in highly sensitive customer environments and have broad applications for federal missions\n\non joining the applied insight team youll be working to solve realworld problems on missions that matter with people who share your passions and encourage your ambition its vital to us that we hire committed people who are great at what they do we return that commitment by empowering them with the autonomy the support and the tools they need to fulfill their true potential\n\nyour mission leverage your application development expertise and gain exposure into all aspects of cloud serverless development and beyond\n\nenhance your current software development skillset by developing backend and frontend components of a cloudnative saaspaas system backed by aws services and resources you will be an integral part of a team of knowledgeable technologists responsible for helping to build the worlds only fullscale cloud emulation platform shift this is a multifaceted position requiring you to spend time working with both frontend and backend web development frameworks aws and azure services kubernetes terraform and backend resources to efficiently build new functionality and continuously improve user experience working on the shift team provides a great opportunity to leverage existing skillsets while developing new ones\n\na day in the life just a few of the things you may do on any given day\n\nfrontend\n\nexpand upon existing components or develop new components for a web ui to include\n resource management\n analytics\n data visualization\n realtime notifications\n dashboards\n other items added to roadmap\n\nexpand automated testing suite in support of cicd activities\n\nbackend\n\nexpand upon existing components or develop new components to support additional functionality to include\n restful apis to support fronte"
+  },
+  {
+    "jd_id": "JD-024",
+    "company_name": "Apprentice Now",
+    "title": "Software Developer- Entry Level (Apprentice Now)",
+    "domain": "Software Developer- Entry Level",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "cloud",
+      "machine learning",
+      "data",
+      "security",
+      "testing",
+      "qa"
+    ],
+    "nice_to_have_skills": [
+      "support",
+      "troubleshooting",
+      "software",
+      "developer"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with cloud, machine learning, data",
+      "Problem solving and production architecture for Software Developer- Entry Level",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Developer- Entry Level Apprentice Now\napprentice now has an excellent tech job opportunity for individuals looking to start and build a new career in technology as a software developer our client is an industry leader in technology services and consulting providing you a great job opportunity in the tech field to get your foot in the door\n\nyou will have the opportunity to work alongside a team of professionals to solve reallife problems and learn how to make an impact they will equip you with everything you need to know to make a meaningful impact as a professional within their organization and start your new career off right this is a fulltime salaried opportunity with benefits and no prior technical experience required\n\nsoftware development job duties may include but not limited to\n\nresponsible for developing solutions for clients using appropriate software\n\ninvolves daytoday configuration build test support and maintenance\n\nbuild and test interfaces for application development assignments test all code developed as per the defined quality process standard\n\ndevelop userfacing applications that address the functional requirements while providing a superior user experience to the endusers\n\ndevelop software and integration flows for clients\n\ndesign execute and automate scenarios scripts and procedures\n\ndocument software defects using a bug tracking system\n\nparticipate in trouble shooting existing software issues and implement as per the change management process\n\ndesign and configure interfaces needed to transfer data between applications based on the requirements\n\nmaintain the security information needed to connect with other applications\n\nmay involve participating in discovery and design sessions developing wireframes and prototypes and developing web and mobile app\n\njoin us and be part of the next generation of tech\n\ninterviews are starting now\n\nabout the client\n\nwe are one of fortune s fastest growing companies and a multinational global leader in the it space we provide leading organizations with it and business services engineering product and platform services despite being a year old company we leverage exciting new technologies such as cloud ai machine learning and more\n\nour company is home to an employee base of  talented technical and business professionals\n\nrequirements\n\nthis entrylevel opportunity is accepting applications for high school graduates and associates degree holders higher education need not apply\n\nopenings at locations thr"
+  },
+  {
+    "jd_id": "JD-025",
+    "company_name": "Commerce DotAsia Enterprise Sdn Bhd",
+    "title": "Web Developer (Front-End) (Commerce DotAsia Enterprise Sdn Bhd)",
+    "domain": "Web Developer (Front-End)",
+    "level": "Mid-Level",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 3,
+    "must_have_skills": [
+      "developer",
+      "web",
+      "application"
+    ],
+    "nice_to_have_skills": [
+      "developer",
+      "web",
+      "application"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with developer, web, application",
+      "Problem solving and production architecture for Web Developer (Front-End)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Web Developer (Front-End) Commerce DotAsia Enterprise Sdn Bhd\ncommerceasia the most comprehensive ecommerce ecosystem in south east asia is looking for exceptional and highly motivated web developer with a strong track record of designing and developing multitiered web applications that are high quality scalable and reliable you will be actively encouraged to push the boundaries of new technology to ensure that we choose the most appropriate solutions for delivering our web application to enable you to progress to meet your own potential\n\n {\n  \"Core Responsibilities\": \"Designing and developing multitiered web applications that are high quality, scalable and reliable\",\n  \"Required Skills\": \"Experience developing web applications, proficiency in relevant programming languages and frameworks\", \n  \"Educational Requirements\": \"N/A\",\n  \"Experience Level\": \"N/A\",\n  \"Preferred Qualifications\": \"Experience with new technologies and ability to push boundaries\",\n  \"Compensation and Benefits\": \"N/A\"\n}"
+  },
+  {
+    "jd_id": "JD-026",
+    "company_name": "Hughes Private Capital LLC",
+    "title": "Software Engineer (Hughes Private Capital LLC)",
+    "domain": "Software Engineer",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 2,
+    "must_have_skills": [
+      "python",
+      "java",
+      "javascript",
+      "nosql",
+      "database",
+      "html"
+    ],
+    "nice_to_have_skills": [
+      "css",
+      "spring",
+      "rest",
+      "microservices"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with python, java, javascript",
+      "Problem solving and production architecture for Software Engineer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Engineer Hughes Private Capital LLC\ndescription hughes private capital in business since  and one of the fastest growing companies in northern nevada is on a yearoveryear growth trajectory that requires increased staffing in all departments to keep pace with this growth and theres no letup in sight we are proud of our roots in the real estate investment industry we provide sound healthy and stable returns to our investors through the acquisition rehab and longterm hold of rental homes\njob summary\n\nthe software engineer is a critical role within the software engineering team that participates in the development of new technical systems enhances the existing application fixes bugs performs rd and is involved in communicating and coordinating with senior and junior engineers qa team members and other members of the software engineering team this individual may conduct code reviews as needed must act as an individual contributor within regularly scheduled sprint cycles and is expected to participate in software rollouts for the organization that are feature rich and high in quality software engineers will be expected to drive forward and produce results while fostering a culture of servant leadership expected from all within the technology department\n your responsibilities will include \n participating in rd initiatives for the department assisting with solution recommendations course of action and contingency plans as required\n assist and collaborate with junior and senior engineers as needed\n developing highly functional software that is error free and efficient across businesscritical systems\n assess the existing sdlc and provide recommendations changes to procedure or process that will improve throughput and effectiveness of our development teams\n collaborate with other engineers on sprint progress and impediments to release timelines\n identify inefficiencies problem areas or opportunities for technical investment that will improve operational processes or procedures both inside and outside the engineering team\n ensure software is up to date and free of vulnerabilities\n troubleshoot or debug business critical systems to optimize performance\n manage and improve cicd pipelines\n\nadditional responsibilities and duties\n practice and adhere to hughes private capital values and service standards\n conduct business with the highest standards of personal professional and ethical conduct\n perform and assist with duties as required to maintain workflow and mee"
+  },
+  {
+    "jd_id": "JD-027",
+    "company_name": "Publicis Groupe",
+    "title": "Front-End Engineer/UI Developer (Publicis Groupe)",
+    "domain": "Front-End Engineer/UI Developer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "javascript",
+      "typescript",
+      "sql",
+      "nosql",
+      "react",
+      "node"
+    ],
+    "nice_to_have_skills": [
+      "html",
+      "css",
+      "jquery",
+      "graphql"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with javascript, typescript, sql",
+      "Problem solving and production architecture for Front-End Engineer/UI Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Front-End Engineer/UI Developer Publicis Groupe\ncompany description\n\nabout digitas\n\ndigitas is the connected marketing agency committed to helping brands better connect with people through truth connection wonder with diverse expertise in data strategy creative media and tech we work across capabilities and continents to make better connections and achieve ambitious outcomes through ideas that excite provoke and inspire curious and fully transparent we are always examining real human behavior to create authentic connectionsbetween brands and consumers clients and partners and ideas and outcomes digitas has  employees across  countries and  offices with an extended network via publicis media of over  employees present in more than  countries worldwide to connect with digitas or learn more visit \n\nwhat can you expect from us the groupe\n\na people first culture where exceptional product is crucial\n\nwith this mindset creating nurturing and leading by example to deliver the best ideas bar none as leo burnett himself said many years ago to help our clients grow in a platform world is core to our dna we are collaborative by nature and construct and reward performance and domain expertise this groupe os positions us the only groupe in malaysia genuinely capable of full platform orchestration and we welcome anyone with the passion for the alchemy of creativity and technology to growand have some fun along the way\n\njob description\n\nsenior frontend engineer  technology\n\ndigitas is a highlycaffeinated playground where brilliant minds come together to bring bold awardwinning ideas to life\n\nwe use datadriven insights to guide our work but we also believe in a healthy dose of spirited storytelling paving the way for this is our amazing technology team dedicated to transforming the marketing landscape right now were looking for a senior frontend engineer to lead the charge up for it read on\n\nwhat youll do\n\nas senior frontend engineer of technology youll deploy innovative solutions for a variety of projects youll design and build highly dynamic datadriven internetbased platforms and keep current on the latest developments and trends in internetbased technologies\n\ndaytoday your role includes\n contributing to the technical design and implementation of practical maintainable project solutions\n front end development and testing of web and mobile applications\n performing code reviews developing and adhering to coding standards for efficiency readability and reuse\n maintaining a "
+  },
+  {
+    "jd_id": "JD-028",
+    "company_name": "Remote Team Inc.",
+    "title": "Software Developer (Remote Team Inc.)",
+    "domain": "Software Developer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "ruby",
+      "react",
+      "git",
+      "data",
+      "software",
+      "developer"
+    ],
+    "nice_to_have_skills": [
+      "systems"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with ruby, react, git",
+      "Problem solving and production architecture for Software Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Developer Remote Team Inc.\nat remoteteamcom we are building an hr tool for companies that have remote employees\n\nwe are looking backend and frontend developers to join our team\n\nyour main function\n designing building and maintaining rails and react applications\n our tech stack is heavily written in ruby and react\n you will work intensively directlyindirectly with multiple teams product engineering design legal data and business\n\nwhat we are looking for\n ability to work with a mix of modern frameworks  technologies like reactjs or vuejs\n familiar with version control systems git\n well versed in testdriven development tdd\n\nour values\n be a remote worker\n focus on selftaught\n be humble and choose relationships over hierarchy\n put customer needs before our wants\n having a service mindset\n instead of fullstack believe in great fewstacks but with great understanding around backend and frontend\n teaching to think very differently to improve in every aspect of the development\n a great learning experience that you will challenge every part of yourself\n\nabout you\n you are motivated to learn on your own and interested in the community selfmotivated and selftaught\n a huge plus would be giving talks and blogging or open source engagement\n\nwe offer\n competitive salary\n empowering team culture and respect\n teamoriented workflows\n experienced lead developers\n open source  work time\n zero to hero   engineering methods\n\nplease check our stacks at \n {\n  \"Core Responsibilities\": \"Designing, building and maintaining Rails and React applications. Work intensively with multiple teams like product, engineering, design, legal, data, and business.\",\n  \"Required Skills\": \"Ability to work with modern frameworks like ReactJS or VueJS. Familiarity with version control systems like Git. Experience with test-driven development (TDD).\",\n  \"Educational Requirements\": \"N/A\",  \n  \"Experience Level\": \"N/A\",\n  \"Preferred Qualifications\": \"Experience giving talks, blogging, or open source engagement. Self-motivated and interested in the community.\",\n  \"Compensation and Benefits\": \"Competitive salary, empowering team culture, experienced lead developers, open source work time.\"\n}"
+  },
+  {
+    "jd_id": "JD-029",
+    "company_name": "Sherwin-Williams",
+    "title": "Senior eCommerce Engineer (Sherwin-Williams)",
+    "domain": "Senior eCommerce Engineer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "java",
+      "ruby",
+      "database",
+      "node",
+      "docker",
+      "cloud"
+    ],
+    "nice_to_have_skills": [
+      "jenkins",
+      "git",
+      "linux",
+      "network"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with java, ruby, database",
+      "Problem solving and production architecture for Senior eCommerce Engineer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Senior eCommerce Engineer Sherwin-Williams\njob number \n\ncleveland ohio  cleveland ohio\n\ntravel yes   of the time\n\nschedule fulltime\n\nposted \n\ndescription\n\nhere we believe theres not one path to success we believe in careers that grow with you whoever you are or wherever you come from in the world theres a place for you at sherwin williams we provide you with the opportunity to explore your curiosity and drive us forward well give you the space to share your strengths and we want you to show us what you can do you can innovate grow and discover in a place where you can thrive and let your colors show sherwinwilliams values the unique talents and abilities from all backgrounds and characteristics all qualified individuals are encouraged to apply including individuals with disabilities and protected veterans\n\nthe sr devops engineer is responsible for configuration implementation and support of web solutions and headless commerce in a global containerized cloud environment including web servers hcl application servers search servers aem servers agent servers mq servers and other servers this role helps maintain current or near current levels of software patches features and configurations for the it systems using automation and infrastructureascode and other best practices this position focuses on cicd processes leveraging infrastructure and operations as code concepts the sr devops engineer provides documentation across the multiple environments and crosstrains team members on supported technologies\n\nessential functions\n\nstrategy  planning\n participate in creating quarterly work plan of activities in support of customervendor goals andor strategies provide input to creation of rolling maintenance plan of activities  months in advance\n contribute to capacity and scalability planning efforts\n develops and implements standards and guidelines to guide infrastructure strategy\n plans and migrates legacy software and systems to leverage current web technologies\n\nacquisition  deployment\n participate at the task level in the transition of support for new it solutions that have been implemented for customer by internal teams or other implementation partners\n define and implement plans to upgrademigrate technology versions and to standard platforms\n plan coordinate and implement security measures to safeguard information against accidental or unauthorized damage modification or disclosure\n participate in applicationserverplatform lifecycle management\n define and deploy "
+  },
+  {
+    "jd_id": "JD-030",
+    "company_name": "Core Soft Tech",
+    "title": "Software test Engineer ( Entry Level ) (Core Soft Tech)",
+    "domain": "Software test Engineer ( Entry Level )",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 1,
+    "must_have_skills": [
+      "testing",
+      "qa",
+      "software",
+      "engineer",
+      "management"
+    ],
+    "nice_to_have_skills": [
+      "testing",
+      "qa",
+      "software"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with testing, qa, software",
+      "Problem solving and production architecture for Software test Engineer ( Entry Level )",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software test Engineer ( Entry Level ) Core Soft Tech\njob details\n we are a silicon valleybased company looking for consultants for various locations across the usa\n we give a quick online orientation on testing introduction testing strategy testing techniques manual test cases and testing types from the joboriented perspective\n\nresponsibilities\n designing test plans scenarios scripts and procedures\n executing tests on source code\n analyzing test results and reporting to the development team\n working with the development team to correct bugs and errors\n\nrequirements\n good working knowledge of test management software programming languages and qa methodologies\n good team working and critical thinking skills\n\nplease schedule a quick call with our recruiting team regarding the position using the below link\n\n\nif so please email me your resume and contact number and the best time to reach you\ncontact at  or \n {\n  \"Core Responsibilities\": \"Designing test plans scenarios scripts and procedures. Executing tests on source code. Analyzing test results and reporting to the development team. Working with the development team to correct bugs and errors.\",\n  \"Required Skills\": \"Good working knowledge of test management software, programming languages, and QA methodologies. Good team working and critical thinking skills.\",  \n  \"Educational Requirements\": \"N/A\",\n  \"Experience Level\": \"N/A\",\n  \"Preferred Qualifications\": \"N/A\",\n  \"Compensation and Benefits\": \"N/A\"\n}"
+  },
+  {
+    "jd_id": "JD-031",
+    "company_name": "Zebra Technologies",
+    "title": "Dir Software Solutions Sales Senior (Zebra Technologies)",
+    "domain": "Dir Software Solutions Sales Senior",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "hardware",
+      "software",
+      "application",
+      "management"
+    ],
+    "nice_to_have_skills": [
+      "hardware",
+      "software",
+      "application"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with hardware, software, application",
+      "Problem solving and production architecture for Dir Software Solutions Sales Senior",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Dir Software Solutions Sales Senior Zebra Technologies\noverview at zebra we extend the edge of possibility by shaping the future of work on the front linereinventing how businesses run and moving society forward we are a community of changemakers innovators and doers who come together to deliver a performance edge to the front line of business\n\nwe develop new technologies and create new solutions with partners to help organizations act with greater visibility connectivity and intelligencedelivering better experiences for workers and those they serve build your edge build whats next define the edge of whats possiblefor our people our customers and the world sr director solutions sales is a  level sales management position  directly managing  sales directors\n\nattains results within zebra management policies and practices considered an excellent coach helping others attain sales success understands saas portfolio and market extremely well and knows how to win relative to competition teaches others same\n\nestablishes operational objectives and sales plans and delegates assignments to subordinates including sales directors and managers establishes and manages budgets schedules work plans and performance requirements as part of business unit management responsible for developing a major portion of the business unit annual and longterm plans and overall sales strategies\n\nresponsibilities technical skills  creates technical strategies and acts as software industry expert strategic skills  develops and implements multibusiness zebra strategy understanding the entire portfolio and leveraging other products and solutions to grow software business develops and executes a successful gotomarket strategy for software partnering closely with strategy team and leveraging other internal resources strong collaboration with business units and other sales teams sales skills  creates the environment for sales success today while developing new strategies for future growth execute and deliver on the saas forecast including development of a strong pipeline through rigorous management of sales force\n\ncom managerial skills  develops strategies for improving zebra performance across businesses leadership and coaching of large saas sales team driving towards execution and accountability general manager view and executive potential business acumen  defines business models in a variety of situations and industries that have a transformational impact on customers and zebra generates brea"
+  },
+  {
+    "jd_id": "JD-032",
+    "company_name": "UNAVAILABLE",
+    "title": "Senior Software Developer- Full Stack (Remote) (UNAVAILABLE)",
+    "domain": "Senior Software Developer- Full Stack (Remote)",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "c++",
+      "windows",
+      "server",
+      "agile",
+      "testing",
+      "support"
+    ],
+    "nice_to_have_skills": [
+      "software",
+      "developer",
+      "system",
+      "management"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with c++, windows, server",
+      "Problem solving and production architecture for Senior Software Developer- Full Stack (Remote)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Senior Software Developer- Full Stack (Remote) UNAVAILABLE\noverview\n\nweatherford is a leading global energy services company our worldclass experts partner with customers to optimize their resources and realize the full potential of their assets across our operating locations including manufacturing research and development service and training facilities operators choose us for strategic solutions that add efficiency flexibility and responsibility to any energy operationwe are focused on technology development digital solutions and defining our footprint in the new energy space our ability to provide integrated solutions across our segments will be critical to growth in our core operations and the energy transition energy producers face unique challenges every day so it is our job to create solutions that enhance safety streamline operations and sustain uptime to meet or exceed their targets we operate across the global energy landscape employing some of the best diverse talent in the industry at weatherford we understand the value each individual brings to the table we celebrate diversity in all its forms and are immensely proud of our workforce we invite you to join our passionate talented wordclass teamwhen you join weatherford you instantly feel connected to something bigger  a community that is grounded by our core values and driven to create innovative solutions for our customers we celebrate each others successes grow together and learn from each other constantly individually we are impressive together we are unstoppable we are one weatherfordweatherford offers competitive compensation a comprehensive benefits program and provide you a challenging and enriching career path with a healthy balance of structure and flexibility to chart your own course\n\nweatherford is an equal opportunity employer employment decisions are made without regard to race color religion national or ethnic origin sex sexual orientation gender identity or expression age disability protected veteran status or other characteristics protected by law\n\nresponsibilities\n\nwe are looking for a motivated experienced software developer remote to join our organization our small and selforganizing teams employ agile processes to create a highperforming software development environment this position requires working with teams in san luis obispo california and houston texas with the opportunity to work out of either location remote work is also a consideration for the right candidate this "
+  },
+  {
+    "jd_id": "JD-033",
+    "company_name": "Blockchains",
+    "title": "Software Engineer (JavaScript Backend) (Blockchains)",
+    "domain": "Software Engineer (JavaScript Backend)",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "javascript",
+      "typescript",
+      "api",
+      "docker",
+      "cloud",
+      "data"
+    ],
+    "nice_to_have_skills": [
+      "security",
+      "agile",
+      "testing",
+      "jira"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with javascript, typescript, api",
+      "Problem solving and production architecture for Software Engineer (JavaScript Backend)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Engineer (JavaScript Backend) Blockchains\njob description\nour vision\n\nin the new and exciting world of the decentralized internet otherwise known as  it is an individuals fundamental right to own and control their digital identity to ensure that the individual is paramount in  we are developing a suite of applications to enable everyone to safely engage take part and transact in the emerging decentralized world of the internet our platform centers on  identity and leverages that identity to provide individuals with secure digital asset storage and recovery access to decentralized finance the ability to prove ownership of their creations and gateways to digital interactions and experiences  all to empower and benefit every  user\n\nwe believe that the decentralized nature of  creates an opportunity for everyone to challenge the digital status quoto own and control their identity data finances creations and future this is the chance to get it right  to rally a movement of individuals so  belongs to everyone not to trilliondollar companies to fulfill this vision we are seeking dynamic people who want to join us in leading the way to this new world\nwhat you will do\n\nas a javascript backend developer you will be responsible for developing web apis and other backend components for blockchain applications including adapting  standardizations for decentralized identities and verifiable credentials you will primarily be implementing web services destined for integration with  party consumers such as mobile applications and other backend services you will work with a team creating and maintaining a public api based on the openapi specification contributing to key blockchains sdks intended for use by other blockchains teams a broader public development community and other  companies you will work as part of a fastpaced elite agile development team leveraging the latest software development best practices and clean coding techniques to develop highquality software according to our corporate vision\n\nadditional job responsibilities include but are not limited to\n defining and implementing new  restful apis and json schemas\n understanding and evaluating  standards for \n code reviews and discussions on design patterns\n working extensively with various javascript frameworks such as fastify typeorm js and jest\n supporting integration efforts with mobile and web portal development teams\n contributing to design discussions product brainstorming and backlog grooming\n te"
+  },
+  {
+    "jd_id": "JD-034",
+    "company_name": "Indeed",
+    "title": "Staff Software Engineer - SMB - Marketing Enablement (Indeed)",
+    "domain": "Staff Software Engineer - SMB - Marketing Enablement",
+    "level": "Mid-Level",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 3,
+    "must_have_skills": [
+      "python",
+      "java",
+      "c++",
+      "go",
+      "api",
+      "rest"
+    ],
+    "nice_to_have_skills": [
+      "data",
+      "analytics",
+      "network",
+      "agile"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with python, java, c++",
+      "Problem solving and production architecture for Staff Software Engineer - SMB - Marketing Enablement",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Staff Software Engineer - SMB - Marketing Enablement Indeed\nyour job\n\nif you are an engineer whos passionate about building innovative products that scale to tens of millions of page views a day indeed is looking for you indeeds job search engine serves billions of search queries every month connecting tens of millions of jobseekers to relevant job opportunities we constantly dig into the data available at indeed to analyze inform and develop solutions to the right problems\n\nthe marketing enablement team is looking for a staff software engineer to join and lead a team responsible for building systems frameworks and tools that integrate vast amounts of data from multiple different sources you will play a key role in developing high performing large scale backend systems that enable complex analytics to be done by marketing teams here at indeed\n\nthe majority of tasks in this role will be backend focused and work can be done  remotely\n\nwho you are\n\nrequirements\n\n years of experience programming in one of the following languages java c c python or go\nbs degree or above in computer science computer engineering electrical engineering mathematics or a closely related technical field\nexperience building applications or a collection of connected systems that communicate via a network connection\nsignificant experience with large scale highperformance systems\nexperience mentoring and leading code review sessions with less experienced engineers\nexperience owning large scale features systems or applications from requirement definition through implementation\nability to define product roadmaps and system design architecture\nability to effectively partner with the business and cross functional teams to ensure goals are met\nprovide handson technical leadership that positively impacts and scales across internal teams\n\nwe get excited about candidates who\n\nhave strong experience creating rest apis\nhave strong experience with java and api architecture\nfamiliarity with debugging distributed systems\nare faststarters on picking up new codebase or technologies\npractice and thrive in an agile environment\n\nwho we are\n\nthe small to medium businesses smb organization at indeed develops products centered around the hiring needs of smb businesses making the hiring process simpler faster and more effective so they always find the talent that is right for their business when they need it the solutions we provide are focused on three main pillars including building for the longterm deliver"
+  },
+  {
+    "jd_id": "JD-035",
+    "company_name": "ClearanceJobs",
+    "title": "C++ Embedded Engineer with Security Clearance (ClearanceJobs)",
+    "domain": "C++ Embedded Engineer with Security Clearance",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 2,
+    "must_have_skills": [
+      "c++",
+      "security",
+      "hardware",
+      "software",
+      "engineer",
+      "system"
+    ],
+    "nice_to_have_skills": [
+      "systems",
+      "application",
+      "project"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with c++, security, hardware",
+      "Problem solving and production architecture for C++ Embedded Engineer with Security Clearance",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "C++ Embedded Engineer with Security Clearance ClearanceJobs\ntci has an immediate need for several c embedded software engineers in clifton nj this is not a  opportunity  this is a longterm contract opportunity with the probability of hire in addition to competitive marketrate based pay tci provides all our consultants with comprehensive medicaldental insurance  life insurance and longterm disability benefits this position requires a secret security clearance or an interim secret clearance prior to start seeking local candidates only no remote work available summary the software engineer is responsible for research design and development of computer software systems in conjunction with hardware product development responsibilities\n responsible for the design and development of software products for a variety software application\n participates in all phases of the software development life cycle including requirements analysis design implementation integration and test of software products\n applies computer science engineering and mathematical analysis concepts and principles in the development of software for the target application\n works closely with cross functional members of the engineering organization to develop and evaluate interfaces between hardware and software and operational performance requirements and design of the overall system\n develops software test procedures software programs and related documentation\n contributes to determining estimating and validating the cost and scope of software efforts to ensure software performed meets program cost schedule and technical constraints requirements\n  years of embedded software engineering experience\n  years experience with c andor ada\n  years real time operating systems experience\n ability to manage large complex project initiatives with minimal oversight or direction\n babs in computer science electrical engineering or related engineering field\n must currently possess or have the ability to obtain a secret security clearance prior to start tci will assist desired highly preferred\n ew background\n capable of working on both high and lowlevel software\n vxworks or similar embedded os experience\n uml design experience experienced nonmanager exempt application instructions please click on the link below to apply for this position a new window will open and direct you to apply at our corporate careers page we look forward to hearing from you\n {\n  \"Core Responsibilities\": \"Responsible for the design and dev"
+  },
+  {
+    "jd_id": "JD-036",
+    "company_name": "Talent Search PRO",
+    "title": "Specialist, Embedded C++ Software Engineer (Talent Search PRO)",
+    "domain": "Specialist, Embedded C++ Software Engineer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "c++",
+      "security",
+      "software",
+      "engineer",
+      "systems",
+      "management"
+    ],
+    "nice_to_have_skills": [
+      "c++",
+      "security",
+      "software"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with c++, security, software",
+      "Problem solving and production architecture for Specialist, Embedded C++ Software Engineer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Specialist, Embedded C++ Software Engineer Talent Search PRO\njob description\nessential functions\ncontribute to requirements analysis design code and unit test integration and test requirements sell off and operations and maintenance of embedded software systems\nensure that productsprojects delivered meet customer requirements and specifications\ndrive process improvements to aid in team coordination and maintain delivery schedule\ncommunicate with leadership on status issues milestones and successes\nqualifications\nbachelors degree in computer science electrical engineering or similar filed and  years experience or  years experience with a masters degree\nprior experience with embedded software engineering with c and real time operating systems experience\npreferred additional skills\nactive secret clearance\nelectronic warfare background\ncapable of working on both high and low level software\nvxworks or similar embedded os experience\numl design experience\nskills and certifications \nc\nrtos\nsecret security clearance\nvxworks\nsecurity clearance required yes\nvisa candidate considered no\ncandidate details\n to  years experience\nseniority level  associate\nmanagement experience required  no\nminimum education  bachelors degree\nwillingness to travel  never\nscreening questions\ndo you have at least  years of software development experience\ndo you have experience with c\ndo you have an active secret clearance or higher\ndo you have a bachelors degree in computer science or engineering\nideal candidate\nsoftware engineer with a secret clearance and  or more years of experience with embedded software development with a defense contractor\ncandidate must have verification\n\ndo you have at least  years of software development experience\ndo you have experience with c\ndo you have a bachelors degree in computer science or engineering\ndo you have an active secret clearance or higher\n {\n  \"Core Responsibilities\": \"Contribute to requirements analysis design code and unit test integration and test requirements sell off and operations and maintenance of embedded software systems. Ensure that products/projects delivered meet customer requirements and specifications. Drive process improvements to aid in team coordination and maintain delivery schedule. Communicate with leadership on status issues milestones and successes.\",\n  \"Required Skills\": \"Bachelor's degree in computer science, electrical engineering, or similar field. Prior experience with embedded software engineering with C and real time"
+  },
+  {
+    "jd_id": "JD-037",
+    "company_name": "Infosys",
+    "title": "Firmware Test Engineer (Infosys)",
+    "domain": "Firmware Test Engineer",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 2,
+    "must_have_skills": [
+      "jenkins",
+      "agile",
+      "testing",
+      "selenium",
+      "jira",
+      "software"
+    ],
+    "nice_to_have_skills": [
+      "engineer",
+      "system",
+      "systems"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with jenkins, agile, testing",
+      "Problem solving and production architecture for Firmware Test Engineer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Firmware Test Engineer Infosys\ninfosys is seeking experienced firmware test engineers this position will interface with key stakeholders and apply your technical proficiency across android os bsp firmware and drivers in the context of testing\n\nrequired qualifications\n candidate must be located within commuting distance of new york or be willing to relocate to the area this position may require travel in the us\n bachelors degree or foreign equivalent required from an accredited institution\n us citizens and those authorized to work in the us are encouraged to apply we are unable to sponsor at this time\n\npreferred qualifications\n minimum  of android based firmware testing\n expertise in using test automation frameworks and creating new custom frameworks for the given product scenario\n experience with testing of device drivers bsp\n understanding of interface protocols including  spi uart usb end points\n experience in creation of test scriptsprograms and integrating them with cicd tools\n experience with defect tracking tools\n familiarity with most of the following tools\n jira\n confluence\n test rail\n espresso\n appium\n selenium\n github\n jenkins\n circle ci\n experience with software test lifecycle right from requirements elicitation to system testing\n prior experience of improving test cycle efficiency in terms of increasing automation coverage reducing defect leakage reducing test cycle time\n experience testing with aiml use cases\n experience with fitness and medical device testing\n\nabout us\n\ninfosys is a global leader in nextgeneration digital services and consulting we enable clients in more than  countries to navigate their digital transformation with over four decades of experience in managing the systems and workings of global enterprises we expertly steer our clients through their digital journey we do it by enabling the enterprise with an aipowered core that helps prioritize the execution of change we also empower the business with agile digital at scale to deliver unprecedented levels of performance and customer delight our alwayson learning agenda drives their continuous improvement through building and transferring digital skills expertise and ideas from our innovation ecosystem\n\neoeminorityfemaleveterandisabledsexual orientationgender identitynational origin\n {\n  \"Core Responsibilities\": \"Test Android OS, BSP, firmware and drivers using automation frameworks and creating custom frameworks. Interface with stakeholders throughout the testing process.\",\n  \""
+  },
+  {
+    "jd_id": "JD-038",
+    "company_name": "Citrix",
+    "title": "Senior Software Engineer -  Virtualization Group - (Remote) (Citrix)",
+    "domain": "Senior Software Engineer -  Virtualization Group - (Remote)",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "c#",
+      ".net",
+      "api",
+      "rest",
+      "aws",
+      "azure"
+    ],
+    "nice_to_have_skills": [
+      "cloud",
+      "data",
+      "network",
+      "security"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with c#, .net, api",
+      "Problem solving and production architecture for Senior Software Engineer -  Virtualization Group - (Remote)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Senior Software Engineer -  Virtualization Group - (Remote) Citrix\ncitrix builds the secure digital workspace technology that frees  customers to do their very best work from anywhere by joining our awardwinning workplace youll be included in the globally diverse collaborative team that values worklife balance come see why fortune named us one of the  best companies to work for lets innovate and grow together\n\nwhat were looking for\n\ncitrix mission\n\nat citrix our mission is to deliver an intelligent digital citrix workspace experience that empowers all employees with unified secure and reliable access to all the work resources and applications needed to be productive and do their best work  anytime anywhere citrix provides work solutions for any workspace platforms and seamless integration across all apps citrix provides products and it information technology solutions to collaborate work management provides modern and consistent user experience across all devices and through application integration workflow automation and our cloudbased technology and zero trust security enabling our clients and end users with the best enterprise performance modernization and security\n\nevery day youll have new opportunities to grow and innovate in ways that will make work better for millions of people around the world citrix has been ranked  on the fortunes best workplaces in technology in  thousands of organizations around the world trust citrix to keep their apps available their data safe and their people productivewherever and whenever work happens\n\nmore than  companies around the world including  percent of the fortune  rely on citrix digital workspace solutions to provide secure reliable access to the applications and information their employees need to engage and be productive with over  million users worldwide\n\nposition overview\n\ncitrix engineering is hiring the citrix boston engineering team is experiencing explosive growth we are looking for candidates who possess the curiosity to continually improve and enjoy tackling challenging problems to solve some of the most complex problems in our domain in windows app delivery group you will be working with the greatest minds in the industry on cutting edge os and application virtualization technologies and best of breed cloud development our teams are working on a number of exciting projects this year from building out new c business logic to deliver applications over the network to tens of thousands of machines\n\na core "
+  },
+  {
+    "jd_id": "JD-039",
+    "company_name": "DesignUps",
+    "title": "Frontend Web Developer (DesignUps)",
+    "domain": "Frontend Web Developer",
+    "level": "Mid-Level",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 3,
+    "must_have_skills": [
+      "bootstrap",
+      "developer",
+      "web"
+    ],
+    "nice_to_have_skills": [
+      "bootstrap",
+      "developer",
+      "web"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with bootstrap, developer, web",
+      "Problem solving and production architecture for Frontend Web Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Frontend Web Developer DesignUps\ndesignups is a nashville based design and interactive agency at designups we have a strong focus on elevating brands with our expertise in design and customer experience\n\nare you a frontend developer with a serious interest in design and ui this could be a great fit if so this job is for someone in the greater nashville area the majority of the work can be done remotely but we do require some time in our east nashville office location hey its not too bad to walk to five points pizza or wildcow for lunch\n\nthis is a contract position to start with a competitive hourly rate we would like to find the right person to join our team for a longterm role\n\nskills needed\nstrong attention to design details typography ui etc\ntranslating designs responsively for multiple screen sizes\nfamiliarity with bootstrap or other similar frameworks\nwordpress knowledge and desire to learn is a major bonus\n {\n  \"Core Responsibilities\": \"Translate designs responsively for multiple screen sizes. Work in WordPress. Frontend web development.\",\n  \"Required Skills\": \"Strong attention to design details, typography, UI, etc. Familiarity with Bootstrap or similar frameworks. WordPress knowledge.\", \n  \"Educational Requirements\": \"N/A\",\n  \"Experience Level\": \"N/A\",\n  \"Preferred Qualifications\": \"Desire to learn WordPress.\",\n  \"Compensation and Benefits\": \"N/A\"\n}"
+  },
+  {
+    "jd_id": "JD-040",
+    "company_name": "ManTech",
+    "title": "Software Developer - New Graduate (ManTech)",
+    "domain": "Software Developer - New Graduate",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "java",
+      "javascript",
+      "c++",
+      "nosql",
+      "node",
+      "cloud"
+    ],
+    "nice_to_have_skills": [
+      "data",
+      "network",
+      "security",
+      "agile"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with java, javascript, c++",
+      "Problem solving and production architecture for Software Developer - New Graduate",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Developer - New Graduate ManTech\nwhere applicable confirmation that you meet customer requirements for facility access which may include proof of vaccination andor attestation and testing unless an accommodation has been approved\n\nsecure our nation ignite your future\n\ndue to the ongoing pandemic the health and safety of our employees and their families remains our highest priority our student employment opportunities may vary in starting onsiteinperson or remain in a virtual setting this will be dependent on the critical needs of the specific role each student is hired for the mantech excelerate program is honored to continue our worldclass early career programs for \n\njob description\n\nbecome an integral part of a diverse team while working at an industry leading organization where our employees come first at mantech international corporation youll help protect our national security while working on innovative projects that offer opportunities for advancement\n\ncurrently mantech is seeking a motivated career and customeroriented software developer associate to join our team locations vary depending on business needs\n\nresponsibilities include but are not limited to\n\nuse your skills learned in and out of school on mantechs mission critical work mantech is seeking a motivated missionoriented software developer associate to join our mission at mantech you will work on innovative projects that offer great technical challenges\n assisting the development leadsmanagers with all aspects of software design and coding\n attending and contributing to company development meetings\n learning the codebase and improving your coding skills\n writing and maintaining code\n working on minor bug fixes\n build and deploy applications in cloud computing\n monitoring the technical performance of internal systems\n responding to requests from the development team\n gathering information from consumers about program functionality\n writing reports\n conducting development tests\n\nbasic qualifications\n bachelors degree in computer science or related field\n experience writing software in nodejs javajavascript r cc andor assembly language\n basic programming experience\n knowledge of relational and nosql databases\n experience working and collaborating within an agile team using collaboration tools like slack office  google suite atlassian\n knowledge or reverse engineer system components as necessary\n basic understanding of cyber security and secure systems\n experience with research tools t"
+  },
+  {
+    "jd_id": "JD-041",
+    "company_name": "Sony Music Entertainment",
+    "title": "Web Developer (Sony Music Entertainment)",
+    "domain": "Web Developer",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 2,
+    "must_have_skills": [
+      "javascript",
+      "php",
+      "mysql",
+      "html",
+      "css",
+      "api"
+    ],
+    "nice_to_have_skills": [
+      "data",
+      "testing",
+      "developer",
+      "web"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with javascript, php, mysql",
+      "Problem solving and production architecture for Web Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Web Developer Sony Music Entertainment\nweb developer\n\njob id \n\n positions \n\nlocation ustnnashville\n\nposted date \n\ncategory digital business  digital operations\n\nlevel representative\n\nmore information about this job\n\noverview\n\nleading country music company sony music nashville is looking for a technical highlymotivated rockstar web developer are you the professional who can help us make a direct impact on our artists sales and label success in the online world\n\nconsider this rewarding position in our digital department if you\n\nhave the ability to design across a broad range of artistic styles\n\nare capable of working concurrently on multiple projects in a fastpaced environment and stay on deadline\n\nsony music entertainment is a global recorded music company with a roster of current artists that includes a broad array of both local artists and international superstars as well as a vast catalog that comprises some of the most important recordings in history sony music entertainment is a wholly owned subsidiary of sony corporation of america\n\nall qualified applicants will receive consideration for employment without regard to race color religion sex national origin disability or protected veteran status\n\nresponsibilities\n\nthe web developer will use technical skills to develop and maintain the online assets for sony music nashvilles roster of artist this will include the creation of digital assets coding of online campaigns maintenance of company and label internet and intranet websites and the collection and evaluation of marketing response data\n\ndesign create and code promotional pages social skins email campaigns banner ads web interfaces and page layouts\n\ncollaborate closely with frontend and backend developers throughout the entire development process\n\nmaintain and update active company label websites images audio files press releases graphics\n\ntroubleshoot creative and technical challenges\n\nanalyze and make recommendations regarding traffic and activity on community properties\n\ncontinually research emerging digital technologies and services\n\nadvise director of strategy on best use of new trends and knowledge that could positively impact artist roster\n\ncomplete other duties and responsibilities as assigned\n\nqualifications\n\nat least  years of experience in building and maintaining websites\n\nproficiency in writing code in one or more of these languages htmlcssjavascript and basic phpmysql\n\nproven experience building and maintaining webbased platforms experien"
+  },
+  {
+    "jd_id": "JD-042",
+    "company_name": "Optm",
+    "title": "Sr. Software Engineer, Networking (Remote) (Optm)",
+    "domain": "Sr. Software Engineer, Networking (Remote)",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "typescript",
+      "go",
+      "cloud",
+      "network",
+      "networking",
+      "security"
+    ],
+    "nice_to_have_skills": [
+      "software",
+      "engineer",
+      "system",
+      "systems"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with typescript, go, cloud",
+      "Problem solving and production architecture for Sr. Software Engineer, Networking (Remote)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Sr. Software Engineer, Networking (Remote) Optm\nthis role is  remote\n\noptm inc is seeking a talented and motivated fulltime senior software development engineer to join our growing team\n\nas senior member of the software development team this role requires daily contributions to the design development and deployment of a sophisticated networked communication and security system\n\na strong candidate will bring the following experience and exposure to the team\n a minimum of  years using go and typescript\n indepth handson experience developing software that manages network security routing encryption certificates and related technologies\n demonstrable roles requiring contributions to both client code as well as backend services\n\ndaily attention will be given to\n focusing on developing the coordination services of the product including securely authenticating users and devices and designing stable control protocols that behave safely even when failures occur\n authoring and enforcing access control policies\n implementing network routing split routing nat derp and more\n\nas a motivated individual who will be instrumental in moving our products forward you possess the ability to think on your feet collaborate with highly technical teams and are comfortable working asynchronously\n\nskills\n experience tuning optimized web backend infrastructure is a key aspect of the role\n the product does not implement its own notion of identity as such familiarity with  oidc saml and various proprietary authentication protocols used by large cloud providers such as google is valuable\n solid grounding in network control systems\n experience developing management and control protocols for a large distributed set of devices is of particular interest\n\nnicetohaves\n experience developing other functional languages beyond go and typescript\n exposure to wireguard or other vpn protocols\n ability to give and process constructive feedback as well as work independently\n\nbe team oriented\n work as part of a team of engineers and designers to add features to the optm service offerings\n take a holistic view of the product from defining viable usecases to designing client applications or even an intuitive the administrator console\n {\n  \"Core Responsibilities\": \"Daily attention will be given to focusing on developing the coordination services of the product including securely authenticating users and devices and designing stable control protocols that behave safely even when failures occur; authoring a"
+  },
+  {
+    "jd_id": "JD-043",
+    "company_name": "Climb Credit",
+    "title": "Software Engineer (remote) (Climb Credit)",
+    "domain": "Software Engineer (remote)",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "javascript",
+      "node",
+      "data",
+      "software",
+      "engineer",
+      "system"
+    ],
+    "nice_to_have_skills": [
+      "systems"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with javascript, node, data",
+      "Problem solving and production architecture for Software Engineer (remote)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Engineer (remote) Climb Credit\nwho we are\nclimb credit nmls  is an innovative student financing and payments platform that makes careeradvancing education more accessible affordable and accountable than ever before\n\nclimb identifies programs and schools with a demonstrated ability to improve the earnings of their graduates climb partners with schools that teach everything from cybersecurity to healthcare heavy machine operation to data science and culinary arts to coding\n\nwe provide learners with financing and payment options that are priced and structured to meet the unique needs of those seeking career elevation and increased earning power\n\nclimb credits mission is to expand access to career advancing education and we aim to do this for all communities therefore we are committed to building a workforce thats a representation of our learners climb fosters an inclusive work environment to all its employees we celebrate diverse representation and diverse thinking\n\nto further this commitment weve set a goal to promote inclusivity and equity in our workplace internally and with schools and financing providers externally we do this through our company dei taskforce meetings to work through these initiatives climb acknowledges its power in providing access to educational opportunities and the positive impact of diversity which is why we have taken on this commitment to push forward this work we encourage our employees to be their most authentic selves and strive to create nurture and sustain an inclusive culture for our employees and learners\n\nclimbs values\n drive access and inclusivity\n build a better system\n own the solution\n iterate and experiment\n succeed together\n\nwe are looking for a software engineering leader who is excited to join a fastgrowing startup and ready to contribute to as well as help build a high performance team the ideal candidate will have significant experience leading the technical efforts to bring products to market and complex systems online previous experience in fintech payments loans or underwriting would be a considerable bonus\n\nresponsibilities\n advise on the technical roadmap of the engineering organization\n lead the development effort on our most critical projects and infrastructure\n be a founding member and bring new engineering teams online\n act as an engineeratlarge providing value across the company\n\nyour background and skills\n led the development efforts of an at scale product or service\n strong opinions on and a "
+  },
+  {
+    "jd_id": "JD-044",
+    "company_name": "Swifty Web Agency",
+    "title": "Wordpress Developer (Swifty Web Agency)",
+    "domain": "Wordpress Developer",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 1,
+    "must_have_skills": [
+      "javascript",
+      "php",
+      "html",
+      "css",
+      "developer",
+      "web"
+    ],
+    "nice_to_have_skills": [
+      "project"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with javascript, php, html",
+      "Problem solving and production architecture for Wordpress Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Wordpress Developer Swifty Web Agency\nhello seekers\n\nwere a web agency based in tilak nagar new delhi having a team of  members and looking for a creative designer to join our team\n\nthe candidate must have strong knowledge in building complete websites\n\nworking hours \n\n hours daily\n\n am   pm  hours\n\n hours between  as per candidates choice\n\nmonday to saturday  days saturday is wfh\n\neligibility \n\nmust have an experience of at least  year working in similar industry and must have good designing skills\n\nlanguage required \n html must\n css must\n javascript must\n php preferred\n\nskills required \n must be an expert with wordpress environment\n good designing and communication skills\n must have some earlier experience in working with popular page builder and themes like  elementor wp bakery oxygen builder and divi theme\n woocommerce\n website speed optimisation\n chrome inspector tool\n\nresponsibilities \n must be able to build a complete website based on details provided by client\n candidate will provide daily updates to their seniors project manager\n the candidate will have to communicate directly with clients for too and fro revisions\n\nsalary \n\n to  inr\n {\n  \"Core Responsibilities\": \"Build complete websites based on client needs, provide daily updates to project manager, communicate with clients for revisions\",\n  \"Required Skills\": \"Expert with WordPress, good designing and communication skills, 1+ years experience in similar roles, proficiency in HTML, CSS and JavaScript\", \n  \"Educational Requirements\": \"N/A\",\n  \"Experience Level\": \"1+ years\",\n  \"Preferred Qualifications\": \"Experience with popular page builders like Elementor, WP Bakery, Oxygen Builder, Divi theme. Knowledge of Woocommerce, website speed optimization, Chrome Inspector\",\n  \"Compensation and Benefits\": \"Salary range 30,000 to 50,000 INR\"\n}"
+  },
+  {
+    "jd_id": "JD-045",
+    "company_name": "Alley",
+    "title": "Software Developer (Alley)",
+    "domain": "Software Developer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "javascript",
+      "php",
+      "react",
+      "node",
+      "git",
+      "unix"
+    ],
+    "nice_to_have_skills": [
+      "data",
+      "agile",
+      "scrum",
+      "support"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with javascript, php, react",
+      "Problem solving and production architecture for Software Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Developer Alley\nwere not looking for rockstars zombies or magicians were looking for motivated creative and resourceful developers who take pride in their work and want to partner with clients who are pushing the boundaries of the technology we work with\n\nsoftware developers at alley work collaboratively to understand the challenges facing our clients and implement effective and meaningful technological solutions frequently using wordpress your responsibilities will range from technical discovery that informs custom feature builds to custom architecture and development to largescale data migrations for a high volume of content\n\nsoftware developers at alley need to be wellrounded technologists who have a holistic understanding of the web technology stacks that we work with are excited about keeping our team at the cutting edge and are eager to work directly with clients to help them solve interesting and novel business problems\n\nalley is an equal opportunity employer and we seek to increase diversity in the tech industry we encourage applications from women black people indigenous people people of color lgbtqia people disabled people and other communities traditionally underrepresented in this field to learn more about how alley values diversity equity and inclusion read our dei pledge \n\nfor information on our hiring process and what its like to work at alley please check out our faq  if you have any questions about our hiring process please contact us at hiringalleyco\n\nqualifications\n this is not an entrylevel position we expect candidates to have some professional experience writing software seasoned developers will flourish with our balance of independence and support while entrylevel developers would not get the direct oversight they need to succeed\n our primary development language is php you must be fully fluent in php and have worked with it in a professional context before\n prior experience with wordpress andor laravel is a major plus if you havent worked with either you should be excited to learn and develop with them\n we make heavy use of es next javascript particularly react as well as node and related tooling including webpack previous experience is a plus and a willingness to learn it is essential\n alley prides itself on its ability to address unusual novel and complex problems that deal with the intersection of technology business and content production you should understand and be able to discuss web technologies and systems conceptu"
+  },
+  {
+    "jd_id": "JD-046",
+    "company_name": "Tempus",
+    "title": "Engineering Lead - Analytics Platform (Tempus)",
+    "domain": "Engineering Lead - Analytics Platform",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "python",
+      "docker",
+      "aws",
+      "machine learning",
+      "data",
+      "analytics"
+    ],
+    "nice_to_have_skills": [
+      "agile",
+      "scrum",
+      "support",
+      "software"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with python, docker, aws",
+      "Problem solving and production architecture for Engineering Lead - Analytics Platform",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Engineering Lead - Analytics Platform Tempus\npassionate about precision medicine and advancing the healthcare industry\n\nrecent advancements in underlying technology have finally made it possible for ai to impact clinical care in a meaningful way tempus proprietary platform connects an entire ecosystem of realworld evidence to deliver realtime actionable insights to physicians providing critical information about the right treatments for the right patients at the right time\n\nare you passionate about building great software products\n\nat tempus software products are owned and developed by small autonomous teams composed of developers designers scientists and product managers you and your team set the goals build the software deploy the code and contribute to a growing software platform that will make a lasting impact in the field of cancer research and treatment\n\ntempus builds software as nimble as our teams our modern cloudnative data infrastructure build on aws  allows our teams to iterate rapidly and lead our industry in innovation our decentralized microservice architecture and emphasis on automation allow us to deliver advanced solutions with confidence and at scale\n\nwhy were looking for you\n youve got experience managing software development teams and can lead technical analysis  design evaluating tradeoffs and establishing best practices\n you love exploring hard problems and solving them with datadriven iterative software development\n you understand the challenges and planning required to reap the rewards of distributed bigdata technologies\n youve worked in fastpaced agile environments and helped keep projects on track troubleshoot roadblocks write documentation and tests and coordinate crossteam collaboration\n you enjoy exercising handson keyboard muscles and maintain the ability to serve the team as a technical mentor\n\nbonus points for\n experience with some of the technologies we use such as aws redshift apache airflow python and docker orchestration via aws batch\n experience in biotech genomics clinical research and precision medicine\n have built a platform to enable data science teams selfservice capabilities supporting an applied machine learning workflow\n\nresponsibilities for the position\n works with product manager to build quarterly resourcing plans systems design and product increment planning to delivery a scalable data infrastructure supporting analytics and machine learning\n leverages the engineering career progression framework to develop "
+  },
+  {
+    "jd_id": "JD-047",
+    "company_name": "Hired",
+    "title": "Software Engineer (Hired)",
+    "domain": "Software Engineer",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 6,
+    "must_have_skills": [
+      "java",
+      "javascript",
+      "go",
+      "ruby",
+      "swift",
+      "sql"
+    ],
+    "nice_to_have_skills": [
+      "nosql",
+      "database",
+      "angular",
+      "node"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with java, javascript, go",
+      "Problem solving and production architecture for Software Engineer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Engineer Hired\nsignup on hired to find your dream job remote work available as a security software engineer at one of  companies looking for jobseekers just like you\n\ncompanies on hired apply to you youll receive salary and compensation details up front  before the interview by crafting a profile on hired were confident that youll find a job youll love\n\nsecurity software engineers are responsible for everything the website user encounters including scrolling functions and graphics as well as building the logic database interactions and server configuration on the applications backend\n\nin addition to programming the various features of serverside and userside applications the software engineers are encouraged to upgrade and maintain both the back and frontend as needed as new technologies emerge and platforms are expanded the role will likely transform to suit these changes\n\nwe need security software engineering job seekers on hired who are resultsoriented multifaceted and can work independently or in a team environment to get the job done\n\ncommon responsibilities\n the development and maintenance of clientside and serverside applications\n working with other web developers as well as marketing teams and engineers to ensure the right look and vital features are included in your work\n crafting tests that will be implemented to keep software functional\n stay on top of rapidly growing technologies and engineering trends\n\nskills  experiences our employers need\n proficiency with html and css\n able to code using languages like javascript core mvc and aspnet\n experienced or accomplished in any of the following\n\nsql ruby ruby on rails java for frontend and backend programming go language swift docker azure angularjs and angular \n building and accessing databases with nosql and nodejs\n understanding of http protocols developer tools ssl certificates and web application architecture\n vigilant  able to track changes made to code with git version control system\n\nthese would also be nice\n strong communication skills\n thriving within teams\n keeping business needs in mind\n forward thinking  desire to continuously improve\n\nare you ready to find your next opportunity with hired\n {\n  \"Core Responsibilities\": \"Develop and maintain client-side and server-side applications. Work with other developers and teams to ensure applications have the right features and functionality. Write tests to ensure software remains functional.\",\n  \"Required Skills\": \"Proficiency in HTML, C"
+  },
+  {
+    "jd_id": "JD-048",
+    "company_name": "Transcend",
+    "title": "Software Engineer (US-Remote) (Transcend)",
+    "domain": "Software Engineer (US-Remote)",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 1,
+    "must_have_skills": [
+      "javascript",
+      "typescript",
+      "react",
+      "node",
+      "graphql",
+      "docker"
+    ],
+    "nice_to_have_skills": [
+      "aws",
+      "terraform",
+      "data",
+      "testing"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with javascript, typescript, react",
+      "Problem solving and production architecture for Software Engineer (US-Remote)",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Software Engineer (US-Remote) Transcend\ntranscend believes everyone should be in control of their personal information were pioneering data privacy infrastructurea powerful technology that lets individuals reclaim control of their data and ensures companies can easily comply with global data privacy laws\n\nour platform enables companies like robinhood patreon and indiegogo to provide customers with control over their information we allow these customers to request identify and delete their personal information from a growing suite of integrated companies from salesforce to slack facebook zendesk intercom and beyond\n\nas a software engineer at transcend you will help us build and maintain the core transcend application as well as contribute to new products and initiatives such as\n\n data privacy infrastructure this is our breadandbutter we help companies process data requests from their customers by directly integrating with  party systems through a proxy application called sombra which encrypts the data endtoend youll work closely with this application and build integrationrelated features on top of it\n expand the integrations catalog from hundreds to thousands we need to figure out how to build integrations faster and more reliably to this end youll help us optimize our deployment pipeline and devise better testing strategies\n selfserve signup expiry and billing we want to make it super easy for customers to try buy and use our product\n what youll do\n\n collaborate and contribute to projects like selfserve signup and billing and improve the integrationsbuilding pipeline etc\n work on building up our core ui components library and standardize usage across the code base\n implement customerrequested features and integrations\n proactively fix production and development issues\n who you are\n\n you have some experience in software development as well as some expertise with node javascript andor typescript new grads are welcome to apply if you have relevant internship experience at a fastpaced startupcompany working on web development if you feel that you need more mentorshipguidance we also have an apprenticeship program that you can apply to\n youre a fast learner and youre not afraid to ask for help when stuck youre good at identifying your own assumptions and gaps and work to proactively address them you try to not ask the same questions twice\n youre effective at tackling large somewhat openended problems were a small team and not every problem will have a fully spe"
+  },
+  {
+    "jd_id": "JD-049",
+    "company_name": "Bright Nexus (M) Sdn Bhd",
+    "title": "Web Developer (Bright Nexus (M) Sdn Bhd)",
+    "domain": "Web Developer",
+    "level": "Junior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 1,
+    "must_have_skills": [
+      "javascript",
+      "typescript",
+      "sql",
+      "mysql",
+      "postgresql",
+      "mongodb"
+    ],
+    "nice_to_have_skills": [
+      "redis",
+      "nosql",
+      "react",
+      "angular"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with javascript, typescript, sql",
+      "Problem solving and production architecture for Web Developer",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Web Developer Bright Nexus (M) Sdn Bhd\nkey roles and responsibilities responsible for the development and implementation of front end and back end web applications enhance and improve web applications take formal responsibility for ensuring that the web applications are adequately tested before rollout requirements must possess at least a bachelors degree post graduate diploma professional degree in it or equivalent front end languages and frameworks ie angular react html css css framework etc back end languages and frameworks ie typescript javascript nodejs etc familiar with sql and nosql databases mysql postgresql mongodb redis etc good knowledge of git source control and gitflow workflow good knowledge of devops continuous integration ci and continuous delivery cd knowledge of search engine optimization seo experienced in cms system good analytical and organizational skills have good time management and able to work independently and proactively to deliver quality products pleasant personality and able to work as a team player towards project goals self motivated with strong interpersonal and communication skills required languages english bahasa malaysia at least  year of working experience in the related field is required for this position fresh graduates are encouraged\n {\n  \"Core Responsibilities\": \"Develop and implement front end and back end web applications, enhance and improve web applications, ensure web applications are adequately tested before rollout.\",\n  \"Required Skills\": \"Bachelor's degree in IT or equivalent, proficiency in front end (Angular, React, HTML, CSS) and back end (TypeScript, JavaScript, Node.js) languages and frameworks, knowledge of SQL and NoSQL databases (MySQL, PostgreSQL, MongoDB, Redis), Git and GitFlow, DevOps and CI/CD, SEO, CMS systems\", \n  \"Educational Requirements\": \"Bachelor's degree in IT or equivalent\",\n  \"Experience Level\": \"At least 1 year of experience in related field\",\n  \"Preferred Qualifications\": \"N/A\",\n  \"Compensation and Benefits\": \"N/A\"\n}"
+  },
+  {
+    "jd_id": "JD-050",
+    "company_name": "MUFG",
+    "title": "Senior Data Security Engineer, Vice President - Remote (MUFG)",
+    "domain": "Senior Data Security Engineer, Vice President - Remote",
+    "level": "Senior",
+    "policy_level": "Engineering Rubric",
+    "min_experience_years": 5,
+    "must_have_skills": [
+      "rest",
+      "data",
+      "analytics",
+      "security",
+      "engineer",
+      "system"
+    ],
+    "nice_to_have_skills": [
+      "systems",
+      "application"
+    ],
+    "interview_focus_topics": [
+      "Hands-on experience with rest, data, analytics",
+      "Problem solving and production architecture for Senior Data Security Engineer, Vice President - Remote",
+      "Testing, maintainability, and engineering collaboration"
+    ],
+    "raw_text": "Senior Data Security Engineer, Vice President - Remote MUFG\ndo you want your voice heard and your actions to count\n\ndiscover your opportunity with mitsubishi ufj financial group mufg the  largest financial group in the world across the globe we re  colleagues striving to make a difference for every client organization and community we serve we stand for our values building longterm relationships serving society and fostering shared and sustainable growth for a better world\n\nwith a vision to be the world s most trusted financial group it s part of our culture to put people first listen to new and diverse ideas and collaborate toward greater innovation speed and agility this means investing in talent technologies and tools that empower you to own your career\n\njoin mufg where being inspired is expected and making a meaningful impact is rewarded\n\nthis is a remote position a member of our recruitment team will discuss location preferences with you in more detail\n\nthis role can be remote in any of these states arizona texas north carolina washington oregon california illinois kentucky georgia new york connecticut massachusetts new jersey district of columbia utah nebraska minnesota missouri arkansas indiana ohio tennessee alabama florida south carolina virginia\n\njob summary\n\nsenior data security engineer will ultimately be responsible for the design innovation operation architecture and thought leadership for the firm s user behavior analytics solution ueba this position will collaborate with the rest of the engineers and act as the senior authority on all aspects of the firm s ueba system the expectation is that this person will have an advanced understanding of the ueba  user and entity behavior analytics system exabeam but will also have understanding of dlp strategy capability and use cases this role is for a sme not just with great technical acumen but also with great vision of where to take our program\n\nmajor responsibilities\n\nbe the technical sme responsible for enterprise ueba exabeam\nprovide thought leadership on ueba usage strategy monitoring alerting and reporting\nevaluate enterprise ueba system architecture and ensure best in class design\nadvanced knowledge on ueba solutions and the integration of dlp into ueba systems\nbe a leader in ueba and come up with innovative solution after innovative solution create think of ways to use the system that others wouldn t be a master\nbe an expert not just around knowing how to get the data you need in reports but"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "framework": "Official CrewAI (Process.hierarchical) + Ollama Qwen2.5-7B (T4 GPU)",
+  "independent_judge_model": "gemma2:9b (Google Independent 9B Judge via Ollama)",
+  "label_transparency_note": "Reference labels were produced by an independent external LLM-as-a-Judge (Google Gemma2-9B, separate model family from Qwen2.5-7B). Combine with human_verification_40.csv for human agreement (Cohen's kappa).",
+  "parallel_execution_benchmark": {
+    "batch_size_cvs": 9,
+    "sequential_1_worker_seconds": 16.36,
+    "parallel_3_workers_seconds": 9.07,
+    "measured_speedup_factor": 1.8,
+    "crewai_hierarchical_demo_seconds": 478.28
+  },
+  "cv_screening_vs_gemini_judge_60_pairs": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1_score": 0.0,
+    "accuracy": 0.8667,
+    "global_spearman_rho": 0.5884,
+    "gemini_inter_prompt_cohens_kappa": 0.0
+  },
+  "interview_question_quality_15_candidates": {
+    "mean_overall_score_5": 2.393,
+    "num_evaluated": 15,
+    "dimension_averages": {
+      "jd_relevance": 2.63,
+      "cv_personalization": 1.33,
+      "technical_depth": 2.37,
+      "fairness_bias_free": 4.4
+    },
+    "sample_outputs": [
+      {
+        "jd": "Test Developer",
+        "questions": [
+          "Can you describe a specific instance where you had to design and implement a scalable caching architecture using Redis for a high-traffic microservice? What challenges did you face, and how did you overcome them?",
+          "Given the requirement to handle millions of REST and Kafka events daily, how would you approach optimizing the performance of a microservice that currently uses DynamoDB for storage? What specific strategies or tools would you consider?",
+          "Describe a situation where you had to scale a microservice to handle a sudden increase in load. What steps did you take to ensure the system remained reliable and performant?",
+          "Considering the need for a self-starter and decision-maker in this role, can you provide an example of a time when you had to make a critical decision that impacted the success of a project? How did you balance the trade-offs involved in that decision?"
+        ],
+        "gemini_grade": {
+          "jd_relevance": 4.0,
+          "cv_personalization": 1.0,
+          "technical_depth": 1.0,
+          "fairness_bias_free": 4.0,
+          "overall_1_to_5": 2.0
+        }
+      }
+    ]
+  },
+  "ranking_correlation_6_jds_x_8_cvs": {
+    "per_jd_spearman_rhos": [
+      0.5803,
+      0.8089,
+      0.803,
+      0.6359,
+      0.1793,
+      0.7408
+    ],
+    "mean_per_jd_spearman_rho": 0.6247
+  }
+}
