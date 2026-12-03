@@ -16,8 +16,10 @@ import hashlib
 import html as html_lib
 import io
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import time
 from typing import Any, Dict, List, Optional, Tuple
@@ -107,6 +109,11 @@ def load_ui_prefs() -> Dict[str, Any]:
                 defaults.update(loaded)
         except Exception:
             pass
+    # Auto-fallback if a saved path belongs to another OS (e.g., Linux path opened on Windows)
+    if not resolve_local_dir(defaults.get("default_jd_folder", "")).exists():
+        defaults["default_jd_folder"] = "data/jds"
+    if not resolve_local_dir(defaults.get("default_cv_folder", "")).exists():
+        defaults["default_cv_folder"] = "data/sample_pdfs"
     return defaults
 
 
@@ -121,6 +128,106 @@ def save_ui_prefs(prefs: Dict[str, Any]) -> None:
 def resolve_local_dir(folder_str: str) -> Path:
     p = Path((folder_str or "").strip())
     return p if p.is_absolute() else (PROJECT_ROOT / p)
+
+
+def _format_picked_dir(raw_path: str) -> str:
+    """Shortens paths inside PROJECT_ROOT to clean cross-platform relative paths."""
+    cleaned = (raw_path or "").strip()
+    if not cleaned:
+        return ""
+    try:
+        p = Path(cleaned).resolve()
+        rel = p.relative_to(PROJECT_ROOT.resolve())
+        return rel.as_posix()
+    except Exception:
+        return cleaned
+
+
+def open_folder_picker_dialog(title: str = "Chọn thư mục", initial_dir: Optional[Path] = None) -> Tuple[Optional[str], Optional[str]]:
+    """
+    Opens a native OS folder picker popup (Windows 11 Explorer / macOS / Linux)
+    in an isolated subprocess so Tkinter always runs on its own main thread
+    without conflicting with Streamlit's worker threads.
+    Returns (selected_folder_str_or_None, error_message_or_None).
+    """
+    start_dir = str(initial_dir) if (initial_dir and initial_dir.exists() and initial_dir.is_dir()) else str(PROJECT_ROOT)
+    env = dict(os.environ)
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONUTF8"] = "1"
+
+    # 1) Primary: Native Tkinter Folder Dialog (built into Python on Windows/macOS/Linux)
+    tk_script = (
+        "import sys, tkinter as tk; from tkinter import filedialog; "
+        "r = tk.Tk(); r.withdraw(); "
+        "r.attributes('-topmost', True); "
+        "r.update_idletasks(); "
+        "p = filedialog.askdirectory(title=sys.argv[1], initialdir=sys.argv[2], parent=r); "
+        "r.destroy(); "
+        "print(p or '', end='')"
+    )
+    try:
+        res = subprocess.run(
+            [sys.executable, "-c", tk_script, title, start_dir],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env=env,
+            timeout=120,
+        )
+        if res.returncode == 0:
+            picked = (res.stdout or "").strip()
+            return (_format_picked_dir(picked) if picked else None), None
+    except subprocess.TimeoutExpired:
+        return None, "Hộp thoại chọn thư mục đã hết thời gian chờ."
+    except Exception as exc:
+        logger.warning("Tkinter folder picker failed, trying OS fallback: %s", exc)
+
+    # 2) Windows Fallback: PowerShell WinForms FolderBrowserDialog
+    if sys.platform.startswith("win"):
+        ps_script = (
+            "Add-Type -AssemblyName System.Windows.Forms; "
+            "$f = New-Object System.Windows.Forms.FolderBrowserDialog; "
+            f"$f.Description = '{title.replace(chr(39), '')}'; "
+            f"$f.SelectedPath = '{start_dir.replace(chr(39), '')}'; "
+            "$f.ShowNewFolderButton = $false; "
+            "if ($f.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) { [Console]::Write($f.SelectedPath) }"
+        )
+        try:
+            res = subprocess.run(
+                ["powershell", "-NoProfile", "-STA", "-Command", ps_script],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=120,
+            )
+            if res.returncode == 0:
+                picked = (res.stdout or "").strip()
+                return (_format_picked_dir(picked) if picked else None), None
+        except Exception as exc:
+            logger.warning("PowerShell folder picker failed: %s", exc)
+
+    # 3) Linux Fallback: zenity
+    elif sys.platform.startswith("linux"):
+        try:
+            res = subprocess.run(
+                ["zenity", "--file-selection", "--directory", f"--title={title}", f"--filename={start_dir}/"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=120,
+            )
+            if res.returncode == 0:
+                picked = (res.stdout or "").strip()
+                return (_format_picked_dir(picked) if picked else None), None
+            if res.returncode == 1:
+                return None, None
+        except Exception as exc:
+            logger.warning("Zenity folder picker failed: %s", exc)
+
+    return None, "Không mở được hộp thoại chọn thư mục trên môi trường hiện tại (bạn vẫn có thể dán đường dẫn trực tiếp)."
 
 
 def scan_doc_files_in_dir(folder_str: str) -> Tuple[Path, List[Path]]:
@@ -1146,14 +1253,29 @@ def main() -> None:
                 active_jd = build_jd_from_text("Software Engineer", "Python, SQL, REST API, Docker, Git.")
 
                 if jd_mode.startswith("📂"):
-                    jf1, jf2 = st.columns([2.7, 1.3])
+                    pending_jd = st.session_state.pop("_pending_jd_folder", None)
+                    if pending_jd:
+                        st.session_state["active_jd_folder"] = pending_jd
+                        st.session_state["jd_folder_path_box"] = pending_jd
+
+                    jf1, jf2, jf3 = st.columns([2.35, 1.0, 1.05], vertical_alignment="bottom")
                     jd_folder_in = jf1.text_input(
                         "Thư mục chứa file JD:",
                         value=st.session_state["active_jd_folder"],
                         key="jd_folder_path_box",
                     )
                     st.session_state["active_jd_folder"] = jd_folder_in.strip()
-                    if jf2.button("📌 Đặt mặc định", key="btn_save_def_jd_dir", use_container_width=True):
+                    if jf2.button("📂 Chọn...", key="btn_browse_jd_dir", use_container_width=True, help="Mở hộp thoại chọn thư mục JD trên máy"):
+                        picked_dir, pick_err = open_folder_picker_dialog(
+                            title="Chọn thư mục chứa file JD",
+                            initial_dir=resolve_local_dir(st.session_state["active_jd_folder"]),
+                        )
+                        if picked_dir:
+                            st.session_state["_pending_jd_folder"] = picked_dir
+                            st.rerun()
+                        elif pick_err:
+                            st.warning(pick_err)
+                    if jf3.button("📌 Mặc định", key="btn_save_def_jd_dir", use_container_width=True, help="Lưu thư mục này làm mặc định cho lần mở sau"):
                         ui_prefs["default_jd_folder"] = st.session_state["active_jd_folder"]
                         save_ui_prefs(ui_prefs)
                         st.success("Đã lưu thư mục JD mặc định!")
@@ -1259,14 +1381,29 @@ def main() -> None:
                 staged_entries: List[Dict[str, Any]] = []
 
                 if cv_mode.startswith("📂"):
-                    cf1, cf2 = st.columns([2.7, 1.3])
+                    pending_cv = st.session_state.pop("_pending_cv_folder", None)
+                    if pending_cv:
+                        st.session_state["active_cv_folder"] = pending_cv
+                        st.session_state["cv_folder_path_box"] = pending_cv
+
+                    cf1, cf2, cf3 = st.columns([2.35, 1.0, 1.05], vertical_alignment="bottom")
                     cv_folder_in = cf1.text_input(
                         "Thư mục chứa hồ sơ CV:",
                         value=st.session_state["active_cv_folder"],
                         key="cv_folder_path_box",
                     )
                     st.session_state["active_cv_folder"] = cv_folder_in.strip()
-                    if cf2.button("📌 Đặt mặc định", key="btn_save_def_cv_dir", use_container_width=True):
+                    if cf2.button("📂 Chọn...", key="btn_browse_cv_dir", use_container_width=True, help="Mở hộp thoại chọn thư mục CV trên máy"):
+                        picked_dir, pick_err = open_folder_picker_dialog(
+                            title="Chọn thư mục chứa hồ sơ CV",
+                            initial_dir=resolve_local_dir(st.session_state["active_cv_folder"]),
+                        )
+                        if picked_dir:
+                            st.session_state["_pending_cv_folder"] = picked_dir
+                            st.rerun()
+                        elif pick_err:
+                            st.warning(pick_err)
+                    if cf3.button("📌 Mặc định", key="btn_save_def_cv_dir", use_container_width=True, help="Lưu thư mục này làm mặc định cho lần mở sau"):
                         ui_prefs["default_cv_folder"] = st.session_state["active_cv_folder"]
                         save_ui_prefs(ui_prefs)
                         st.success("Đã lưu thư mục CV mặc định!")
