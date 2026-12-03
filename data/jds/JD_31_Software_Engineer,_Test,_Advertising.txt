@@ -1,0 +1,4 @@
+VỊ TRÍ: Software Engineer, Test, Advertising
+==================================================
+
+Tại Spotify Advertising, sứ mệnh của chúng tôi là xây dựng thế hệ nền tảng quảng cáo tiếp theo dành cho âm thanh, có khả năng mở rộng trải nghiệm freemium cho hàng trăm triệu người dùng và hàng chục nghìn nhà quảng cáo. Quy mô này mang đến những thử thách độc đáo cũng như cơ hội to lớn để định hình sản phẩm insights cho doanh nghiệp của chúng tôi. Chúng tôi đang tìm kiếm một Software Engineer in Test (SDET) có kinh nghiệm nhằm hỗ trợ và khuyến khích các squad trong tổ chức quảng cáo self-serve thiết kế và thực hiện các test một cách hiệu quả thông bằng việc cung cấp các công cụ, framework và hạ tầng phù hợp. Là một phần của đội ngũ tập trung vào độ tin cậy (reliability), bạn sẽ giúp làm gương, đo lường và nâng cao độ tin cậy cho các sản phẩm của chúng tôi.

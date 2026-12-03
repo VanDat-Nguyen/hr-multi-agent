@@ -1,0 +1,87 @@
+VỊ TRÍ: Senior DevOps Engineer
+==================================================
+
+Tại Sherwin-Williams, chúng tôi tin rằng không có một con đường duy nhất nào dẫn đến thành công và luôn xây dựng sự nghiệp phát triển cùng bạn. Dù bạn là ai hay đến từ đâu trên thế giới này, luôn có một vị trí dành cho bạn tại Sherwin-Williams. Chúng tôi trao cho bạn cơ hội khám phá sự tò mò, thúc đẩy sự tiến bộ, cung cấp không gian để phát huy thế mạnh và mong muốn bạn thể hiện năng lực bản thân. Bạn có thể đổi mới, phát triển và khám phá tại một nơi cho phép bạn tỏa sáng theo cách riêng của mình.
+
+Vị trí Senior DevOps Engineer chịu trách nhiệm cấu hình, triển khai và hỗ trợ các giải pháp web và headless commerce trong môi trường cloud container hóa toàn cầu, bao gồm web servers, HCL application servers, search servers, AEM servers, agent servers, MQ servers và các máy chủ khác. Vai trò này giúp duy trì các bản vá phần mềm, tính năng và cấu hình ở mức hiện tại hoặc gần hiện tại cho các hệ thống IT bằng cách sử dụng automation, Infrastructure-as-Code và các best practices khác. Vị trí này tập trung vào các quy trình CI/CD, tận dụng các khái niệm infrastructure và operations as code, đồng thời cung cấp tài liệu cho nhiều môi trường và đào tạo chéo cho các thành viên trong nhóm về các công nghệ được hỗ trợ.
+
+CÁC NHIỆM VỤ CHÍNH
+
+Chiến lược và Lập kế hoạch:
+- Tham gia xây dựng kế hoạch công việc hàng quý để hỗ trợ các mục tiêu và chiến lược của khách hàng/nhà cung cấp. Đóng góp ý kiến vào việc xây dựng kế hoạch bảo trì cuốn chiếu trước vài tháng.
+- Đóng góp vào các nỗ lực lập kế hoạch dung lượng và khả năng mở rộng (capacity and scalability).
+- Phát triển và thực hiện các tiêu chuẩn và hướng dẫn để định hướng chiến lược hạ tầng.
+- Lập kế hoạch và chuyển đổi các phần mềm và hệ thống legacy để tận dụng các công nghệ web hiện đại.
+
+Thu mua và Triển khai:
+- Tham gia ở cấp độ tác vụ vào quá trình chuyển giao hỗ trợ cho các giải pháp IT mới đã được triển khai cho khách hàng bởi các nhóm nội bộ hoặc đối tác triển khai.
+- Xác định và thực hiện các kế hoạch nâng cấp/di chuyển phiên bản công nghệ sang các nền tảng tiêu chuẩn.
+- Lập kế hoạch, điều phối và thực hiện các biện pháp bảo mật để bảo vệ thông tin chống lại việc vô tình hoặc trái phép làm hỏng, sửa đổi hoặc tiết lộ.
+- Tham gia quản lý vòng đời application server/platform.
+- Xác định và triển khai máy chủ và ứng dụng bằng cách tận dụng automation và source control.
+
+Quản lý Vận hành:
+- Tham gia thiết kế, kỹ thuật, cấu hình, vận hành và bảo trì hạ tầng phần cứng và phần mềm internet/cloud bảo mật và có khả năng mở rộng để phục vụ các trang web và ứng dụng web.
+- Tự động hóa các tiêu chuẩn cài đặt và cấu hình của các ứng dụng và gói phần mềm đã triển khai.
+- Khắc phục sự cố và giải quyết các vấn đề ảnh hưởng đến hạ tầng phần cứng và phần mềm.
+- Thực hiện việc triển khai tự động, có kiểm soát các tài sản kỹ thuật số giữa các môi trường development, quality assurance và production.
+- Tối ưu hóa hiệu năng hạ tầng, web và application server.
+- Khả năng lên kế hoạch và hoàn thành các dự án dựa trên các yêu cầu cấp cao với sự hướng dẫn tối thiểu hoặc không cần hướng dẫn.
+- Cố vấn và huấn luyện các kỹ sư junior.
+- Làm việc chặt chẽ với các kỹ sư lead để hiểu và triển khai các nền tảng và công nghệ tiêu chuẩn của nhóm.
+- Thực hiện các hoạt động hỗ trợ mô hình hỗ trợ toàn cầu 24/7 cho các môi trường production quan trọng.
+- Theo dõi công việc hàng ngày trong phần mềm quản lý dự án.
+- Xác định và triển khai giám sát các giao dịch kinh doanh, máy chủ, ứng dụng, trang web và hạ tầng.
+
+Các nhiệm vụ phát sinh:
+- Giám sát máy chủ, ứng dụng và trang web tận dụng nền tảng doanh nghiệp.
+- Lập kế hoạch và thực hiện các kế hoạch thảm họa (disaster recovery).
+- Đánh giá các sản phẩm proof-of-concept.
+- Hỗ trợ các dự án khác theo yêu cầu để góp phần nâng cao hiệu quả và hiệu suất công việc.
+- Tham gia hoạt động tuyển dụng, thực hiện các nghĩa vụ hành động khẳng định và đảm bảo tuân thủ chính sách cơ hội việc làm công bằng.
+- Yêu cầu đi lại tối thiểu.
+- Có thể phải làm việc ngoài giờ làm việc tiêu chuẩn.
+
+YÊU CẦU VỊ TRÍ
+
+Trình độ học vấn và Chứng chỉ:
+- Bằng cử nhân hoặc tương đương từ nước ngoài trong lĩnh vực liên quan hoặc có kinh nghiệm tương đương.
+
+Kiến thức và Kinh nghiệm:
+- Nhiều năm kinh nghiệm về IT.
+- Kinh nghiệm làm việc với HCL Commerce và/hoặc Sterling Order Management.
+- Kinh nghiệm cài đặt và tối ưu hóa hiệu năng với WebSphere Application Server hoặc tương tự.
+- Am hiểu sâu sắc về quản trị WebLogic hoặc WebSphere (admin server, node manager, managed server), các thành phần kiến trúc và khái niệm bao gồm PKI/TLS, LDAP/OUD, nhiều domains.
+- Kinh nghiệm với các công cụ automation và deployment (ví dụ: Ruby, Puppet, Chef, Jenkins).
+- Kiến thức vững về container deployment và phân tích tệp nhật ký (log files).
+- Hiểu biết về các công nghệ Java doanh nghiệp cốt lõi (ví dụ: JMS, JDBC, JNDI) bao gồm cách cấu hình và quản trị.
+- Kiến thức làm việc về web server dựa trên Nginx hoặc Apache.
+- Hiểu biết về DNS, TCP/IP, load balancing và các khái niệm mạng.
+- Kiến thức làm việc rất tốt về Linux.
+- Hiểu biết tốt về công nghệ Java (ví dụ: Servlets, JSPs, EJBs, Web Services,...).
+- Quen thuộc với các nguyên tắc Infrastructure-as-Code và quy trình phát triển để tự động hóa và tạo các quy trình lặp lại cho việc tạo, bảo trì và cải tiến môi trường.
+
+Kỹ năng ưu tiên:
+- Các công cụ tự động hóa và triển khai: Jenkins, Git.
+- Quản lý và triển khai container: Docker.
+- Các công cụ quản lý cấu hình: Puppet, Chef.
+- Kinh nghiệm cloud hosting.
+- Infrastructure as Code: CloudFormation.
+- Giám sát hiệu năng ứng dụng (APM): Dynatrace hoặc tương tự.
+- IBM WebSphere Commerce.
+- Kiến thức tốt về các khái niệm LDAP và kinh nghiệm làm việc với thư mục LDAP.
+- Adobe Experience Manager (AEM) CMS hoặc tương tự.
+- Kinh nghiệm IBM MQ.
+- Các nền tảng tìm kiếm như Solr.
+- Kinh nghiệm IBM Sterling Order Management.
+
+Đặc điểm cá nhân:
+- Khả năng phân tích, tư duy hệ thống và giải quyết vấn đề xuất sắc.
+- Kỹ năng giao tiếp viết và nói tốt.
+- Kỹ năng thuyết trình và giao tiếp tốt.
+- Khả năng nghiên cứu các vấn đề, tiêu chuẩn và sản phẩm cơ sở dữ liệu.
+- Khả năng trình bày ý tưởng bằng ngôn ngữ thân thiện với người dùng.
+- Có khả năng ưu tiên và thực hiện các nhiệm vụ trong môi trường áp lực cao.
+- Khả năng làm việc trong môi trường tập thể, định hướng cộng tác.
+- Khả năng hiểu về automation và tận dụng nó để thực hiện hầu hết công việc.
+- Cam kết mạnh mẽ về tính hòa nhập và đa dạng.

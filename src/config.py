@@ -25,7 +25,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = PROJECT_ROOT / ".env"
 
 DEFAULT_QWEN_API_BASE = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_QWEN_MODEL = "qwen/qwen-2.5-7b-instruct"
+DEFAULT_QWEN_MODEL = "qwen/qwen-2.5-72b-instruct"
+DEFAULT_OPENROUTER_SORT = "latency"
 DEFAULT_MONGODB_DB = "hr_automation_crewai"
 
 logger = get_logger("Config")
@@ -60,6 +61,7 @@ class AppSettings:
     qwen_api_key: str
     qwen_model: str
     qwen_timeout: int
+    openrouter_provider_sort: str
     mongodb_uri: str
     mongodb_db_name: str
     env_file_exists: bool
@@ -91,9 +93,13 @@ def get_settings(reload_env: bool = False) -> AppSettings:
     ).strip()
 
     try:
-        timeout = int(os.getenv("QWEN_API_TIMEOUT", "60"))
+        timeout = int(os.getenv("QWEN_API_TIMEOUT", "45"))
     except ValueError:
-        timeout = 60
+        timeout = 45
+
+    provider_sort = (os.getenv("OPENROUTER_PROVIDER_SORT") or DEFAULT_OPENROUTER_SORT).strip().lower()
+    if provider_sort not in ("latency", "throughput", "default"):
+        provider_sort = DEFAULT_OPENROUTER_SORT
 
     mongo_uri = (
         os.getenv("MONGODB_URI")
@@ -107,6 +113,7 @@ def get_settings(reload_env: bool = False) -> AppSettings:
         qwen_api_key=api_key,
         qwen_model=model,
         qwen_timeout=max(10, timeout),
+        openrouter_provider_sort=provider_sort,
         mongodb_uri=mongo_uri,
         mongodb_db_name=mongo_db,
         env_file_exists=ENV_FILE.exists(),

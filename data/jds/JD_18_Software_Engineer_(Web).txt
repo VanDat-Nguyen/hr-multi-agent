@@ -1,0 +1,4 @@
+VỊ TRÍ: Kỹ sư phần mềm (Web)
+==================================================
+
+Trách nhiệm: Viết code sạch sẽ, hiệu quả dựa trên các thông số kỹ thuật. Phát triển, kiểm thử và triển khai các sản phẩm phần mềm mới hoặc hiện có, đồng thời không ngừng tìm kiếm các cải tiến. Duy trì và cải thiện hiệu suất của phần mềm hiện có. Tích hợp các thành phần phần mềm và các ứng dụng của bên thứ ba. Khắc phục sự cố, gỡ lỗi (debug) và nâng cấp phần mềm hiện có. Cung cấp hỗ trợ phần mềm cho các ứng dụng và hệ thống hiện có. Tạo và duy trì tài liệu kỹ thuật để tham khảo và báo cáo.

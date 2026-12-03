@@ -1,0 +1,40 @@
+VỊ TRÍ: Kỹ sư Phần mềm Full Stack
+==================================================
+
+Chúng tôi là SOCi, nền tảng marketing bản địa hóa lớn nhất trên toàn cầu. Chúng tôi đang tìm kiếm một Kỹ sư Phần mềm Full Stack gia nhập đội ngũ để giúp đổi mới nhóm sản phẩm đang mở rộng của mình. Bạn sẽ có quyền sở hữu toàn diện đối với sản phẩm cùng với team của mình. Chúng tôi áp dụng môi trường lập trình tập thể (mob programming), có nghĩa là chúng ta cộng tác theo thời gian thực để cùng nhau tạo ra các giải pháp. SOCi nằm trong danh sách các nhà tuyển dụng khởi nghiệp tốt nhất tại Mỹ của tạp chí Forbes và chúng tôi rất mong bạn trở thành một phần của đội ngũ.
+
+Ứng dụng quốc tế đều được chào đón.
+
+Trách nhiệm công việc:
+- Vị trí này hoàn toàn làm việc từ xa (fully remote) và các đội ngũ của chúng tôi phân bổ trên bốn châu lục. Bạn cần có 4 tiếng trùng lặp (overlap) với team trong khung giờ từ 8 giờ sáng đến 5 giờ chiều theo múi giờ PST, nhưng thời gian này có thể thay đổi tùy thuộc vào team và vị trí. Ví dụ, một số team có thể bắt đầu sớm hơn hoặc muộn hơn 1 đến 2 tiếng. Việc nghỉ ngơi hợp lý là rất quan trọng để các kỹ sư giữ được sự tập trung và năng suất trong suốt cả ngày.
+- Bạn sẽ cộng tác với các kỹ sư khác thông qua việc lập trình tập thể (mob programming) theo thời gian thực trên Zoom trong một số phiên làm việc xuyên suốt cả ngày.
+- Một product team bao gồm nhiều mob, mỗi mob gồm 3 kỹ sư, 1 Tech Lead, 1 Engineering Manager (EM), 1 UX Designer và 1 Product Manager (PM).
+- Là thành viên của một empowered product team (đội ngũ sản phẩm được trao quyền), bạn sẽ làm việc cùng với các team được phân công để nghiên cứu và hiểu rõ các vấn đề của khách hàng, sau đó cùng nhau xây dựng các giải pháp sản phẩm để giải quyết các vấn đề đó.
+- Chúng tôi là một công ty kỹ thuật và chúng tôi tận dụng công nghệ để giải quyết các vấn đề của khách hàng.
+
+Yêu cầu ứng viên:
+- Có kinh nghiệm làm việc trong một đội ngũ phát triển phần mềm.
+- Quen thuộc mạnh mẽ với lập trình hướng đối tượng (object-oriented programming), chào đón mọi nền tảng công nghệ như Java, .NET/C#, PHP.
+- Kỹ năng lập trình vững chắc trong JavaScript.
+- Hiểu biết sâu sắc về các hệ thống cơ sở dữ liệu quan hệ, cụ thể là MySQL và Postgres.
+- Hiểu biết về cơ sở dữ liệu NoSQL như Elasticsearch, MongoDB là một lợi thế.
+- Có kinh nghiệm xây dựng các giải pháp có khả năng mở rộng (scalable), hiệu suất cao (performant) và mang tính mô-đun (modular).
+- Hiểu biết về các công nghệ điện toán đám mây hiện đại như AWS và Google Cloud.
+- Có kinh nghiệm với Microservices và kiến trúc hướng dịch vụ (service-oriented architecture).
+- Nhận thức ở mức độ cao về các công nghệ ML khả dụng.
+- Kiến thức về các nguyên tắc cơ bản về trực quan và trải nghiệm người dùng, đồng thời hình thành sự hợp tác với UX Designer để xây dựng UI cho sản phẩm của chúng tôi.
+
+Tại sao bạn sẽ yêu thích làm việc tại đây:
+- Làm việc hoàn toàn từ xa (fully remote), đội ngũ quốc tế đa dạng.
+- Làm việc cùng nhóm các kỹ sư và Tech Lead cực kỳ tài năng để học hỏi.
+- Huấn luyện nghề nghiệp chủ động và phát triển chuyên môn để giúp bạn không ngừng phát triển.
+- Ngân sách học tập dành cho sách, khóa học trực tuyến.
+- Nhìn thấy trực tiếp tác động từ công việc của bạn bằng cách làm việc chặt chẽ với khách hàng và giúp xây dựng nền tảng MarTech phát triển nhanh nhất cho các thương hiệu hàng đầu.
+
+Văn hóa tại SOCi như thế nào:
+- SOCi đại diện cho: Vị tha, luôn nỗ lực vượt bậc (selfless overachievers), lấy khách hàng làm trọng tâm (customer-centric) và đổi mới sáng tạo (innovative). Chúng tôi nỗ lực phục vụ lẫn nhau, coi việc học tập là công việc hàng ngày - chúng tôi là những người học tập trọn đời và quan tâm đến việc phát triển công ty cũng như phát triển lẫn nhau.
+- Chúng tôi ám ảnh với các vấn đề của khách hàng để có thể cung cấp các giải pháp có giá trị nhất cho họ.
+- Chúng tôi chịu trách nhiệm trước nhau, thẳng thắn trong việc đóng góp phản hồi và mong đợi bạn cũng làm như vậy. Việc mắc lỗi là điều bình thường, nhưng việc không học hỏi từ những lỗi đó thì không.
+- Chúng tôi hợp tác chặt chẽ giữa các phòng ban và chức năng vì chúng tôi hiểu rằng cần sự đồng lòng của tất cả mọi người để thành công: Một đội ngũ, một giấc mơ.
+
+Ứng dụng ngay bây giờ và làm việc từ xa tại SOCi.

@@ -1,0 +1,4 @@
+VỊ TRÍ: Lập trình viên HTML và WordPress
+==================================================
+
+Thiết kế, triển khai và quản lý các trang web sử dụng WordPress. Phối hợp với các thành viên trong đội ngũ sáng tạo. Quản lý việc phát triển frontend và backend của trang web. Tạo các plugin và theme cho WordPress. Duy trì mã nguồn có tài liệu đầy đủ, có khả năng tái sử dụng và bàn giao. Khắc phục và giải quyết các sự cố trang web cho khách hàng và đồng nghiệp. Luôn cập nhật các xu hướng và thựcσ tiễn phát triển phần mềm mới nhất. Thành thạo sử dụng WordPress. Chuyên môn về JavaScript và jQuery. Có kinh nghiệm sử dụng các công cụ gỡ lỗi (debugging tools) như Firebug và Chrome Inspector. Am hiểu sâu sắc về phát triển frontend và backend website. Cực kỳ chú trọng đến chi tiết.

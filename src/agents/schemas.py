@@ -58,6 +58,10 @@ class CVScreeningLLMOutput(BaseModel):
     missing_must_have: List[str] = Field(default_factory=list)
     matched_nice_to_have: List[str] = Field(default_factory=list)
     passed_screening: bool = Field(default=False)
+    is_domain_mismatch: bool = Field(
+        default=False,
+        description="True if candidate background is fundamentally outside the JD domain",
+    )
     strengths_vi: List[str] = Field(default_factory=list)
     risks_or_gaps_vi: List[str] = Field(default_factory=list)
     rationale_vi: str = Field(
@@ -86,7 +90,12 @@ class GeneratedInterviewQuestion(BaseModel):
 
 
 class InterviewQuestionsLLMOutput(BaseModel):
-    questions: List[GeneratedInterviewQuestion] = Field(default_factory=list)
+    questions: List[GeneratedInterviewQuestion] = Field(
+        ...,
+        min_length=1,
+        max_length=10,
+        description="Between 1 and 10 tailored technical interview questions",
+    )
 
 
 class AnswerEvaluationLLMOutput(BaseModel):
@@ -97,6 +106,42 @@ class AnswerEvaluationLLMOutput(BaseModel):
     strengths_vi: str = Field(default="")
     improvements_vi: str = Field(default="")
     feedback_vi: str = Field(default="")
+
+
+class UnifiedAutoQAItem(BaseModel):
+    q_id: str = Field(default="Q1")
+    category: str = Field(default="Core Skill Verification")
+    target_competency: str = Field(default="Core Technical Skill")
+    question: str = Field(..., min_length=8)
+    expected_good_signals: str = Field(default="")
+    candidate_answer: str = Field(..., min_length=5)
+    technical_accuracy_40: float = Field(default=22.0, ge=0.0, le=40.0)
+    depth_and_metrics_30: float = Field(default=16.0, ge=0.0, le=30.0)
+    architecture_clarity_30: float = Field(default=16.0, ge=0.0, le=30.0)
+    strengths_vi: str = Field(default="")
+    improvements_vi: str = Field(default="")
+    feedback_vi: str = Field(default="")
+
+
+class UnifiedAutoInterviewLLMOutput(BaseModel):
+    """Single-shot schema generating tailored questions + CV-faithful simulated answers + rubric grades in 1 call."""
+    qa_items: List[UnifiedAutoQAItem] = Field(..., min_length=1, max_length=10)
+
+
+class BatchAutoAnswerItem(BaseModel):
+    q_id: str = Field(default="Q1")
+    candidate_answer: str = Field(..., min_length=5)
+    technical_accuracy_40: float = Field(default=22.0, ge=0.0, le=40.0)
+    depth_and_metrics_30: float = Field(default=16.0, ge=0.0, le=30.0)
+    architecture_clarity_30: float = Field(default=16.0, ge=0.0, le=30.0)
+    strengths_vi: str = Field(default="")
+    improvements_vi: str = Field(default="")
+    feedback_vi: str = Field(default="")
+
+
+class BatchAutoAnswerLLMOutput(BaseModel):
+    """Single-shot batch schema simulating candidate answers & grading all existing questions in 1 call."""
+    answers: List[BatchAutoAnswerItem] = Field(..., min_length=1, max_length=10)
 
 
 class InterviewQualityJudgeLLMOutput(BaseModel):

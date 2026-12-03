@@ -1,0 +1,27 @@
+VỊ TRÍ: Kỹ sư Kiểm thử Firmware (Firmware Test Engineer)
+==================================================
+
+Infosys đang tìm kiếm các Kỹ sư Kiểm thử Firmware (Firmware Test Engineer) có kinh nghiệm. Vị trí này sẽ làm việc trực tiếp với các bên liên quan chính và áp dụng năng lực kỹ thuật của bạn trong các lĩnh vực Android OS, BSP, firmware và các driver trong ngữ cảnh kiểm thử.
+
+Yêu cầu bắt buộc:
+- Ứng viên phải sinh sống tại khu vực có thể di chuyển đến New York hoặc sẵn sàng tái định cư đến khu vực này. Vị trí này có thể yêu cầu đi lại tại Mỹ.
+- Có bằng Cử nhân hoặc bằng cấp tương đương từ một cơ sở giáo dục được công nhận.
+- Chào đón công dân Mỹ và những người có giấy phép lao động hợp pháp tại Mỹ. Chúng tôi hiện chưa hỗ trợ bảo lãnh thị thực (visa).
+
+Yêu cầu ưu tiên:
+- Tối thiểu vài năm kinh nghiệm kiểm thử firmware dựa trên nền tảng Android.
+- Chuyên môn về việc sử dụng các test automation frameworks và xây dựng các framework tùy chỉnh mới cho các kịch bản sản phẩm cụ thể.
+- Có kinh nghiệm kiểm thử device drivers và BSP.
+- Hiểu biết về các giao thức giao tiếp bao gồm SPI, UART, USB end points.
+- Có kinh nghiệm tạo các test scripts/programs và tích hợp chúng với các công cụ CI/CD.
+- Có kinh nghiệm sử dụng các công cụ theo dõi lỗi (defect tracking tools).
+- Quen thuộc với hầu hết các công cụ sau: Jira, Confluence, TestRail, Espresso, Appium, Selenium, GitHub, Jenkins, CircleCI.
+- Có kinh nghiệm về toàn bộ vòng đời kiểm thử phần mềm (software test lifecycle) từ việc thu thập yêu cầu đến kiểm thử hệ thống.
+- Có kinh nghiệm cải thiện hiệu quả chu kỳ kiểm thử, bao gồm tăng độ phủ tự động hóa (automation coverage), giảm tỷ lệ sót lỗi (defect leakage) và giảm thời gian chu kỳ kiểm thử.
+- Có kinh nghiệm kiểm thử với các use cases về AI/ML.
+- Có kinh nghiệm kiểm thử thiết bị y tế và thiết bị theo dõi sức khỏe (fitness).
+
+Giới thiệu về chúng tôi:
+Infosys là công ty Lãnh đạo toàn cầu về các dịch vụ kỹ thuật số thế hệ mới và tư vấn. Chúng tôi hỗ trợ khách hàng tại hơn 50 quốc gia trong hành trình chuyển đổi số. Với hơn 4 thập kỷ kinh nghiệm quản lý hệ thống và hoạt động của các doanh nghiệp toàn cầu, chúng tôi dẫn dắt chuyên nghiệp khách hàng qua hành trình kỹ thuật số của họ. Chúng tôi thực hiện điều này bằng cách hỗ trợ doanh nghiệp với cốt lõi được hỗ trợ bởi AI, giúp ưu tiên thực hiện sự thay đổi. Chúng tôi cũng trao quyền cho doanh nghiệp bằng kỹ thuật số linh hoạt (agile digital) ở quy mô lớn để mang lại hiệu suất chưa từng có và sự hài lòng cho khách hàng. Chương trình học tập liên tục của chúng tôi thúc đẩy sự cải tiến không ngừng thông qua việc xây dựng và chuyển giao các kỹ năng, chuyên môn và ý tưởng kỹ thuật số từ hệ sinh thái đổi mới của chúng tôi.
+
+EEO (Cơ hội việc làm bình đẳng): thiểu số / nữ giới / cựu chiến binh / người khuyết tật / khuynh hướng tình dục / bản dạng giới / nguồn gốc quốc gia.

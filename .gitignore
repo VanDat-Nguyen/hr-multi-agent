@@ -1,19 +1,37 @@
-# Environment secrets
+# Environment secrets (NEVER commit real API keys or DB passwords)
 .env
 .env.local
 
-# Python caches
+# Local academic reports (Word / PowerPoint / HTML exports — strictly local, NEVER push to GitHub)
+bao_cao_local/
+docs/Bao_Cao_Thuc_Nghiem_Va_DB.html
+docs/Bao_Cao_Thuc_Nghiem_Va_DB.md
+*.docx
+*.pptx
+
+# User local UI preferences & runtime logs
+data/ui_preferences.json
+logs/
+
+# Agent tooling directories
+.agents/
+.claude/
+
+# Python caches & virtual environments
 __pycache__/
 *.pyc
 *.bak
 *.py[cod]
 *$py.class
-logs/
 .pytest_cache/
 .venv/
 venv/
+env/
 
 # OS / Editor
 .DS_Store
+Thumbs.db
 *.swp
 *.swo
+.vscode/
+.idea/

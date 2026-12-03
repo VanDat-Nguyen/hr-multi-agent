@@ -1,0 +1,4 @@
+VỊ TRÍ: Lập trình viên Wordpress Web Developer
+==================================================
+
+Thiết kế, phát triển và kiểm thử các tính năng phần mềm chất lượng cao bằng cách thấu hiểu nhu cầu của người dùng và triển khai mã nguồn được thiết kế tối ưu. Tuân thủ và áp dụng mã nguồn theo các tiêu chuẩn và best practices. Có kỹ năng giao tiếp tốt, tinh thần khẩn trương và khả năng làm việc nhóm tốt. Kỹ năng và kinh nghiệm: Có bằng Cử nhân ngành Khoa học Máy tính, Kỹ thuật, Công nghệ Thông tin hoặc có kinh nghiệm tương đương. Có nhiều năm kinh nghiệm phát triển phần mềm chuyên nghiệp với PHP trên WordPress trong môi trường doanh nghiệp. Có kinh nghiệm phát triển WordPress, WP plugins, PHP, HTML/CSS và JavaScript. Thành thạo MySQL, Linux và Git. Có kỹ năng phân tích và debug tốt, có kinh nghiệm kiểm thử và quen thuộc với các công cụ debug phổ biến.
