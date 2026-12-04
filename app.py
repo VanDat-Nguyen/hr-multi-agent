@@ -676,6 +676,27 @@ def _sync_num_q_from_page1() -> None:
     st.session_state["sb_num_questions"] = st.session_state["p1_num_questions"]
 
 
+def is_question_graded(q: Dict[str, Any], iv_tag: str = "") -> bool:
+    """Returns True only if this question has a real graded answer (human or AI-simulated), not an ungraded estimate."""
+    ev_src = str(q.get("evaluation_source") or "")
+    if ev_src.startswith("Chưa PV"):
+        return False
+    if q.get("answer_rubric") is not None:
+        return True
+    if iv_tag in ("live_human", "auto_ai") and (q.get("candidate_answer") or "").strip():
+        return True
+    return False
+
+
+def clear_candidate_iv_ui_state(run_id: str, cv_id: str) -> None:
+    """Clears cached inline text_area and chat states for a candidate so fresh answers/questions render cleanly."""
+    prefixes = (f"ans_in_{run_id}_{cv_id}_", f"_set_ans_in_{run_id}_{cv_id}_")
+    chat_k = f"chat_{run_id}_{cv_id}"
+    for k in list(st.session_state.keys()):
+        if k == chat_k or k.startswith(prefixes):
+            st.session_state.pop(k, None)
+
+
 def build_chat_messages_from_iv_doc(
     cand_name: str,
     analyzed_jd: Dict[str, Any],
@@ -688,19 +709,28 @@ def build_chat_messages_from_iv_doc(
     total_q = len(qs)
     iv_tag, _, iv_badge = get_interview_status_info(iv_doc)
 
-    if iv_tag in ("live_human", "auto_ai") and total_q > 0:
+    # Replay contiguous leading graded questions (supports 0, partial, or all questions answered!)
+    answered_prefix = 0
+    for q in qs:
+        if is_question_graded(q, iv_tag):
+            answered_prefix += 1
+        else:
+            break
+
+    if answered_prefix > 0 and total_q > 0:
         msgs: List[Dict[str, str]] = [
             {
                 "role": "assistant",
                 "content": (
-                    f"Xin chào **{cand_name}**! Đây là lịch sử buổi phỏng vấn cho vị trí **{analyzed_jd.get('title', '')}** "
+                    f"Xin chào **{cand_name}**! Phiên phỏng vấn vị trí **{analyzed_jd.get('title', '')}** "
                     f"(gồm **{total_q} câu hỏi kỹ thuật** • Trạng thái: `{iv_badge}`)."
                 ),
             }
         ]
         answers: List[str] = []
         evals: List[Dict[str, Any]] = []
-        for idx, q in enumerate(qs):
+        for idx in range(answered_prefix):
+            q = qs[idx]
             msgs.append(
                 {
                     "role": "assistant",
@@ -741,21 +771,35 @@ def build_chat_messages_from_iv_doc(
                     ),
                 }
             )
-        avg_sc = iv_doc.get("interview_score", 0)
-        comp = round(cv_w * scr_res.get("screening_score", 0) + iv_w * avg_sc, 2)
+
+        if answered_prefix >= total_q:
+            avg_sc = iv_doc.get("interview_score", 0)
+            comp = round(cv_w * scr_res.get("screening_score", 0) + iv_w * avg_sc, 2)
+            msgs.append(
+                {
+                    "role": "assistant",
+                    "content": (
+                        f"📊 **TỔNG KẾT PHỎNG VẤN ({iv_badge}):**\n"
+                        f"- **Điểm CV:** `{scr_res.get('screening_score', 0)}/100` | "
+                        f"**Điểm PV ({total_q} câu):** `{avg_sc}/100` | "
+                        f"**Điểm Tổng (`{int(round(cv_w*100))}/{int(round(iv_w*100))}`):** **`{comp}/100`**\n"
+                        f"- Dùng nút **🧹 Xóa câu trả lời** ở thanh công cụ phía trên nếu muốn phỏng vấn lại từ đầu."
+                    ),
+                }
+            )
+            return msgs, answers, evals, total_q
+
+        nxt_q = qs[answered_prefix]
         msgs.append(
             {
                 "role": "assistant",
                 "content": (
-                    f"📊 **TỔNG KẾT PHỎNG VẤN ({iv_badge}):**\n"
-                    f"- **Điểm CV:** `{scr_res.get('screening_score', 0)}/100` | "
-                    f"**Điểm PV ({total_q} câu):** `{avg_sc}/100` | "
-                    f"**Điểm Tổng (`{int(round(cv_w*100))}/{int(round(iv_w*100))}`):** **`{comp}/100`**\n"
-                    f"- Bấm **🔄 Phỏng vấn lại từ đầu** ở trên để thực hiện lại buổi phỏng vấn mới."
+                    f"**Câu {answered_prefix + 1}/{total_q} ({nxt_q.get('category', '')} — `{nxt_q.get('target_competency', '')}`):**\n"
+                    f"{nxt_q.get('question', '')}"
                 ),
             }
         )
-        return msgs, answers, evals, total_q
+        return msgs, answers, evals, answered_prefix
 
     first_q = qs[0] if qs else {"category": "Technical", "target_competency": "Core", "question": "Hãy giới thiệu kinh nghiệm kỹ thuật chính của bạn."}
     init_msgs = [
@@ -1000,16 +1044,15 @@ def main() -> None:
     st.session_state.setdefault("active_cv_folder", ui_prefs.get("default_cv_folder", "data/sample_pdfs"))
 
     # =========================================================================
-    # SIDEBAR: ULTRA-CLEAN 3-PAGE ENTERPRISE MENU + HIDDEN ADMIN/LOGS/REPORTS
+    # SIDEBAR: STREAMLINED 2-PAGE UNIFIED WORKSPACE + COLLAPSED ADMIN SETTINGS
     # =========================================================================
     with st.sidebar:
         st.markdown("## 💼 TalentFlow AI")
-        st.caption("Tuyển dụng Đa tác tử • Qwen2.5-72B + MiniLM")
+        st.caption("Tuyển dụng & Phỏng vấn Đa tác tử • Qwen2.5-72B + MiniLM")
         page = st.radio(
             "Trang:",
             [
-                "🏠 Tuyển dụng Tự động",
-                "💬 Phòng Phỏng vấn AI",
+                "🏠 Tuyển dụng & Phỏng vấn AI",
                 "🛡️ Chính sách HR & Ẩn danh",
             ],
             label_visibility="collapsed",
@@ -1096,9 +1139,9 @@ def main() -> None:
             st.divider()
             st.markdown("**🛠️ Công cụ quản trị & Tài liệu kỹ thuật**")
             enable_qa_quick_fill = st.toggle(
-                "Bật gợi ý kiểm thử câu trả lời (Trang 2)",
+                "Bật nút điền mẫu câu trả lời nhanh (QA)",
                 value=False,
-                help="Mặc định tắt để Phòng Phỏng vấn AI gọn gàng như ứng dụng thực tế.",
+                help="Mặc định tắt để khung phỏng vấn gọn gàng như ứng dụng thực tế.",
             )
 
             mongo_state = load_mongo_state(mongo_uri)
@@ -1177,15 +1220,21 @@ def main() -> None:
         hr_custom_criteria=hr_custom_criteria_val,
     )
 
+    # Live 0.00s weight synchronization: if user tweaks CV/PV weights in Sidebar, refresh active ranking instantly!
+    if st.session_state.get("wf_out"):
+        cur_ro = st.session_state["wf_out"].get("ranking_output", {})
+        if abs(float(cur_ro.get("cv_weight", cv_weight)) - cv_weight) > 1e-4:
+            st.session_state["wf_out"]["ranking_output"] = crew.update_ranking_scores_fast(st.session_state["wf_out"])
+
     # =========================================================================
-    # PAGE 1: AUTOMATED RECRUITMENT PIPELINE
+    # PAGE 1: UNIFIED RECRUITMENT PIPELINE & INLINE INTERACTIVE INTERVIEW ROOM
     # =========================================================================
-    if page == "🏠 Tuyển dụng Tự động":
+    if page == "🏠 Tuyển dụng & Phỏng vấn AI":
         st.markdown(
             f"""
             <div class="hero-box">
-                <h2>💼 TalentFlow AI — Tự động hóa Tuyển dụng Đa tác tử</h2>
-                <p>Luồng 5 Agent phân cấp tốc độ cao: <b>JD_Analyzer (RAG + Cache)</b> → <b>Parser & Ẩn danh PII</b> → <b>{num_workers}× CV_Screener ({llm_pct}% Qwen2.5-72B + {tm_pct}% MiniLM)</b> → <b>Interviewer 1-Shot ({num_questions} câu)</b> → <b>Ranker ({cv_pct}/{iv_pct}) & EEOC Audit</b>.</p>
+                <h2>💼 TalentFlow AI — Tuyển dụng Tự động & Phòng Phỏng vấn AI Tích hợp</h2>
+                <p>Không gian làm việc hợp nhất: <b>JD_Analyzer (RAG + Cache)</b> → <b>Parser & Ẩn danh PII</b> → <b>{num_workers}× CV_Screener ({llm_pct}% Qwen2.5-72B + {tm_pct}% MiniLM)</b> → <b>Xem câu hỏi, Nhập & Chấm trả lời trực tiếp ({num_questions} câu)</b> → <b>Xếp hạng ({cv_pct}/{iv_pct}) & EEOC Audit</b>.</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -1205,26 +1254,38 @@ def main() -> None:
         # ---------------------------------------------------------------------
         # KHU VỰC 1: CHỌN/TẢI JD & CV THEO THƯ MỤC MẶC ĐỊNH HOẶC TẢI LÊN
         # ---------------------------------------------------------------------
-        st.markdown("### 1️⃣ Chọn JD & Hồ sơ CV (Hoặc mở nhanh phiên đã lưu)")
+        st.markdown("### 1️⃣ Phiên Tuyển dụng & Khởi tạo Đợt chạy")
 
         saved_runs = mongo_state.list_pipeline_runs(limit=50)
         if saved_runs:
             run_map = {}
-            for r in saved_runs:
+            run_labels = []
+            default_run_idx = 0
+            cur_rid = active_out.get("run_id") if active_out else None
+            for idx_sr, r in enumerate(saved_runs):
                 n_c = r.get("ranking_output", {}).get("total_candidates", len(r.get("candidate_pool", [])))
                 n_p = r.get("ranking_output", {}).get("shortlisted_count", 0)
                 ts = str(r.get("updated_at") or r.get("created_at") or "")[:16].replace("T", " ")
                 st_tag = " [Dừng sớm]" if r.get("run_status") == "stopped_partial" else ""
-                run_map[f"📂 {r['run_id']} | {r.get('jd_title', 'JD')} | {n_c} CV ({n_p} Đạt){st_tag} | {ts}"] = r["run_id"]
-            c_sel, c_load, c_del = st.columns([3.8, 1.0, 0.7])
-            picked_run = c_sel.selectbox("Phiên đã lưu:", list(run_map.keys()), label_visibility="collapsed")
+                lbl = f"📂 {r['run_id']} | {r.get('jd_title', 'JD')} | {n_c} CV ({n_p} Đạt){st_tag} | {ts}"
+                run_map[lbl] = r["run_id"]
+                run_labels.append(lbl)
+                if cur_rid and r["run_id"] == cur_rid:
+                    default_run_idx = idx_sr
+
+            c_sel, c_load, c_new, c_del = st.columns([3.4, 0.95, 0.95, 0.65])
+            picked_run = c_sel.selectbox("Phiên đã lưu:", run_labels, index=default_run_idx, label_visibility="collapsed")
             if c_load.button("📥 Mở phiên", use_container_width=True):
                 doc = mongo_state.get_pipeline_run(run_map[picked_run])
                 if doc:
                     st.session_state["wf_out"] = doc
                     st.session_state["wf_jd"] = doc.get("jd_analysis", {})
                     st.session_state["wf_pool"] = doc.get("candidate_pool", [])
+                    st.session_state["_expand_new_campaign"] = False
                     st.rerun()
+            if c_new.button("➕ Đợt mới", use_container_width=True, help="Mở khung cấu hình chạy đợt tuyển dụng mới"):
+                st.session_state["_expand_new_campaign"] = not st.session_state.get("_expand_new_campaign", False)
+                st.rerun()
             if c_del.button("🗑️ Xóa", use_container_width=True):
                 rid = run_map[picked_run]
                 mongo_state.delete_pipeline_run(rid)
@@ -1233,9 +1294,10 @@ def main() -> None:
                 st.rerun()
 
         job_running = st.session_state.get("active_job") is not None
+        expand_setup = bool((active_out is None and not job_running) or st.session_state.get("_expand_new_campaign", False))
         with st.expander(
             "📝 Khởi tạo đợt tuyển dụng mới (Chọn thư mục / tải JD & CV)",
-            expanded=(active_out is None and not job_running),
+            expanded=expand_setup,
         ):
             col_jd, col_cv = st.columns(2, gap="large")
 
@@ -1644,6 +1706,7 @@ def main() -> None:
                         num_questions=int(st.session_state["cfg_num_questions"]),
                     )
                     st.session_state["active_job"] = job
+                    st.session_state["_expand_new_campaign"] = False
                     st.session_state.pop("confirm_stop_job", None)
                     st.rerun()
 
@@ -1766,14 +1829,21 @@ def main() -> None:
                     st.caption("Trích dẫn HR Policy RAG: " + (", ".join(cur_jd.get("rag_policy_citations", [])) or "Mặc định"))
                 st.text_area("run_jd_raw_view", value=cur_jd.get("raw_text", ""), height=170, label_visibility="collapsed")
 
+            n_interviewed_done = sum(
+                1 for r in ranked_cands if get_interview_status_info(iv_map.get(r["cv_id"]))[0] in ("live_human", "auto_ai")
+            )
             k1, k2, k3, k4 = st.columns(4)
-            k1.metric("Tổng CV", f"{rank_out.get('total_candidates', len(ranked_cands))} hồ sơ")
+            k1.metric("Tổng hồ sơ CV", f"{rank_out.get('total_candidates', len(ranked_cands))} hồ sơ")
             k2.metric("Đạt vòng CV", f"{rank_out.get('shortlisted_count', 0)} ứng viên")
-            k3.metric("Thời gian chạy", f"{exec_m.get('total_pipeline_sec', 0)} giây")
-            k4.metric("Song song", f"{out.get('parallel_screening', {}).get('parallel_workers', num_workers)} luồng")
+            k3.metric("Đã chấm Phỏng vấn", f"{n_interviewed_done} / {len(ranked_cands)}")
+            k4.metric(
+                "Hiệu năng xử lý",
+                f"{exec_m.get('total_pipeline_sec', 0)}s",
+                f"{out.get('parallel_screening', {}).get('parallel_workers', num_workers)} luồng song song",
+            )
 
             # Auto-interview button (launches non-blocking 1-Shot Parallel Background Job!)
-            ab1, ab2 = st.columns([2.3, 1.5])
+            ab1, ab2 = st.columns([2.4, 1.4], vertical_alignment="center")
             overwrite_p1 = ab2.checkbox("Chấm lại cả ứng viên đã có điểm PV", value=False, key="p1_overwrite_iv")
             if ab1.button(
                 "🤖 Tự động tạo câu trả lời & chấm PV cho tất cả ứng viên (1-lượt siêu tốc)",
@@ -1799,11 +1869,11 @@ def main() -> None:
                 st.session_state["active_job"] = job
                 st.rerun()
 
-            # Filters & Search
-            flt1, flt2 = st.columns([1.3, 2.2])
+            # Enriched Filters & Search
+            flt1, flt2 = st.columns([1.9, 1.9])
             status_filter = flt1.radio(
-                "Lọc kết quả:",
-                ["Tất cả", "ĐẠT", "TRƯỢT"],
+                "Lọc nhanh ứng viên:",
+                ["Tất cả", "ĐẠT CV", "TRƯỢT CV", "Đã PV", "Chưa PV"],
                 horizontal=True,
                 key="rank_status_filter",
             )
@@ -1815,9 +1885,14 @@ def main() -> None:
 
             filtered_cands = []
             for r in ranked_cands:
-                if status_filter == "ĐẠT" and not r.get("passed_screening"):
+                iv_tag_f, _, _ = get_interview_status_info(iv_map.get(r["cv_id"]))
+                if status_filter == "ĐẠT CV" and not r.get("passed_screening"):
                     continue
-                if status_filter == "TRƯỢT" and r.get("passed_screening"):
+                if status_filter == "TRƯỢT CV" and r.get("passed_screening"):
+                    continue
+                if status_filter == "Đã PV" and iv_tag_f not in ("live_human", "auto_ai"):
+                    continue
+                if status_filter == "Chưa PV" and iv_tag_f != "unanswered":
                     continue
                 if search_kw:
                     scr_i = scr_map.get(r["cv_id"], {})
@@ -1861,7 +1936,25 @@ def main() -> None:
                         "Lý do Đạt / Trượt": r.get("pass_fail_reason_vi", ""),
                     }
                 )
-            st.dataframe(pd.DataFrame(main_rows), use_container_width=True, hide_index=True)
+
+            st.caption("👆 **Mẹo nhanh:** Bấm trực tiếp vào bất kỳ dòng ứng viên nào trong bảng để mở ngay **Hồ sơ & Phòng Phỏng vấn AI** của ứng viên đó ở Mục 3.")
+            df_event = st.dataframe(
+                pd.DataFrame(main_rows),
+                use_container_width=True,
+                hide_index=True,
+                on_select="rerun",
+                selection_mode="single-row",
+                key=f"rank_tbl_{out['run_id']}_{status_filter}_{search_kw}_{len(filtered_cands)}",
+            )
+            sel_rows = list(getattr(getattr(df_event, "selection", None), "rows", []) or [])
+            click_sig = (out["run_id"], status_filter, search_kw, tuple(sel_rows))
+            if sel_rows and st.session_state.get("_last_rank_table_click") != click_sig:
+                r_idx = sel_rows[0]
+                if 0 <= r_idx < len(filtered_cands):
+                    st.session_state["selected_insp_cv_id"] = filtered_cands[r_idx]["cv_id"]
+                st.session_state["_last_rank_table_click"] = click_sig
+            elif not sel_rows:
+                st.session_state.pop("_last_rank_table_click", None)
 
             # Direct 2-3 Candidate Comparison
             with st.expander("⚖️ So sánh trực tiếp 2–3 ứng viên", expanded=False):
@@ -1956,20 +2049,52 @@ def main() -> None:
                     st.dataframe(pd.DataFrame(trace_rows), use_container_width=True, hide_index=True)
 
             # -----------------------------------------------------------------
-            # KHU VỰC 3: HỒ SƠ CHI TIẾT 1 ỨNG VIÊN
+            # KHU VỰC 3: TRUNG TÂM HỒ SƠ CHI TIẾT & PHÒNG PHỎNG VẤN AI TRỰC TIẾP
             # -----------------------------------------------------------------
             if ranked_cands:
                 st.divider()
-                st.markdown("### 3️⃣ Hồ sơ Chi tiết 1 Ứng viên")
-                cand_opts = {
-                    f"#{r['ai_rank']} | {r['full_name']} ({r['cv_id']}) — Tổng: {r['final_composite_score']}/100 ({'✅ ĐẠT' if r['passed_screening'] else '❌ TRƯỢT'})"
-                    + (" ⚠️ Lệch ngành" if r.get("is_domain_mismatch") else ""): r["cv_id"]
-                    for r in ranked_cands
-                }
-                sel_c1, sel_c2 = st.columns([3.2, 1.1])
-                insp_id = cand_opts[sel_c1.selectbox("Chọn ứng viên để xem chi tiết:", list(cand_opts.keys()))]
-                if sel_c2.button("🔄 Chấm lại CV ứng viên này", use_container_width=True, key=f"rescreen_{insp_id}"):
-                    with st.spinner(f"Đang chấm lại CV `{insp_id}` bằng cấu hình hiện tại..."):
+                st.markdown("### 3️⃣ Hồ sơ Chi tiết & Phòng Phỏng vấn AI Tương tác")
+
+                ordered_ids = [r["cv_id"] for r in ranked_cands]
+                cur_sel_id = st.session_state.get("selected_insp_cv_id")
+                if cur_sel_id not in ordered_ids:
+                    cur_sel_id = ordered_ids[0]
+                    st.session_state["selected_insp_cv_id"] = cur_sel_id
+                cur_idx = ordered_ids.index(cur_sel_id)
+
+                cand_labels: List[str] = []
+                label_to_cid: Dict[str, str] = {}
+                for r in ranked_cands:
+                    _, iv_sh, _ = get_interview_status_info(iv_map.get(r["cv_id"]))
+                    lbl = (
+                        f"#{r['ai_rank']} | {r['full_name']} ({r['cv_id']}) — "
+                        f"Tổng: {r['final_composite_score']}/100 • CV: {r['screening_score']} • PV: {r['interview_score']} ({iv_sh}) "
+                        f"[{'✅ ĐẠT' if r['passed_screening'] else '❌ TRƯỢT'}]"
+                        + (" ⚠️ Lệch ngành" if r.get("is_domain_mismatch") else "")
+                    )
+                    cand_labels.append(lbl)
+                    label_to_cid[lbl] = r["cv_id"]
+
+                nav_prev, nav_sel, nav_next, nav_rescr = st.columns([0.65, 3.35, 0.65, 1.05], vertical_alignment="bottom")
+                if nav_prev.button("⬅️ Trước", use_container_width=True, disabled=(cur_idx == 0), key="btn_cand_prev"):
+                    st.session_state["selected_insp_cv_id"] = ordered_ids[max(0, cur_idx - 1)]
+                    st.rerun()
+                picked_lbl = nav_sel.selectbox(
+                    "Chọn ứng viên để xem hồ sơ & phỏng vấn trực tiếp:",
+                    cand_labels,
+                    index=cur_idx,
+                    key=f"insp_cand_select_{out['run_id']}_{cur_sel_id}",
+                )
+                if label_to_cid[picked_lbl] != cur_sel_id:
+                    st.session_state["selected_insp_cv_id"] = label_to_cid[picked_lbl]
+                    st.rerun()
+                if nav_next.button("Tiếp ➡️", use_container_width=True, disabled=(cur_idx >= len(ordered_ids) - 1), key="btn_cand_next"):
+                    st.session_state["selected_insp_cv_id"] = ordered_ids[min(len(ordered_ids) - 1, cur_idx + 1)]
+                    st.rerun()
+
+                insp_id = st.session_state["selected_insp_cv_id"]
+                if nav_rescr.button("🔄 Chấm lại CV", use_container_width=True, key=f"rescreen_{insp_id}", help="Chấm lại điểm CV ứng viên này theo cấu hình hiện tại"):
+                    with st.spinner(f"Đang chấm lại CV `{insp_id}`..."):
                         st.session_state["wf_out"] = crew.rescreen_single_candidate(out, insp_id)
                     st.rerun()
 
@@ -1977,21 +2102,555 @@ def main() -> None:
                 insp_scr = scr_map.get(insp_id, {})
                 insp_cv = pool_map.get(insp_id, {})
                 insp_iv = iv_map.get(insp_id)
+                iv_tag_cur, iv_short_cur, iv_badge_cur = get_interview_status_info(insp_iv)
 
-                if insp_scr.get("is_domain_mismatch") or insp_rank.get("is_domain_mismatch"):
-                    st.warning(
-                        "⚠️ **Nghi lệch ngành so với JD:** Hồ sơ ứng viên có kỹ năng cốt lõi rất thấp hoặc khác lĩnh vực chuyên môn với JD hiện tại.",
-                        icon="⚠️",
+                if st.session_state.get("_iv_action_toast"):
+                    st.success(st.session_state.pop("_iv_action_toast"))
+
+                # Always-visible compact Candidate Snapshot Card + Quick HR Decision
+                with st.container(border=True):
+                    if insp_scr.get("is_domain_mismatch") or insp_rank.get("is_domain_mismatch"):
+                        st.warning(
+                            "⚠️ **Nghi lệch ngành so với JD:** Hồ sơ có độ khớp kỹ năng cốt lõi rất thấp hoặc khác lĩnh vực chuyên môn với JD.",
+                            icon="⚠️",
+                        )
+
+                    sm1, sm2, sm3, sm4 = st.columns(4)
+                    sm1.metric(
+                        "Điểm CV Kết hợp",
+                        f"{insp_scr.get('screening_score', 0)}/100",
+                        "✅ ĐẠT CV" if insp_scr.get("passed_screening") else "❌ TRƯỢT CV",
+                    )
+                    sm2.metric(
+                        "Điểm Phỏng vấn",
+                        f"{insp_rank['interview_score']}/100",
+                        iv_badge_cur,
+                    )
+                    sm3.metric(
+                        f"Điểm Tổng ({run_cv_pct}/{run_iv_pct})",
+                        f"{insp_rank['final_composite_score']}/100",
+                        f"Hạng #{insp_rank['ai_rank']} • {insp_rank.get('ranker_tier', '-')}",
+                    )
+                    sm4.metric(
+                        "Dual-Brain (Qwen / MiniLM)",
+                        f"{_fmt(insp_scr.get('llm_score'))} / {_fmt(insp_scr.get('transfer_ml_score'))}",
+                        f"{insp_cv.get('experience_years', 0)} năm KN • {insp_cv.get('primary_domain', '—')}",
                     )
 
-                t_cv, t_score, t_iv = st.tabs(
+                    matched_pills = "".join(f'<span class="pill-ok">✓ {s}</span>' for s in insp_scr.get("matched_must_have", [])) or "<i>Chưa khớp kỹ năng bắt buộc</i>"
+                    missing_pills = "".join(f'<span class="pill-gap">✗ {s}</span>' for s in insp_scr.get("missing_must_have", [])) or "<i>Đầy đủ kỹ năng bắt buộc</i>"
+                    st.markdown(
+                        f"**Kỹ năng khớp:** {matched_pills} &nbsp;&nbsp;|&nbsp;&nbsp; **Còn thiếu:** {missing_pills}",
+                        unsafe_allow_html=True,
+                    )
+
+                    cur_hr = hr_overrides.get(insp_id, {})
+                    cur_dec = cur_hr.get("decision", "Theo AI")
+                    with st.expander(f"🧑‍💼 Phê duyệt & Ghi chú của HR (Hiện tại: `{cur_dec}`)", expanded=False):
+                        hr_choices = ["Theo AI", "Duyệt ĐẠT thủ công", "Loại thủ công"]
+                        dec_idx = hr_choices.index(cur_dec) if cur_dec in hr_choices else 0
+                        hc1, hc2, hc3 = st.columns([1.2, 2.2, 0.8], vertical_alignment="bottom")
+                        new_hr_dec = hc1.selectbox("Quyết định HR:", hr_choices, index=dec_idx, key=f"hr_dec_{out['run_id']}_{insp_id}")
+                        new_hr_note = hc2.text_input(
+                            "Ghi chú đánh giá nhanh:",
+                            value=cur_hr.get("note", ""),
+                            placeholder="VD: Kỹ năng thực chiến tốt, mời vòng Offer...",
+                            key=f"hr_note_{out['run_id']}_{insp_id}",
+                        )
+                        if hc3.button("💾 Lưu HR", type="primary", use_container_width=True, key=f"save_hr_{out['run_id']}_{insp_id}"):
+                            ov_map = dict(out.get("hr_overrides", {}))
+                            ov_map[insp_id] = {"decision": new_hr_dec, "note": new_hr_note.strip()}
+                            out["hr_overrides"] = ov_map
+                            for r_item in out.get("ranking_output", {}).get("ranked_candidates", []):
+                                if r_item["cv_id"] == insp_id:
+                                    r_item["hr_decision"] = new_hr_dec
+                                    r_item["hr_note"] = new_hr_note.strip()
+                            st.session_state["wf_out"] = mongo_state.save_pipeline_run(out)
+                            st.session_state["_iv_action_toast"] = f"✅ Đã lưu quyết định HR (`{new_hr_dec}`) cho **{insp_rank['full_name']}**!"
+                            st.rerun()
+
+                # 3 Sub-Tabs — INTERACTIVE AI INTERVIEW IS TAB 1 (DEFAULT ACTIVE, ZERO TAB HOPPING!)
+                t_iv, t_score, t_cv = st.tabs(
                     [
-                        "📄 1. Nội dung CV đầy đủ",
-                        "📊 2. Chi tiết điểm & Lý do AI chấm",
-                        "💬 3. Câu hỏi & Câu trả lời Phỏng vấn",
+                        "💬 1. Phòng Phỏng vấn AI (Xem câu hỏi • Nhập & Chấm trực tiếp)",
+                        "📊 2. Chi tiết Điểm CV, Rubric & Nhận xét AI",
+                        "📄 3. Nội dung CV đầy đủ & File PDF Gốc",
                     ]
                 )
 
+                # -------------------- TAB 1: INLINE INTERACTIVE AI INTERVIEW ROOM --------------------
+                with t_iv:
+                    run_tag = out["run_id"]
+                    if insp_iv and insp_iv.get("qa_transcript"):
+                        jg = insp_iv.get("question_quality_judge", {})
+                        qs_list = insp_iv.get("qa_transcript", [])
+                        n_qs_actual = len(qs_list)
+                        iv_tag, iv_short, iv_badge = get_interview_status_info(insp_iv)
+                        graded_cnt = sum(1 for q_it in qs_list if is_question_graded(q_it, iv_tag))
+
+                        st.markdown(
+                            f"**Trạng thái:** `{iv_badge}` &nbsp;|&nbsp; "
+                            f"**Tiến độ trả lời:** `{graded_cnt}/{n_qs_actual} câu` &nbsp;|&nbsp; "
+                            f"**Điểm PV:** `{insp_iv.get('interview_score', 0)}/100` &nbsp;|&nbsp; "
+                            f"**Chất lượng bộ câu hỏi (Judge):** `{jg.get('overall_score_5', 0)}/5.0`"
+                        )
+                        if jg.get("judge_comment_vi"):
+                            st.caption(f"Nhận xét bộ câu hỏi: {jg['judge_comment_vi']}")
+
+                        tb1, tb2, tb3 = st.columns(3)
+                        if tb1.button(
+                            f"🤖 AI Tự trả lời & chấm mẫu ({n_qs_actual} câu)",
+                            key=f"btn_auto_one_{run_tag}_{insp_id}",
+                            use_container_width=True,
+                            help="Mô phỏng câu trả lời bám sát CV của ứng viên và chấm điểm tự động trong 1 lượt",
+                        ):
+                            with st.spinner(f"Đang tự động trả lời & chấm {n_qs_actual} câu cho {insp_rank['full_name']}..."):
+                                st.session_state["wf_out"] = crew.auto_interview_all_candidates(
+                                    existing_run=out, target_cv_ids=[insp_id], overwrite_existing=True
+                                )
+                                clear_candidate_iv_ui_state(run_tag, insp_id)
+                                st.session_state["_iv_action_toast"] = f"🤖 Đã tạo câu trả lời mẫu & chấm điểm PV cho **{insp_rank['full_name']}**!"
+                            st.rerun()
+
+                        if tb2.button(
+                            f"🔄 Đổi bộ {num_questions} câu hỏi mới",
+                            key=f"btn_regen_q_{run_tag}_{insp_id}",
+                            use_container_width=True,
+                            help="Sinh lại bộ câu hỏi phỏng vấn mới theo số lượng câu hỏi hiện tại",
+                        ):
+                            with st.spinner(f"Đang sinh bộ {num_questions} câu hỏi mới..."):
+                                out["interviews"][insp_id] = crew.conduct_technical_interview(
+                                    insp_cv, insp_scr, cur_jd, num_questions=num_questions
+                                )
+                                out["ranking_output"] = crew.update_ranking_scores_fast(out)
+                                st.session_state["wf_out"] = mongo_state.save_pipeline_run(out)
+                                clear_candidate_iv_ui_state(run_tag, insp_id)
+                                st.session_state["_iv_action_toast"] = f"🔄 Đã sinh bộ {num_questions} câu hỏi mới cho **{insp_rank['full_name']}**!"
+                            st.rerun()
+
+                        if tb3.button(
+                            "🧹 Xóa câu trả lời (Nhập mới)",
+                            key=f"btn_clear_ans_{run_tag}_{insp_id}",
+                            use_container_width=True,
+                            disabled=(graded_cnt == 0),
+                            help="Giữ nguyên bộ câu hỏi hiện tại nhưng xóa các câu trả lời để nhập lại từ đầu",
+                        ):
+                            out["interviews"][insp_id] = crew.reset_candidate_interview_answers(insp_iv, insp_scr)
+                            out["ranking_output"] = crew.update_ranking_scores_fast(out)
+                            st.session_state["wf_out"] = mongo_state.save_pipeline_run(out)
+                            clear_candidate_iv_ui_state(run_tag, insp_id)
+                            st.session_state["_iv_action_toast"] = f"🧹 Đã xóa câu trả lời cũ của **{insp_rank['full_name']}** — sẵn sàng nhập mới!"
+                            st.rerun()
+
+                        iv_ui_mode = st.radio(
+                            "Hình thức trả lời & chấm phỏng vấn:",
+                            [
+                                "📝 Nhập & Chấm trực tiếp trên từng câu hỏi (Nhanh & Tiện nhất)",
+                                "💬 Hỏi – Đáp hội thoại từng câu (Chế độ Chat)",
+                            ],
+                            horizontal=True,
+                            key=f"iv_ui_mode_{run_tag}",
+                        )
+
+                        # -------- MODE A: DIRECT INLINE CARDS (TYPE & GRADE RIGHT UNDER EACH QUESTION!) --------
+                        if iv_ui_mode.startswith("📝"):
+                            typed_answers_map: Dict[str, str] = {}
+                            single_grade_qid: Optional[str] = None
+
+                            for idx_q, q in enumerate(qs_list, start=1):
+                                qid = q.get("q_id", f"Q{idx_q}")
+                                q_graded = is_question_graded(q, iv_tag)
+                                ans_key = f"ans_in_{run_tag}_{insp_id}_{qid}"
+
+                                # Apply pending programmatic fill before rendering widget
+                                pending_val = st.session_state.pop(f"_set_{ans_key}", None)
+                                if pending_val is not None:
+                                    st.session_state[ans_key] = pending_val
+                                elif ans_key not in st.session_state:
+                                    st.session_state[ans_key] = q.get("candidate_answer", "") if q_graded else ""
+
+                                with st.container(border=True):
+                                    qh1, qh2 = st.columns([3.8, 1.2])
+                                    qh1.markdown(
+                                        f"**Câu {idx_q}/{n_qs_actual} (`{qid}`) — {q.get('category', '')}** "
+                                        f"• Kỹ năng: `{q.get('target_competency', '')}`"
+                                    )
+                                    if q_graded:
+                                        sc_q = float(q.get("answer_score_100", 0))
+                                        sc_icon = "🟢" if sc_q >= 70 else ("🟡" if sc_q >= 50 else "🔴")
+                                        src_lbl = "PV thật" if iv_tag == "live_human" else "AI mẫu"
+                                        qh2.markdown(f"<div style='text-align:right'><b>{sc_icon} {sc_q}/100</b> <small>({src_lbl})</small></div>", unsafe_allow_html=True)
+                                    else:
+                                        qh2.markdown("<div style='text-align:right;color:#64748b;'>⏳ Chưa chấm</div>", unsafe_allow_html=True)
+
+                                    st.markdown(f"**❓ Câu hỏi:** {q.get('question', '')}")
+                                    if q.get("expected_good_signals"):
+                                        st.caption(f"🎯 Ý chính kỳ vọng: {q.get('expected_good_signals', '')}")
+
+                                    val_txt = st.text_area(
+                                        f"Câu trả lời cho {qid}:",
+                                        key=ans_key,
+                                        height=92,
+                                        placeholder="Nhập hoặc dán câu trả lời của ứng viên ngay tại đây...",
+                                        label_visibility="collapsed",
+                                    )
+                                    typed_answers_map[qid] = val_txt
+
+                                    act_c1, act_c2 = st.columns([1.45, 3.35], vertical_alignment="center")
+                                    if act_c1.button(
+                                        f"⚡ Chấm câu {idx_q}",
+                                        key=f"btn_grade_one_{run_tag}_{insp_id}_{qid}",
+                                        use_container_width=True,
+                                    ):
+                                        single_grade_qid = qid
+
+                                    if enable_qa_quick_fill:
+                                        with act_c2:
+                                            qa1, qa2 = st.columns(2)
+                                            if qa1.button("🎭 Điền trả lời sát CV", key=f"qsim_{run_tag}_{insp_id}_{qid}", use_container_width=True):
+                                                with st.spinner("Đang tạo câu trả lời sát CV..."):
+                                                    sim_a = crew.generate_simulated_candidate_answer(insp_cv, insp_scr, q, cur_jd)
+                                                st.session_state[f"_set_{ans_key}"] = sim_a
+                                                st.rerun()
+                                            if qa2.button("⚠️ Điền câu yếu", key=f"qweak_{run_tag}_{insp_id}_{qid}", use_container_width=True):
+                                                st.session_state[f"_set_{ans_key}"] = "Em mới tìm hiểu lý thuyết cơ bản, chưa trực tiếp triển khai trong dự án thực tế."
+                                                st.rerun()
+
+                                    if q_graded:
+                                        rb_q = q.get("answer_rubric") or {}
+                                        rb_str = (
+                                            f" — Chính xác `{rb_q.get('technical_accuracy_40', '-')}/40` • "
+                                            f"Chiều sâu `{rb_q.get('depth_and_metrics_30', '-')}/30` • "
+                                            f"Kiến trúc `{rb_q.get('architecture_clarity_30', '-')}/30`"
+                                            if rb_q
+                                            else ""
+                                        )
+                                        st.success(
+                                            f"**📝 Kết quả chấm (`{q.get('evaluation_source', '')}`): {q.get('answer_score_100', 0)}/100**{rb_str}\n\n"
+                                            + (f"- **Điểm tốt:** {q.get('strengths_vi', '')}\n" if q.get("strengths_vi") else "")
+                                            + (f"- **Cần bổ sung:** {q.get('improvements_vi', '')}\n" if q.get("improvements_vi") else "")
+                                            + f"- **Nhận xét:** {q.get('feedback_vi', '')}"
+                                        )
+
+                            # Handle single-question grade click
+                            if single_grade_qid is not None:
+                                if not (typed_answers_map.get(single_grade_qid) or "").strip():
+                                    st.warning(f"Vui lòng nhập nội dung trả lời cho `{single_grade_qid}` trước khi bấm chấm điểm.")
+                                else:
+                                    t_g1 = time.perf_counter()
+                                    with st.spinner(f"🧠 Đang chấm điểm `{single_grade_qid}` và cập nhật xếp hạng..."):
+                                        updated_iv = crew.grade_candidate_answers_batch(
+                                            cv=insp_cv,
+                                            screening_result=insp_scr,
+                                            analyzed_jd=cur_jd,
+                                            existing_iv=insp_iv,
+                                            answers_by_qid=typed_answers_map,
+                                            only_qids=[single_grade_qid],
+                                            force_regrade=True,
+                                        )
+                                        out["interviews"][insp_id] = updated_iv
+                                        out["ranking_output"] = crew.update_ranking_scores_fast(out)
+                                        st.session_state["wf_out"] = mongo_state.save_pipeline_run(out)
+                                        st.session_state.pop(f"chat_{run_tag}_{insp_id}", None)
+                                        st.session_state["_iv_action_toast"] = (
+                                            f"✅ Đã chấm `{single_grade_qid}` trong **{round(time.perf_counter() - t_g1, 2)}s** — "
+                                            f"Điểm PV hiện tại của **{insp_rank['full_name']}**: **{updated_iv['interview_score']}/100**!"
+                                        )
+                                    st.rerun()
+
+                            # Batch grade ALL filled answers in parallel
+                            non_empty_cnt = sum(1 for v in typed_answers_map.values() if (v or "").strip())
+                            if st.button(
+                                f"🚀 Chấm TẤT CẢ câu đã nhập ({non_empty_cnt}/{n_qs_actual} câu) & Cập nhật Bảng Xếp hạng",
+                                type="primary",
+                                use_container_width=True,
+                                key=f"btn_grade_all_{run_tag}_{insp_id}",
+                            ):
+                                if non_empty_cnt == 0:
+                                    st.warning("Chưa có câu trả lời nào được nhập. Hãy gõ câu trả lời vào ít nhất 1 ô phía trên!")
+                                else:
+                                    t_ga = time.perf_counter()
+                                    with st.spinner(f"🧠 Đang chấm song song {non_empty_cnt} câu trả lời & cập nhật Bảng Xếp hạng..."):
+                                        updated_iv = crew.grade_candidate_answers_batch(
+                                            cv=insp_cv,
+                                            screening_result=insp_scr,
+                                            analyzed_jd=cur_jd,
+                                            existing_iv=insp_iv,
+                                            answers_by_qid=typed_answers_map,
+                                            only_qids=None,
+                                            force_regrade=True,
+                                        )
+                                        out["interviews"][insp_id] = updated_iv
+                                        out["ranking_output"] = crew.rank_and_audit_candidates(
+                                            cur_jd,
+                                            out["parallel_screening"]["results"],
+                                            out["interviews"],
+                                            hr_overrides=out.get("hr_overrides"),
+                                            skip_llm_synthesis=True,
+                                        )
+                                        st.session_state["wf_out"] = mongo_state.save_pipeline_run(out)
+                                        st.session_state.pop(f"chat_{run_tag}_{insp_id}", None)
+                                        try:
+                                            export_research_and_db_files(verified_reports, mongo_state)
+                                        except Exception:
+                                            pass
+                                        st.session_state["_iv_action_toast"] = (
+                                            f"🎉 Đã chấm xong **{non_empty_cnt}/{n_qs_actual}** câu trong **{round(time.perf_counter() - t_ga, 2)}s** — "
+                                            f"Điểm PV của **{insp_rank['full_name']}**: **{updated_iv['interview_score']}/100**!"
+                                        )
+                                    st.rerun()
+
+                        # -------- MODE B: CONVERSATIONAL TURN-BY-TURN CHAT (INLINE, ZERO PAGE SWITCH!) --------
+                        else:
+                            chat_key = f"chat_{run_tag}_{insp_id}"
+                            if chat_key not in st.session_state:
+                                init_msgs, init_ans, init_evals, init_step = build_chat_messages_from_iv_doc(
+                                    cand_name=insp_cv.get("full_name", insp_id),
+                                    analyzed_jd=cur_jd,
+                                    scr_res=insp_scr,
+                                    iv_doc=insp_iv,
+                                    cv_w=cv_weight,
+                                    iv_w=interview_weight,
+                                )
+                                st.session_state[chat_key] = {
+                                    "step": init_step,
+                                    "analyzed_jd": cur_jd,
+                                    "scr_res": insp_scr,
+                                    "iv_doc": insp_iv,
+                                    "qs": qs_list,
+                                    "answers": init_ans,
+                                    "evals": init_evals,
+                                    "messages": init_msgs,
+                                }
+
+                            cs = st.session_state[chat_key]
+                            qs_chat = cs["qs"]
+                            total_q = max(1, len(qs_chat))
+
+                            with st.container(border=True):
+                                for m in cs["messages"]:
+                                    with st.chat_message(m["role"], avatar="🤖" if m["role"] == "assistant" else "🧑‍💻"):
+                                        st.markdown(m["content"])
+
+                                if cs["step"] < len(qs_chat):
+                                    quick_ans = None
+                                    if enable_qa_quick_fill:
+                                        with st.popover("⋯ Điền mẫu nhanh (QA)"):
+                                            if st.button("🎭 Mô phỏng theo CV", key=f"sim_{chat_key}_{cs['step']}", use_container_width=True):
+                                                with st.spinner("Đang tạo câu trả lời sát CV..."):
+                                                    quick_ans = crew.generate_simulated_candidate_answer(
+                                                        insp_cv, cs["scr_res"], qs_chat[cs["step"]], cs["analyzed_jd"]
+                                                    )
+                                            if st.button("⚠️ Câu trả lời yếu / ngắn", key=f"weak_{chat_key}_{cs['step']}", use_container_width=True):
+                                                quick_ans = "Em chỉ mới nghe tên công nghệ này, chưa từng làm thực tế nên không rõ cách xử lý."
+
+                                    typed = st.chat_input(
+                                        f"Nhập câu trả lời cho Câu {cs['step'] + 1}/{total_q} và nhấn Enter...",
+                                        key=f"inline_chat_in_{chat_key}_{cs['step']}",
+                                    )
+                                    ans = typed or quick_ans
+
+                                    if ans:
+                                        idx = cs["step"]
+                                        cs["messages"].append({"role": "user", "content": ans})
+                                        cs["answers"].append(ans)
+
+                                        with st.chat_message("user", avatar="🧑‍💻"):
+                                            st.markdown(ans)
+
+                                        t_grade = time.perf_counter()
+                                        with st.spinner(f"🧠 Đang chấm sâu câu {idx + 1}/{total_q}..."):
+                                            ev = crew.evaluate_interview_answer(qs_chat[idx], ans, cs["analyzed_jd"], cs["scr_res"])
+                                        grade_sec = round(time.perf_counter() - t_grade, 2)
+                                        cs["evals"].append(ev)
+                                        cs["step"] += 1
+
+                                        rb = ev["rubric"]
+                                        eval_txt = (
+                                            f"📝 **Chấm câu {idx + 1}/{total_q} (`{ev['evaluation_source']}` — {grade_sec}s):** **{ev['score_0_100']}/100**\n"
+                                            f"- Chính xác `{rb['technical_accuracy_40']}/40` • Chiều sâu `{rb['depth_and_metrics_30']}/30` • Kiến trúc `{rb['architecture_clarity_30']}/30`\n"
+                                            f"- **Điểm tốt:** {ev['strengths_vi']}\n"
+                                            f"- **Cần bổ sung:** {ev['improvements_vi']}\n"
+                                            f"- **Nhận xét:** {ev['feedback_vi']}"
+                                        )
+
+                                        est_sc = round(0.88 * float(cs["scr_res"].get("screening_score", 50.0)), 2)
+                                        updated_qa = []
+                                        for i, q_orig in enumerate(qs_chat):
+                                            qid_i = q_orig.get("q_id", f"Q{i + 1}")
+                                            if i < len(cs["evals"]):
+                                                e_i = cs["evals"][i]
+                                                # Sync inline card box as well!
+                                                st.session_state[f"_set_ans_in_{run_tag}_{insp_id}_{qid_i}"] = cs["answers"][i]
+                                                updated_qa.append(
+                                                    {
+                                                        **q_orig,
+                                                        "candidate_answer": cs["answers"][i],
+                                                        "answer_score_100": e_i["score_0_100"],
+                                                        "answer_rubric": e_i["rubric"],
+                                                        "strengths_vi": e_i["strengths_vi"],
+                                                        "improvements_vi": e_i["improvements_vi"],
+                                                        "feedback_vi": e_i["feedback_vi"],
+                                                        "evaluation_source": e_i["evaluation_source"],
+                                                    }
+                                                )
+                                            else:
+                                                updated_qa.append(
+                                                    {
+                                                        **q_orig,
+                                                        "candidate_answer": "",
+                                                        "answer_score_100": est_sc,
+                                                        "answer_rubric": None,
+                                                        "evaluation_source": "Chưa PV (Ước lượng sơ bộ)",
+                                                    }
+                                                )
+
+                                        avg_now = round(sum(e["score_0_100"] for e in cs["evals"]) / len(cs["evals"]), 2)
+                                        updated_iv = {
+                                            **cs["iv_doc"],
+                                            "num_questions": len(updated_qa),
+                                            "graded_count": len(cs["evals"]),
+                                            "interactive_completed": True,
+                                            "auto_interview_completed": False,
+                                            "interview_mode_label": f"Phỏng vấn trực tiếp ({len(cs['evals'])}/{len(updated_qa)} câu)",
+                                            "interview_source_tag": "live_human",
+                                            "interview_score": avg_now,
+                                            "qa_transcript": updated_qa,
+                                        }
+                                        out["interviews"][insp_id] = updated_iv
+                                        if cs["step"] < len(qs_chat):
+                                            out["ranking_output"] = crew.update_ranking_scores_fast(out)
+                                        else:
+                                            out["ranking_output"] = crew.rank_and_audit_candidates(
+                                                cs["analyzed_jd"],
+                                                out["parallel_screening"]["results"],
+                                                out["interviews"],
+                                                hr_overrides=out.get("hr_overrides"),
+                                                skip_llm_synthesis=True,
+                                            )
+                                        st.session_state["wf_out"] = mongo_state.save_pipeline_run(out)
+                                        if cs["step"] >= len(qs_chat):
+                                            try:
+                                                export_research_and_db_files(verified_reports, mongo_state)
+                                            except Exception:
+                                                pass
+
+                                        if cs["step"] < len(qs_chat):
+                                            nxt = qs_chat[cs["step"]]
+                                            reply = (
+                                                f"{eval_txt}\n\n---\n"
+                                                f"**Câu {cs['step'] + 1}/{total_q} ({nxt['category']} — `{nxt['target_competency']}`):**\n{nxt['question']}"
+                                            )
+                                        else:
+                                            comp = round(cv_weight * cs["scr_res"]["screening_score"] + interview_weight * avg_now, 2)
+                                            reply = (
+                                                f"{eval_txt}\n\n---\n🎉 **HOÀN TẤT BUỔI PHỎNG VẤN!**\n"
+                                                f"- **Điểm CV:** `{cs['scr_res']['screening_score']}/100` | "
+                                                f"**Điểm PV thật ({total_q} câu):** `{avg_now}/100` | "
+                                                f"**Điểm Tổng (`{cv_pct}/{iv_pct}`):** **`{comp}/100`**\n"
+                                                f"- ✅ Đã cập nhật trực tiếp vào Bảng Xếp hạng phía trên."
+                                            )
+
+                                        cs["messages"].append({"role": "assistant", "content": reply})
+                                        st.rerun()
+                                else:
+                                    avg_iv = round(sum(e["score_0_100"] for e in cs["evals"]) / max(len(cs["evals"]), 1), 2)
+                                    st.success(f"Đã hoàn tất phỏng vấn **{insp_rank['full_name']}** ({total_q} câu) — Điểm TB: **{avg_iv}/100**.")
+
+                    else:
+                        st.info("Ứng viên này hiện chưa có bộ câu hỏi phỏng vấn (ví dụ: không thuộc diện sinh câu hỏi tự động ở lượt chạy đầu). Bạn có thể tạo ngay bên dưới:")
+                        g1, g2 = st.columns(2)
+                        if g1.button(
+                            f"✨ Sinh {run_num_q} câu hỏi PV (để tự nhập câu trả lời)",
+                            key=f"btn_gen_{insp_id}",
+                            type="primary",
+                            use_container_width=True,
+                        ):
+                            with st.spinner(f"Đang sinh bộ {run_num_q} câu hỏi cá nhân hóa theo CV..."):
+                                out["interviews"][insp_id] = crew.conduct_technical_interview(
+                                    insp_cv, insp_scr, cur_jd, num_questions=run_num_q
+                                )
+                                out["ranking_output"] = crew.update_ranking_scores_fast(out)
+                                st.session_state["wf_out"] = mongo_state.save_pipeline_run(out)
+                                clear_candidate_iv_ui_state(run_tag, insp_id)
+                            st.rerun()
+                        if g2.button(
+                            f"🤖 Tự động sinh câu hỏi + trả lời mẫu & chấm điểm (1-Shot)",
+                            key=f"btn_uni_{insp_id}",
+                            use_container_width=True,
+                        ):
+                            with st.spinner("Đang chạy 1-Shot tự động PV & chấm điểm..."):
+                                out["interviews"][insp_id] = crew.conduct_unified_auto_interview(
+                                    insp_cv, insp_scr, cur_jd, num_questions=run_num_q
+                                )
+                                out["ranking_output"] = crew.update_ranking_scores_fast(out)
+                                st.session_state["wf_out"] = mongo_state.save_pipeline_run(out)
+                                clear_candidate_iv_ui_state(run_tag, insp_id)
+                            st.rerun()
+
+                # -------------------- TAB 2: DETAILED CV SCORE & RUBRIC --------------------
+                with t_score:
+                    tm_det = insp_scr.get("transfer_ml_details", {})
+                    rb = insp_scr.get("rubric_breakdown", {})
+                    s_llm_pct = int(round(float(insp_scr.get("llm_weight", llm_weight)) * 100))
+                    s_tm_pct = int(round(float(insp_scr.get("transfer_weight", transfer_weight)) * 100))
+
+                    s1, s2, s3, s4 = st.columns(4)
+                    s1.metric(
+                        f"Transfer ML MiniLM ({s_tm_pct}%)",
+                        f"{_fmt(insp_scr.get('transfer_ml_score'))}/100",
+                        f"prob={tm_det.get('transfer_prob', '—')} | cos={tm_det.get('cosine_similarity', '—')}",
+                    )
+                    s2.metric(
+                        f"Qwen2.5-72B LLM ({s_llm_pct}%)",
+                        f"{_fmt(insp_scr.get('llm_score'))}/100",
+                        "Live LLM" if insp_scr.get("used_live_llm") else "Fallback",
+                    )
+                    s3.metric(
+                        "Điểm CV Kết hợp",
+                        f"{insp_scr.get('screening_score', 0)}/100",
+                        "✅ ĐẠT" if insp_scr.get("passed_screening") else "❌ TRƯỢT",
+                    )
+                    s4.metric(
+                        "Khuyến nghị Ranker",
+                        insp_rank.get("ranker_tier", "-"),
+                        f"Tổng: {insp_rank['final_composite_score']}/100",
+                    )
+
+                    if insp_scr.get("passed_screening"):
+                        st.success(f"**Kết luận vòng CV:** {insp_scr.get('pass_fail_reason_vi', '')}")
+                    else:
+                        st.error(f"**Kết luận vòng CV:** {insp_scr.get('pass_fail_reason_vi', '')}")
+                    st.caption(f"Công thức ghép: `{insp_scr.get('fusion_formula', '')}`")
+
+                    df_rb = pd.DataFrame(
+                        [
+                            {"Tiêu chí Rubric": "Hard Skills (Kỹ năng kỹ thuật)", "Điểm": rb.get("hard_skills_40", 0), "Tối đa": 40},
+                            {"Tiêu chí Rubric": "Experience (Kinh nghiệm thực tế)", "Điểm": rb.get("experience_30", 0), "Tối đa": 30},
+                            {"Tiêu chí Rubric": "Projects (Dự án & Tác động)", "Điểm": rb.get("projects_20", 0), "Tối đa": 20},
+                            {"Tiêu chí Rubric": "Policy & Culture Fit (Quy chuẩn)", "Điểm": rb.get("policy_culture_fit_10", 0), "Tối đa": 10},
+                        ]
+                    )
+                    st.dataframe(df_rb, use_container_width=True, hide_index=True)
+
+                    st.markdown("**💬 Nhận xét chi tiết của AI:**")
+                    st.info(insp_scr.get("rationale", ""))
+                    st.markdown(f"**🏆 Đề xuất của `Ranker_Agent`:** {insp_rank.get('ranker_justification_vi', '')}")
+
+                    c_ok, c_gap = st.columns(2)
+                    with c_ok:
+                        st.markdown("**✅ Điểm mạnh nổi bật:**")
+                        for x in insp_scr.get("strengths_vi", []):
+                            st.markdown(f"- {x}")
+                    with c_gap:
+                        st.markdown("**⚠️ Rủi ro / Khoảng trống kỹ năng:**")
+                        for x in insp_scr.get("risks_or_gaps_vi", []):
+                            st.markdown(f"- {x}")
+
+                    with st.expander("🧾 Xem JSON Pydantic gốc", expanded=False):
+                        st.json({"CVScreeningLLMOutput": insp_scr.get("pydantic_json"), "RankingSynthesis": rank_out.get("pydantic_json")})
+
+                # -------------------- TAB 3: FULL CV TEXT & ORIGINAL PDF --------------------
                 with t_cv:
                     view_mode = st.radio(
                         "Chế độ xem hồ sơ:",
@@ -2048,487 +2707,8 @@ def main() -> None:
                         )
                         st.text_area("full_cv_viewer", value=full_text, height=400, label_visibility="collapsed")
 
-                with t_score:
-                    tm_det = insp_scr.get("transfer_ml_details", {})
-                    rb = insp_scr.get("rubric_breakdown", {})
-                    s_llm_pct = int(round(float(insp_scr.get("llm_weight", llm_weight)) * 100))
-                    s_tm_pct = int(round(float(insp_scr.get("transfer_weight", transfer_weight)) * 100))
-
-                    s1, s2, s3, s4 = st.columns(4)
-                    s1.metric(
-                        f"Transfer ML MiniLM ({s_tm_pct}%)",
-                        f"{_fmt(insp_scr.get('transfer_ml_score'))}/100",
-                        f"prob={tm_det.get('transfer_prob', '—')} | cos={tm_det.get('cosine_similarity', '—')}",
-                    )
-                    s2.metric(
-                        f"Qwen2.5-72B LLM ({s_llm_pct}%)",
-                        f"{_fmt(insp_scr.get('llm_score'))}/100",
-                        "Live LLM" if insp_scr.get("used_live_llm") else "Fallback",
-                    )
-                    s3.metric(
-                        "Điểm CV Kết hợp",
-                        f"{insp_scr.get('screening_score', 0)}/100",
-                        "✅ ĐẠT" if insp_scr.get("passed_screening") else "❌ TRƯỢT",
-                    )
-                    s4.metric(
-                        "Khuyến nghị Ranker",
-                        insp_rank.get("ranker_tier", "-"),
-                        f"Tổng: {insp_rank['final_composite_score']}/100",
-                    )
-
-                    if insp_scr.get("passed_screening"):
-                        st.success(f"**Kết luận vòng CV:** {insp_scr.get('pass_fail_reason_vi', '')}")
-                    else:
-                        st.error(f"**Kết luận vòng CV:** {insp_scr.get('pass_fail_reason_vi', '')}")
-                    st.caption(f"Công thức ghép: `{insp_scr.get('fusion_formula', '')}`")
-
-                    df_rb = pd.DataFrame(
-                        [
-                            {"Tiêu chí Rubric": "Hard Skills (Kỹ năng kỹ thuật)", "Điểm": rb.get("hard_skills_40", 0), "Tối đa": 40},
-                            {"Tiêu chí Rubric": "Experience (Kinh nghiệm thực tế)", "Điểm": rb.get("experience_30", 0), "Tối đa": 30},
-                            {"Tiêu chí Rubric": "Projects (Dự án & Tác động)", "Điểm": rb.get("projects_20", 0), "Tối đa": 20},
-                            {"Tiêu chí Rubric": "Policy & Culture Fit (Quy chuẩn)", "Điểm": rb.get("policy_culture_fit_10", 0), "Tối đa": 10},
-                        ]
-                    )
-                    st.dataframe(df_rb, use_container_width=True, hide_index=True)
-
-                    st.markdown("**💬 Nhận xét của AI:**")
-                    st.info(insp_scr.get("rationale", ""))
-                    st.markdown(f"**🏆 Đề xuất của `Ranker_Agent`:** {insp_rank.get('ranker_justification_vi', '')}")
-
-                    c_ok, c_gap = st.columns(2)
-                    with c_ok:
-                        st.markdown("**✅ Điểm mạnh & Kỹ năng khớp:**")
-                        for x in insp_scr.get("strengths_vi", []):
-                            st.markdown(f"- {x}")
-                        st.markdown(
-                            "".join(f'<span class="pill-ok">{s}</span>' for s in insp_scr.get("matched_must_have", [])) or "<i>Không có</i>",
-                            unsafe_allow_html=True,
-                        )
-                    with c_gap:
-                        st.markdown("**⚠️ Khoảng trống kỹ năng (Gap):**")
-                        for x in insp_scr.get("risks_or_gaps_vi", []):
-                            st.markdown(f"- {x}")
-                        st.markdown(
-                            "".join(f'<span class="pill-gap">{s}</span>' for s in insp_scr.get("missing_must_have", [])) or "<i>Đầy đủ</i>",
-                            unsafe_allow_html=True,
-                        )
-
-                    st.divider()
-                    with st.container(border=True):
-                        st.markdown("#### 🧑‍💼 Phê duyệt & Ghi chú của HR (Human-in-the-Loop)")
-                        cur_hr = hr_overrides.get(insp_id, {})
-                        hr_choices = ["Theo AI", "Duyệt ĐẠT thủ công", "Loại thủ công"]
-                        cur_dec = cur_hr.get("decision", "Theo AI")
-                        dec_idx = hr_choices.index(cur_dec) if cur_dec in hr_choices else 0
-                        hc1, hc2 = st.columns([1.2, 2.0])
-                        new_hr_dec = hc1.selectbox("Quyết định của HR:", hr_choices, index=dec_idx, key=f"hr_dec_{out['run_id']}_{insp_id}")
-                        new_hr_note = hc2.text_area(
-                            "Ghi chú đánh giá của HR:",
-                            value=cur_hr.get("note", ""),
-                            height=75,
-                            placeholder="VD: Ứng viên có tư duy tốt, phù hợp văn hóa team...",
-                            key=f"hr_note_{out['run_id']}_{insp_id}",
-                        )
-                        if st.button("💾 Lưu quyết định HR", type="primary", key=f"save_hr_{out['run_id']}_{insp_id}"):
-                            ov_map = dict(out.get("hr_overrides", {}))
-                            ov_map[insp_id] = {"decision": new_hr_dec, "note": new_hr_note.strip()}
-                            out["hr_overrides"] = ov_map
-                            for r_item in out.get("ranking_output", {}).get("ranked_candidates", []):
-                                if r_item["cv_id"] == insp_id:
-                                    r_item["hr_decision"] = new_hr_dec
-                                    r_item["hr_note"] = new_hr_note.strip()
-                            st.session_state["wf_out"] = mongo_state.save_pipeline_run(out)
-                            st.success("Đã lưu quyết định & ghi chú HR!")
-                            st.rerun()
-
-                    with st.expander("🧾 Xem JSON Pydantic gốc", expanded=False):
-                        st.json({"CVScreeningLLMOutput": insp_scr.get("pydantic_json"), "RankingSynthesis": rank_out.get("pydantic_json")})
-
-                with t_iv:
-                    if insp_iv:
-                        jg = insp_iv.get("question_quality_judge", {})
-                        qs_list = insp_iv.get("qa_transcript", [])
-                        n_qs_actual = len(qs_list)
-                        iv_tag, iv_short, iv_badge = get_interview_status_info(insp_iv)
-                        has_graded_answers = iv_tag in ("live_human", "auto_ai")
-
-                        st.markdown(
-                            f"**Trạng thái phỏng vấn:** `{iv_badge}` ({insp_iv.get('interview_mode_label', iv_short)}) &nbsp;|&nbsp; "
-                            f"**Số câu hỏi:** `{n_qs_actual}` &nbsp;|&nbsp; "
-                            f"**Điểm PV:** `{insp_iv.get('interview_score', 0)}/100` &nbsp;|&nbsp; "
-                            f"**Chất lượng câu hỏi (Judge):** `{jg.get('overall_score_5', 0)}/5.0`"
-                        )
-                        if jg.get("judge_comment_vi"):
-                            st.caption(f"Nhận xét Quality Judge: {jg['judge_comment_vi']}")
-
-                        if not has_graded_answers:
-                            if st.button(
-                                f"🤖 Tự động trả lời & chấm PV ({n_qs_actual} câu — 1 lượt) cho {insp_rank['full_name']}",
-                                key=f"btn_auto_one_{insp_id}",
-                            ):
-                                with st.spinner("Đang tự động trả lời & chấm 1 lượt..."):
-                                    st.session_state["wf_out"] = crew.auto_interview_all_candidates(
-                                        existing_run=out, target_cv_ids=[insp_id], overwrite_existing=True
-                                    )
-                                st.rerun()
-
-                        for q in qs_list:
-                            with st.container(border=True):
-                                st.markdown(f"**{q['q_id']}/{n_qs_actual} — {q.get('category', '')}** (`{q.get('target_competency', '')}`)")
-                                st.write(q.get("question", ""))
-                                if has_graded_answers:
-                                    ans_role_lbl = (
-                                        "🧑‍💻 Câu trả lời thực tế của ứng viên:"
-                                        if iv_tag == "live_human"
-                                        else "🤖 Câu trả lời mô phỏng theo CV (Auto-Simulated):"
-                                    )
-                                    st.markdown(f"**{ans_role_lbl}**\n> {q.get('candidate_answer', '')}")
-                                    rb_q = q.get("answer_rubric") or {}
-                                    rb_str = (
-                                        f" (Chính xác `{rb_q.get('technical_accuracy_40', '-')}/40` • "
-                                        f"Chiều sâu `{rb_q.get('depth_and_metrics_30', '-')}/30` • "
-                                        f"Kiến trúc `{rb_q.get('architecture_clarity_30', '-')}/30`)"
-                                        if rb_q
-                                        else ""
-                                    )
-                                    st.success(
-                                        f"**🤖 AI Chấm điểm (`{q.get('evaluation_source', '')}`): {q.get('answer_score_100', 0)}/100**{rb_str}\n\n"
-                                        f"- **Nhận xét:** {q.get('feedback_vi', '')}\n"
-                                        + (f"- **Điểm tốt:** {q.get('strengths_vi', '')}\n" if q.get("strengths_vi") else "")
-                                        + (f"- **Cần bổ sung:** {q.get('improvements_vi', '')}" if q.get("improvements_vi") else "")
-                                    )
-                                else:
-                                    st.caption(f"🎯 Tín hiệu câu trả lời tốt: {q.get('expected_good_signals', '')}")
-                    else:
-                        st.info("Ứng viên này chưa được sinh bộ câu hỏi phỏng vấn.")
-                        g1, g2 = st.columns(2)
-                        if g1.button(f"✨ Sinh {run_num_q} câu hỏi PV cho {insp_rank['full_name']}", key=f"btn_gen_{insp_id}", use_container_width=True):
-                            with st.spinner(f"Đang sinh bộ {run_num_q} câu hỏi..."):
-                                out["interviews"][insp_id] = crew.conduct_technical_interview(
-                                    insp_cv, insp_scr, cur_jd, num_questions=run_num_q
-                                )
-                                out["ranking_output"] = crew.update_ranking_scores_fast(out)
-                                st.session_state["wf_out"] = mongo_state.save_pipeline_run(out)
-                            st.rerun()
-                        if g2.button(f"🤖 Tự động PV & chấm (1-Shot) cho {insp_rank['full_name']}", key=f"btn_uni_{insp_id}", use_container_width=True):
-                            with st.spinner("Đang chạy 1-Shot tự động PV & chấm điểm..."):
-                                out["interviews"][insp_id] = crew.conduct_unified_auto_interview(
-                                    insp_cv, insp_scr, cur_jd, num_questions=run_num_q
-                                )
-                                out["ranking_output"] = crew.update_ranking_scores_fast(out)
-                                st.session_state["wf_out"] = mongo_state.save_pipeline_run(out)
-                            st.rerun()
-
     # =========================================================================
-    # PAGE 2: INTERACTIVE AI TECHNICAL INTERVIEW ROOM (CLEAN ENTERPRISE UX)
-    # =========================================================================
-    elif page == "💬 Phòng Phỏng vấn AI":
-        st.markdown(
-            """
-            <div class="hero-box">
-                <h2>💬 Phòng Phỏng vấn Kỹ thuật Tương tác</h2>
-                <p>Ứng viên trả lời trực tiếp từng câu hỏi chuyên môn — <b>Qwen2.5-72B</b> phản biện & chấm rubric 3 tiêu chí tức thì và đồng bộ ngay về Bảng Xếp hạng ở <b>Trang 1</b>.</p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        render_offline_warning(use_live_llm, api_key)
-
-        if st.session_state.get("active_job") is not None:
-            render_live_mission_control(verified_reports, mongo_state)
-
-        # Session Switcher
-        all_runs_p2 = mongo_state.list_pipeline_runs(limit=50)
-        active_run = st.session_state.get("wf_out")
-        if all_runs_p2:
-            p2_run_map: Dict[str, str] = {}
-            p2_labels: List[str] = []
-            default_p2_idx = 0
-            active_rid = active_run.get("run_id") if active_run else None
-            for idx_r, r in enumerate(all_runs_p2):
-                n_c = r.get("ranking_output", {}).get("total_candidates", len(r.get("candidate_pool", [])))
-                ts = str(r.get("updated_at") or r.get("created_at") or "")[:16].replace("T", " ")
-                lbl = f"📂 {r['run_id']} | {r.get('jd_title', 'JD')} | {n_c} CV | {ts}"
-                p2_run_map[lbl] = r["run_id"]
-                p2_labels.append(lbl)
-                if active_rid and r["run_id"] == active_rid:
-                    default_p2_idx = idx_r
-
-            sw1, sw2 = st.columns([3.8, 1.0])
-            picked_p2_run = sw1.selectbox(
-                "Chuyển đổi phiên nhanh (Session Switcher):",
-                p2_labels,
-                index=default_p2_idx,
-                key="p2_session_switcher",
-            )
-            if sw2.button("📥 Chuyển phiên", use_container_width=True, key="p2_btn_switch_run"):
-                doc = mongo_state.get_pipeline_run(p2_run_map[picked_p2_run])
-                if doc:
-                    st.session_state["wf_out"] = doc
-                    st.session_state["wf_jd"] = doc.get("jd_analysis", {})
-                    st.session_state["wf_pool"] = doc.get("candidate_pool", [])
-                    st.rerun()
-
-        active_run = st.session_state.get("wf_out")
-        if not active_run:
-            st.info("💡 Hãy chọn một phiên đã lưu ở thanh **Chuyển đổi phiên nhanh** phía trên hoặc chạy 1 đợt tuyển dụng mới ở **Trang 1** để bắt đầu phỏng vấn.")
-            return
-
-        cur_jd = active_run.get("jd_analysis", {})
-        cur_pool = active_run.get("candidate_pool", [])
-        scr_lookup = {r["cv_id"]: r for r in active_run.get("parallel_screening", {}).get("results", [])}
-        iv_lookup = active_run.get("interviews", {})
-        run_num_q = int(active_run.get("num_questions", num_questions))
-
-        st.caption(
-            f"Phiên `{active_run['run_id']}` — Vị trí: **{cur_jd.get('title', '')}** • "
-            f"Số câu hỏi: `{run_num_q}` • Trọng số Tổng: `{cv_pct}% CV / {iv_pct}% PV`"
-        )
-
-        # Auto-interview ALL button inside Page 2 (non-blocking 1-Shot Parallel Job)
-        job_running_p2 = st.session_state.get("active_job") is not None
-        p2a1, p2a2 = st.columns([2.3, 1.5])
-        overwrite_p2 = p2a2.checkbox("Chấm lại cả ứng viên đã có điểm PV", value=False, key="p2_overwrite_iv")
-        if p2a1.button(
-            "🤖 Tự động tạo câu trả lời & chấm PV cho tất cả ứng viên (1-lượt siêu tốc)",
-            use_container_width=True,
-            key="p2_btn_auto_iv",
-            disabled=job_running_p2,
-        ):
-            job = BackgroundPipelineJob(
-                job_type="auto_interview",
-                title=f"Tự động PV 1-Shot ({len(cur_pool)} ứng viên)",
-                total_cvs=len(cur_pool),
-                candidate_pool=cur_pool,
-                initial_screenings=scr_lookup,
-                initial_interviews=iv_lookup,
-                initial_jd_analysis=cur_jd,
-            )
-            job.start(
-                crew.auto_interview_all_candidates,
-                existing_run=active_run,
-                overwrite_existing=overwrite_p2,
-            )
-            st.session_state["active_job"] = job
-            st.rerun()
-
-        # Candidate Filter
-        cand_filter = st.radio(
-            "Lọc ứng viên trong phòng phỏng vấn:",
-            ["Tất cả ứng viên", "Chỉ ứng viên ĐẠT CV", "Chỉ ứng viên chưa PV"],
-            horizontal=True,
-            key="p2_cand_filter",
-        )
-
-        filtered_pool: List[Dict[str, Any]] = []
-        for c in cur_pool:
-            cid = c["cv_id"]
-            scr_c = scr_lookup.get(cid, {})
-            iv_tag_c, _, _ = get_interview_status_info(iv_lookup.get(cid))
-            if cand_filter == "Chỉ ứng viên ĐẠT CV" and not scr_c.get("passed_screening", False):
-                continue
-            if cand_filter == "Chỉ ứng viên chưa PV" and iv_tag_c != "unanswered":
-                continue
-            filtered_pool.append(c)
-
-        if not filtered_pool:
-            st.warning("Không có ứng viên nào khớp bộ lọc hiện tại. Đổi bộ lọc sang `Tất cả ứng viên`.")
-            return
-
-        cand_map: Dict[str, Dict[str, Any]] = {}
-        for c in filtered_pool:
-            cid = c["cv_id"]
-            _, _, iv_badge_c = get_interview_status_info(iv_lookup.get(cid))
-            scr_c = scr_lookup.get(cid, {})
-            cv_sc_str = f" | CV: {scr_c['screening_score']}đ" if "screening_score" in scr_c else ""
-            cand_map[f"{cid} — {c['full_name']} ({c.get('experience_years', 0)} năm KN{cv_sc_str}) [{iv_badge_c}]"] = c
-
-        sc1, sc2 = st.columns([3.2, 1.1])
-        chosen_cand = cand_map[sc1.selectbox("Chọn ứng viên vào phòng phỏng vấn:", list(cand_map.keys()))]
-        run_tag = active_run["run_id"]
-        chat_key = f"chat_{run_tag}_{chosen_cand['cv_id']}"
-
-        if sc2.button("🔄 Phỏng vấn lại từ đầu", use_container_width=True, key=f"reset_{chat_key}"):
-            s_res = scr_lookup[chosen_cand["cv_id"]]
-            iv_d = iv_lookup.get(chosen_cand["cv_id"]) or crew.conduct_technical_interview(
-                chosen_cand, s_res, cur_jd, num_questions=run_num_q
-            )
-            qs_fresh = iv_d.get("qa_transcript", [])
-            n_qf = len(qs_fresh)
-            st.session_state[chat_key] = {
-                "step": 0,
-                "analyzed_jd": cur_jd,
-                "scr_res": s_res,
-                "iv_doc": iv_d,
-                "qs": qs_fresh,
-                "answers": [],
-                "evals": [],
-                "messages": [
-                    {
-                        "role": "assistant",
-                        "content": (
-                            f"Xin chào **{chosen_cand['full_name']}**! Tôi là **Technical Interviewer Agent** cho vị trí **{cur_jd.get('title', '')}**.\n\n"
-                            f"Buổi phỏng vấn mới gồm **{n_qf} câu hỏi kỹ thuật** cá nhân hóa theo CV của bạn. Bắt đầu nhé!\n\n"
-                            f"**Câu 1/{n_qf} ({qs_fresh[0]['category']} — `{qs_fresh[0]['target_competency']}`):**\n{qs_fresh[0]['question']}"
-                        ),
-                    }
-                ],
-            }
-            st.rerun()
-
-        if chat_key not in st.session_state:
-            with st.spinner(f"🤖 Đang chuẩn bị bộ {run_num_q} câu hỏi cá nhân hóa..."):
-                scr_res = scr_lookup.get(chosen_cand["cv_id"]) or crew._screen_single_cv(
-                    chosen_cand, cur_jd, crew.cv_screener_agents[0], "SECTION 3"
-                )
-                iv_doc = iv_lookup.get(chosen_cand["cv_id"]) or crew.conduct_technical_interview(
-                    chosen_cand, scr_res, cur_jd, num_questions=run_num_q
-                )
-                qs = iv_doc.get("qa_transcript", [])
-
-            init_msgs, init_ans, init_evals, init_step = build_chat_messages_from_iv_doc(
-                cand_name=chosen_cand["full_name"],
-                analyzed_jd=cur_jd,
-                scr_res=scr_res,
-                iv_doc=iv_doc,
-                cv_w=cv_weight,
-                iv_w=interview_weight,
-            )
-            st.session_state[chat_key] = {
-                "step": init_step,
-                "analyzed_jd": cur_jd,
-                "scr_res": scr_res,
-                "iv_doc": iv_doc,
-                "qs": qs,
-                "answers": init_ans,
-                "evals": init_evals,
-                "messages": init_msgs,
-            }
-
-        cs = st.session_state[chat_key]
-        qs = cs["qs"]
-        total_q = max(1, len(qs))
-
-        for m in cs["messages"]:
-            with st.chat_message(m["role"], avatar="🤖" if m["role"] == "assistant" else "🧑‍💻"):
-                st.markdown(m["content"])
-
-        if cs["step"] < len(qs):
-            quick_ans = None
-            # Hidden by default! Only shown inside a subtle popover if user explicitly enables QA mode in Settings
-            if enable_qa_quick_fill:
-                with st.popover("⋯", help="Công cụ kiểm thử nhanh (QA)"):
-                    if st.button("Câu trả lời mẫu tốt", key=f"good_{chat_key}_{cs['step']}", use_container_width=True):
-                        quick_ans = qs[cs["step"]].get("candidate_answer", "")
-                    if st.button("Mô phỏng theo CV", key=f"sim_{chat_key}_{cs['step']}", use_container_width=True):
-                        with st.spinner("Đang tạo câu trả lời sát CV..."):
-                            quick_ans = crew.generate_simulated_candidate_answer(
-                                chosen_cand, cs["scr_res"], qs[cs["step"]], cs["analyzed_jd"]
-                            )
-                    if st.button("Câu trả lời yếu / ngắn", key=f"weak_{chat_key}_{cs['step']}", use_container_width=True):
-                        quick_ans = "Em chỉ mới nghe tên công nghệ này, chưa từng làm thực tế nên không rõ cách xử lý."
-
-            typed = st.chat_input("Nhập câu trả lời kỹ thuật của ứng viên và nhấn Enter...")
-            ans = typed or quick_ans
-
-            if ans:
-                idx = cs["step"]
-                cs["messages"].append({"role": "user", "content": ans})
-                cs["answers"].append(ans)
-
-                # Immediate visual echo before evaluation API call
-                with st.chat_message("user", avatar="🧑‍💻"):
-                    st.markdown(ans)
-
-                t_grade = time.perf_counter()
-                with st.spinner(f"🧠 Đang chấm sâu câu {idx + 1}/{total_q}..."):
-                    ev = crew.evaluate_interview_answer(qs[idx], ans, cs["analyzed_jd"], cs["scr_res"])
-                grade_sec = round(time.perf_counter() - t_grade, 2)
-                cs["evals"].append(ev)
-                cs["step"] += 1
-
-                rb = ev["rubric"]
-                eval_txt = (
-                    f"📝 **Chấm câu {idx + 1}/{total_q} (`{ev['evaluation_source']}` — {grade_sec}s):** **{ev['score_0_100']}/100**\n"
-                    f"- Chính xác `{rb['technical_accuracy_40']}/40` • Chiều sâu `{rb['depth_and_metrics_30']}/30` • Kiến trúc `{rb['architecture_clarity_30']}/30`\n"
-                    f"- **Điểm tốt:** {ev['strengths_vi']}\n"
-                    f"- **Cần bổ sung:** {ev['improvements_vi']}\n"
-                    f"- **Nhận xét:** {ev['feedback_vi']}"
-                )
-
-                updated_qa = []
-                for i, q_orig in enumerate(qs):
-                    if i < len(cs["evals"]):
-                        e_i = cs["evals"][i]
-                        updated_qa.append(
-                            {
-                                **q_orig,
-                                "candidate_answer": cs["answers"][i],
-                                "answer_score_100": e_i["score_0_100"],
-                                "answer_rubric": e_i["rubric"],
-                                "strengths_vi": e_i["strengths_vi"],
-                                "improvements_vi": e_i["improvements_vi"],
-                                "feedback_vi": e_i["feedback_vi"],
-                                "evaluation_source": e_i["evaluation_source"],
-                            }
-                        )
-                    else:
-                        updated_qa.append(q_orig)
-
-                avg_now = round(sum(e["score_0_100"] for e in cs["evals"]) / len(cs["evals"]), 2)
-                updated_iv = {
-                    **cs["iv_doc"],
-                    "num_questions": len(updated_qa),
-                    "interactive_completed": True,
-                    "auto_interview_completed": False,
-                    "interview_mode_label": "Phỏng vấn trực tiếp (Trang 2)",
-                    "interview_source_tag": "live_human",
-                    "interview_score": avg_now,
-                    "qa_transcript": updated_qa,
-                }
-                active_run["interviews"][chosen_cand["cv_id"]] = updated_iv
-                if cs["step"] < len(qs):
-                    active_run["ranking_output"] = crew.update_ranking_scores_fast(active_run)
-                else:
-                    active_run["ranking_output"] = crew.rank_and_audit_candidates(
-                        cs["analyzed_jd"],
-                        active_run["parallel_screening"]["results"],
-                        active_run["interviews"],
-                        hr_overrides=active_run.get("hr_overrides"),
-                        skip_llm_synthesis=True,
-                    )
-                st.session_state["wf_out"] = mongo_state.save_pipeline_run(active_run)
-                if cs["step"] >= len(qs):
-                    try:
-                        export_research_and_db_files(verified_reports, mongo_state)
-                    except Exception:
-                        pass
-
-                if cs["step"] < len(qs):
-                    nxt = qs[cs["step"]]
-                    reply = (
-                        f"{eval_txt}\n\n---\n"
-                        f"**Câu {cs['step'] + 1}/{total_q} ({nxt['category']} — `{nxt['target_competency']}`):**\n{nxt['question']}"
-                    )
-                else:
-                    comp = round(cv_weight * cs["scr_res"]["screening_score"] + interview_weight * avg_now, 2)
-                    reply = (
-                        f"{eval_txt}\n\n---\n🎉 **HOÀN TẤT BUỔI PHỎNG VẤN!**\n"
-                        f"- **Điểm CV:** `{cs['scr_res']['screening_score']}/100` | "
-                        f"**Điểm PV thật ({total_q} câu):** `{avg_now}/100` | "
-                        f"**Điểm Tổng (`{cv_pct}/{iv_pct}`):** **`{comp}/100`**\n"
-                        f"- ✅ Đã lưu trọn bộ lịch sử hỏi-đáp & điểm vào hồ sơ ứng viên bên **Trang 1**."
-                    )
-
-                cs["messages"].append({"role": "assistant", "content": reply})
-                st.rerun()
-        else:
-            avg_iv = round(sum(e["score_0_100"] for e in cs["evals"]) / max(len(cs["evals"]), 1), 2)
-            st.success(f"Đã hoàn tất phỏng vấn **{chosen_cand['full_name']}** ({total_q} câu) — Điểm TB: **{avg_iv}/100** (Đã đồng bộ về Trang 1).")
-
-    # =========================================================================
-    # PAGE 3: HR POLICY RAG & MULTI-FORMAT PII REDACTION CHECKER
+    # PAGE 2: HR POLICY RAG & MULTI-FORMAT PII REDACTION CHECKER
     # =========================================================================
     else:
         st.markdown(

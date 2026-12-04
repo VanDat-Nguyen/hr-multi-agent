@@ -1579,6 +1579,178 @@ class HierarchicalRecruitmentCrew:
         fb["elapsed_sec"] = round(time.perf_counter() - t0, 2)
         return fb
 
+    def grade_candidate_answers_batch(
+        self,
+        cv: Dict[str, Any],
+        screening_result: Dict[str, Any],
+        analyzed_jd: Dict[str, Any],
+        existing_iv: Dict[str, Any],
+        answers_by_qid: Dict[str, str],
+        only_qids: Optional[List[str]] = None,
+        force_regrade: bool = False,
+    ) -> Dict[str, Any]:
+        """
+        Grades 1..N human-entered candidate answers concurrently using `ThreadPoolExecutor`,
+        updating `qa_transcript`, `interview_score`, and `interview_source_tag='live_human'`.
+        """
+        t0 = time.perf_counter()
+        base_iv = dict(existing_iv)
+        qs = [dict(q) for q in base_iv.get("qa_transcript", [])]
+        only_set = set(only_qids) if only_qids is not None else None
+        prev_tag = str(base_iv.get("interview_source_tag", "unanswered"))
+
+        tasks_to_grade: List[Tuple[int, Dict[str, Any], str]] = []
+        cleared_indices = set()
+
+        for idx, q in enumerate(qs):
+            qid = q.get("q_id", f"Q{idx + 1}")
+            if only_set is not None and qid not in only_set:
+                continue
+            raw_ans = (answers_by_qid.get(qid) or "").strip()
+            was_graded = (
+                q.get("answer_rubric") is not None
+                and not str(q.get("evaluation_source", "")).startswith("Chưa PV")
+            )
+            if not raw_ans:
+                if only_set is None and was_graded and prev_tag == "live_human":
+                    cleared_indices.add(idx)
+                continue
+            same_human_ans = (
+                was_graded
+                and prev_tag == "live_human"
+                and raw_ans == (q.get("candidate_answer") or "").strip()
+            )
+            if same_human_ans and not force_regrade and only_set is None:
+                continue
+            tasks_to_grade.append((idx, q, raw_ans))
+
+        graded_by_idx: Dict[int, Dict[str, Any]] = {}
+        if tasks_to_grade:
+            max_w = min(max(1, self.num_workers), len(tasks_to_grade))
+            if max_w == 1:
+                idx0, q0, ans0 = tasks_to_grade[0]
+                graded_by_idx[idx0] = self.evaluate_interview_answer(q0, ans0, analyzed_jd, screening_result)
+            else:
+                def _grade_one(item: Tuple[int, Dict[str, Any], str]) -> Tuple[int, Dict[str, Any]]:
+                    i_q, q_obj, a_txt = item
+                    return i_q, self.evaluate_interview_answer(q_obj, a_txt, analyzed_jd, screening_result)
+
+                with ThreadPoolExecutor(max_workers=max_w) as executor:
+                    for i_done, ev_res in executor.map(_grade_one, tasks_to_grade):
+                        graded_by_idx[i_done] = ev_res
+
+        est_score = round(0.88 * float(screening_result.get("screening_score", 50.0)), 2)
+        updated_qa: List[Dict[str, Any]] = []
+        graded_scores: List[float] = []
+
+        for idx, q in enumerate(qs):
+            qid = q.get("q_id", f"Q{idx + 1}")
+            if idx in graded_by_idx:
+                ev = graded_by_idx[idx]
+                ans_txt = (answers_by_qid.get(qid) or "").strip()
+                new_q = {
+                    **q,
+                    "candidate_answer": ans_txt,
+                    "answer_score_100": ev["score_0_100"],
+                    "answer_rubric": ev["rubric"],
+                    "strengths_vi": ev["strengths_vi"],
+                    "improvements_vi": ev["improvements_vi"],
+                    "feedback_vi": ev["feedback_vi"],
+                    "evaluation_source": ev["evaluation_source"],
+                }
+                graded_scores.append(float(ev["score_0_100"]))
+                updated_qa.append(new_q)
+            elif idx in cleared_indices:
+                updated_qa.append(
+                    {
+                        **q,
+                        "candidate_answer": "",
+                        "answer_score_100": est_score,
+                        "answer_rubric": None,
+                        "strengths_vi": "",
+                        "improvements_vi": "",
+                        "feedback_vi": "Điểm ước lượng sơ bộ — chưa có câu trả lời phỏng vấn.",
+                        "evaluation_source": "Chưa PV (Ước lượng sơ bộ)",
+                    }
+                )
+            else:
+                was_graded = (
+                    q.get("answer_rubric") is not None
+                    and not str(q.get("evaluation_source", "")).startswith("Chưa PV")
+                )
+                # If switching from auto_ai to live_human via partial answer, clear untouched auto_ai answers unless kept
+                if prev_tag == "auto_ai" and only_set is None and not (answers_by_qid.get(qid) or "").strip():
+                    updated_qa.append(
+                        {
+                            **q,
+                            "candidate_answer": "",
+                            "answer_score_100": est_score,
+                            "answer_rubric": None,
+                            "strengths_vi": "",
+                            "improvements_vi": "",
+                            "feedback_vi": "Điểm ước lượng sơ bộ — chưa có câu trả lời phỏng vấn.",
+                            "evaluation_source": "Chưa PV (Ước lượng sơ bộ)",
+                        }
+                    )
+                else:
+                    if was_graded:
+                        graded_scores.append(float(q.get("answer_score_100", 0.0)))
+                    updated_qa.append(q)
+
+        has_any_graded = len(graded_scores) > 0
+        avg_score = round(sum(graded_scores) / len(graded_scores), 2) if has_any_graded else est_score
+        updated_iv = {
+            **base_iv,
+            "num_questions": len(updated_qa),
+            "graded_count": len(graded_scores),
+            "interactive_completed": has_any_graded,
+            "auto_interview_completed": False,
+            "interview_mode_label": (
+                f"Phỏng vấn trực tiếp ({len(graded_scores)}/{len(updated_qa)} câu)"
+                if has_any_graded
+                else "Chưa phỏng vấn"
+            ),
+            "interview_source_tag": "live_human" if has_any_graded else "unanswered",
+            "interview_score": avg_score,
+            "qa_transcript": updated_qa,
+            "elapsed_sec": round(time.perf_counter() - t0, 2),
+        }
+        self.mongo.insert_document("interviews", updated_iv)
+        return updated_iv
+
+    def reset_candidate_interview_answers(
+        self,
+        existing_iv: Dict[str, Any],
+        screening_result: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """Clears graded answers on an existing interview doc in 0.00s while keeping its tailored questions."""
+        est_score = round(0.88 * float(screening_result.get("screening_score", 50.0)), 2)
+        cleaned_qa = [
+            {
+                **q,
+                "candidate_answer": "",
+                "answer_score_100": est_score,
+                "answer_rubric": None,
+                "strengths_vi": "",
+                "improvements_vi": "",
+                "feedback_vi": "Điểm ước lượng sơ bộ — chưa có câu trả lời phỏng vấn.",
+                "evaluation_source": "Chưa PV (Ước lượng sơ bộ)",
+            }
+            for q in existing_iv.get("qa_transcript", [])
+        ]
+        reset_doc = {
+            **existing_iv,
+            "num_questions": len(cleaned_qa),
+            "graded_count": 0,
+            "interactive_completed": False,
+            "auto_interview_completed": False,
+            "interview_mode_label": "Chưa phỏng vấn",
+            "interview_source_tag": "unanswered",
+            "interview_score": est_score,
+            "qa_transcript": cleaned_qa,
+        }
+        return reset_doc
+
     def conduct_technical_interview(
         self,
         cv: Dict[str, Any],
@@ -1707,7 +1879,7 @@ class HierarchicalRecruitmentCrew:
             screening_result=screening_result,
         )
 
-        interview_mode_label = "Phỏng vấn trực tiếp (Trang 2)" if has_real_human_answers else "Chưa phỏng vấn"
+        interview_mode_label = "Phỏng vấn trực tiếp" if has_real_human_answers else "Chưa phỏng vấn"
         interview_source_tag = "live_human" if has_real_human_answers else "unanswered"
 
         interview_doc = {
@@ -2345,7 +2517,7 @@ class HierarchicalRecruitmentCrew:
                 )
                 if interactive_done:
                     iv_source_tag = "live_human"
-                    iv_mode_label = iv_doc.get("interview_mode_label") or "Phỏng vấn trực tiếp (Trang 2)"
+                    iv_mode_label = iv_doc.get("interview_mode_label") or "Phỏng vấn trực tiếp"
                 elif auto_done:
                     iv_source_tag = "auto_ai"
                     iv_mode_label = iv_doc.get("interview_mode_label") or "Tự động AI (Auto-Simulated)"
@@ -2473,7 +2645,7 @@ class HierarchicalRecruitmentCrew:
                 f"Đã sàng lọc {len(ranked_list)} ứng viên cho vị trí {analyzed_jd['title']}; "
                 f"{sum(1 for r in ranked_list if r['passed_screening'])} ứng viên đạt vòng CV. Dẫn đầu: {top_names}."
             )
-            hiring_notes_vi = "Mời các ứng viên Đạt vào Phòng Phỏng vấn AI (Trang 2) để đánh giá sâu kỹ năng thực chiến."
+            hiring_notes_vi = "Mời các ứng viên Đạt trả lời câu hỏi phỏng vấn kỹ thuật ngay tại mục Hồ sơ & Phỏng vấn bên dưới để đánh giá sâu thực chiến."
             fairness_note_vi = (
                 f"Ẩn danh PII áp dụng cho {bias_audit['pii_redaction_enforced_pct']}% hồ sơ; "
                 f"Gender DI={bias_audit['gender_disparate_impact_ratio']}, Age DI={bias_audit['age_disparate_impact_ratio']}."
@@ -2570,7 +2742,7 @@ class HierarchicalRecruitmentCrew:
                 )
                 if interactive_done:
                     iv_source_tag = "live_human"
-                    iv_mode_label = iv_doc.get("interview_mode_label") or "Phỏng vấn trực tiếp (Trang 2)"
+                    iv_mode_label = iv_doc.get("interview_mode_label") or "Phỏng vấn trực tiếp"
                 elif auto_done:
                     iv_source_tag = "auto_ai"
                     iv_mode_label = iv_doc.get("interview_mode_label") or "Tự động AI (Auto-Simulated)"
